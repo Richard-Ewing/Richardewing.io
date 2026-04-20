@@ -44,6 +44,30 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>The Distributed Systems Tax:</strong> Subtract the new operational CapEx. Moving to Kubernetes, managing distributed tracing, and maintaining edge gateways will temporarily increase cloud infrastructure costs and require specialized platform engineering talent.</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center text-sm">📊</span> Executive Infographic: Microservice Break-Even
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white p-4 rounded-xl border border-zinc-200 shadow-sm">
+                                    <div class="text-xs font-mono font-bold text-red-500 uppercase tracking-widest mb-2">Coordination Tax</div>
+                                    <div class="text-2xl font-bold text-zinc-900 mb-1">$1.5M</div>
+                                    <div class="text-sm font-medium text-zinc-500">Annual wasted wages from monolith CI/CD blockages.</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-zinc-200 shadow-sm">
+                                    <div class="text-xs font-mono font-bold text-blue-500 uppercase tracking-widest mb-2">Kubernetes CapEx</div>
+                                    <div class="text-2xl font-bold text-zinc-900 mb-1">$450K</div>
+                                    <div class="text-sm font-medium text-zinc-500">Migration CapEx & SRE Hiring Cost.</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-zinc-200 shadow-sm">
+                                    <div class="text-xs font-mono font-bold text-emerald-500 uppercase tracking-widest mb-2">ROI Horizon</div>
+                                    <div class="text-2xl font-bold text-zinc-900 mb-1">11 Months</div>
+                                    <div class="text-sm font-medium text-zinc-500">Time to structural profitability.</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Executive Translation</h3>
                         <p>Do not present microservices as a technical upgrade. Present it as an operational necessity to stop bleeding capitalized OpEx. By proving that the upfront architectural investment pays for itself within 18 months via reclaimed developer velocity, you shift the conversation from "engineering want" to "business imperative."</p>
                     `,
@@ -64,6 +88,31 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         
                         <h3 class="text-xl font-bold mt-8 mb-4">The Tipping Point Formula</h3>
                         <p>To calculate the economic tipping point, map the intersection of your monthly Serverless API execution costs against the fully-loaded salary of a single DevOps engineer required to manage a Kubernetes cluster. Never migrate to containers until the serverless OpEx drain strictly exceeds the Kubernetes operational CapEx.</p>
+                        
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-sm">📈</span> The Tipping Point Matrix
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-white p-5 rounded-xl border-l-4 border-l-yellow-500 shadow-sm">
+                                    <h5 class="font-bold text-zinc-900 mb-2">Stay Serverless If:</h5>
+                                    <ul class="text-sm font-medium text-zinc-600 space-y-1 list-disc pl-4">
+                                        <li>High burst traffic, low sustained traffic.</li>
+                                        <li>Monthly cloud bill < $15,000/mo.</li>
+                                        <li>Total engineering count < 10.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-5 rounded-xl border-l-4 border-l-emerald-500 shadow-sm">
+                                    <h5 class="font-bold text-zinc-900 mb-2">Migrate to Containers If:</h5>
+                                    <ul class="text-sm font-medium text-zinc-600 space-y-1 list-disc pl-4">
+                                        <li>Highly predictable, sustained 24/7 RPS.</li>
+                                        <li>Serverless compute costs > SRE Salary.</li>
+                                        <li>Compliance mandate requires VPC isolation.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                     `,
                     recommendedProductId: 'module_engineering',
                     upsellHeadline: 'Calculate Your Exact Architectural Break-Even Model.'
@@ -87,6 +136,21 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>Catastrophic Risk:</strong> The mathematical probability of a severe data breach or critical failure due to unpatchable dependencies.</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-rose-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-sm">⚖️</span> The Legacy Friction Equation
+                            </h4>
+                            <div class="bg-white p-6 rounded-xl border border-zinc-200 shadow-sm text-center">
+                                <div class="text-xl font-mono text-zinc-800 font-bold mb-4">
+                                    <span class="text-rose-500">(Maintenance %</span> × <span class="text-rose-500">Payroll)</span> > <span class="text-emerald-600">Rewrite Dev Cost</span>
+                                </div>
+                                <p class="text-sm font-medium text-zinc-600 max-w-md mx-auto">
+                                    If the financial capital spent explicitly on servicing bugs and fighting architecture exceeds the absolute cost of the rewrite over a 36-month horizon, you have reached <strong>Technical Default.</strong>
+                                </p>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Strangler Fig Execution</h3>
                         <p>The only financially sound pathway is rarely a hard rewrite; it is architectural encapsulation (The Strangler Fig Pattern). You surround the legacy system with API facades and quietly deprecate specific domains iteratively. This allows legacy logic to die slowly while ensuring the product engine never stops shipping market value.</p>
                     `,
@@ -103,6 +167,24 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <p>Without blast radius containment, a single failed module deployments cascades and takes down the entire monolith. To get budget for cell-based architecture, you must quantify the historical damage of this architectural flaw.</p>
                         <p>Calculate your <strong>Downtime Revenue Burn Rate</strong>: <em>(Annual Recurring Revenue / 525,600) = Revenue Per Minute</em>. Next, combine this with your <em>Developer Idle Burn Rate</em>: If a cascading outage pulls 60 engineers off feature work for 6 hours into a Sev-1 war room, calculate those lost wages.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-sm">🔥</span> Sev-1 Incident Cost Calculator
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                    <div class="text-xs font-mono font-bold text-red-400 uppercase tracking-widest mb-1">Downtime Burn</div>
+                                    <div class="text-white text-lg font-bold">ARR / 525,600 × Mins</div>
+                                    <div class="text-xs text-zinc-400 mt-1">Lost transactional velocity.</div>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                    <div class="text-xs font-mono font-bold text-orange-400 uppercase tracking-widest mb-1">Developer Idle Rate</div>
+                                    <div class="text-white text-lg font-bold">(Payroll / 2,080) × Eng × Hrs</div>
+                                    <div class="text-xs text-zinc-400 mt-1">Lost capitalized engineering hours.</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Business Case for Containment</h3>
                         <p>When presenting to the board, state clearly: "Last year, uncontained architectural failures cost us $850,000 in lost revenue and $140,000 in burned developer wages. I am requesting $200,000 in dedicated architectural CapEx to sever these domain dependencies and physically contain catastrophic failures, guaranteeing an immediate ROI multiple."</p>
                     `,
@@ -126,6 +208,27 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The OpenAI API Margin Trap</h3>
                         <p>Using proprietary APIs (OpenAI, Anthropic) optimizes for <em>Speed to Market</em>. The initial infrastructure cost is negligible. However, as user engagement increases, your API costs scale linearly. If you build a highly retentive AI wrapper on GPT-4, a successful product launch will physically obliterate your gross margins. The more successful your product is, the less profitable your business becomes.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-sm">⚠️</span> The Margin Death Spiral
+                            </h4>
+                            <div class="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm">
+                                <div class="flex justify-between items-center mb-2 border-b pb-2">
+                                    <span class="text-sm font-bold text-zinc-700">Initial Launch</span>
+                                    <span class="text-emerald-600 font-bold">$10K MRR | $1K API Cost | 90% Margin</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2 border-b pb-2">
+                                    <span class="text-sm font-bold text-zinc-700">Growth Phase</span>
+                                    <span class="text-amber-600 font-bold">$50K MRR | $15K API Cost | 70% Margin</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-bold text-zinc-700">Hyper-Scale</span>
+                                    <span class="text-red-500 font-bold">$200K MRR | $120K API Cost | 40% Margin</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Open-Source CapEx Burden</h3>
                         <p>Migrating to an open-source model (like Llama-3 or Mistral) completely alters your financial architecture. By self-hosting and fine-tuning, you cap your inference costs and reclaim your gross margins. However, you dramatically shift the financial burden from Operational Expense (OpEx) to Capital Expenditure (CapEx).</p>
                         <ul class="list-disc pl-6 space-y-2 mb-6">
@@ -157,6 +260,35 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>Guardrail Latency:</strong> Output evaluation models used to detect hallucinations add secondary inference costs to the final interaction.</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm">📡</span> Total Cost Per Query (TCPQ) Pipeline
+                            </h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-white">
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">Embedding</div>
+                                    <div class="font-bold text-sm">$0.002</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">Vector Search</div>
+                                    <div class="font-bold text-sm">$0.001</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">LLM Synthesis</div>
+                                    <div class="font-bold text-sm">$0.040</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-3">
+                                    <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">Guardrail Eval</div>
+                                    <div class="font-bold text-sm">$0.005</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="bg-red-500/20 text-red-300 border border-red-500/50 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest">
+                                    True TCPQ = $0.048 / Query
+                                </span>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Profitability Threshold</h3>
                         <p>To establish profitable unit economics, you must cap the <em>Cost Per Query</em> at a strict mathematical fraction of the user's Monthly Recurring Revenue (MRR). If a user pays $20/month for your SaaS product, and a full RAG pipeline averages exactly $0.05 per interaction, your product mathematically becomes a cash incinerator at 400 queries per month. Product Managers must aggressively cache common retrievals and utilize cheaper routing models (like GPT-3.5) for generic synthesis to maintain a viable Evergreen Ratio.</p>
                     `,
@@ -178,6 +310,29 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>GPU Idle Waste:</strong> Pre-provisioning massive NVIDIA A100 instances for sporadic batch-processing jobs results in extreme idle capital waste.</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-sm">🧪</span> The Testing-to-Inference Matrix
+                            </h4>
+                            <div class="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm">
+                                <ul class="text-sm font-medium text-zinc-700 space-y-3">
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-2 h-2 mt-1.5 rounded-full bg-emerald-500"></div>
+                                        <div><strong class="text-zinc-900 block">Healthy: < 5% Eval Cost</strong> CI/CD runs off distilled proxy models or caches securely.</div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-2 h-2 mt-1.5 rounded-full bg-yellow-500"></div>
+                                        <div><strong class="text-zinc-900 block">Warning: 15% Eval Cost</strong> Hitting full frontier models for unit tests on every PR.</div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <div class="w-2 h-2 mt-1.5 rounded-full bg-red-500"></div>
+                                        <div><strong class="text-zinc-900 block">Critical: > 30% Eval Cost</strong> MLOps CI/CD is actively burning organizational runway.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Financial Mandate</h3>
                         <p>To protect enterprise margins, Platform Engineers must track their <strong>Testing-to-Inference Ratio</strong>. If your CI/CD LLM evaluation costs exceed 15% of your total API expenditure, your operational pipeline is too heavy. You must aggressively cache evaluation datasets and transition to significantly cheaper proxy models (like open-source 8B models) for your internal testing suite.</p>
                     `,
@@ -193,6 +348,19 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The Vendor Lock-In Reality</h3>
                         <p>Purchasing pre-canned, domain-specific instruction datasets often requires spending upwards of $50,000 for a one-time static snapshot. However, this dataset is legally encumbered and static; as your specific product domain evolves, the purchased dataset decays entirely.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm">💡</span> Synthesis ROI Equation
+                            </h4>
+                            <div class="bg-white/5 p-6 rounded-xl border border-white/10 text-center">
+                                <h5 class="text-white font-bold mb-2">The Arbitrage Leverage Play</h5>
+                                <p class="text-sm text-zinc-400 mb-4 px-4">Pay top-tier prices (GPT-4o) locally for a short 48-hour burn cycle to generate 100k highly specific QA embeddings. Fine-tune a free 8B local model. Shift 80% of customer inference traffic to the local model indefinitely.</p>
+                                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest">
+                                    Breakeven Often < 3 Weeks
+                                </span>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Synthetic Arbitrage Engine</h3>
                         <p>Using a massive frontier model (like Claude Opus or GPT-4o) to synthetically generate millions of JSON QA pairs for fine-tuning your internal Llama model is an exercise in arbitrage. You are paying absolute premium API prices (OpEx) for a short burst to permanently extract and distill intellectual reasoning down into an asset you own forever (CapEx).</p>
                         <p>A $2,000 synthetic generation run on GPT-4 can yield a fine-tuning dataset good enough to train an 8B open-source model to route 60% of your production queries off of OpenAI completely, returning an ROI duration measured in weeks, not years.</p>
@@ -217,6 +385,31 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The Pipeline Efficiency: DORA Metrics</h3>
                         <p>Developed by Google's DevOps Research team, DORA metrics are the gold standard for measuring operational delivery. They track <em>Deployment Frequency, Lead Time for Changes, Mean Time to Recovery (MTTR), and Change Failure Rate</em>. DORA doesn't track developer output; it tracks how efficiently your infrastructure allows developers to push value to the customer without breaking the system.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-sm">🛠️</span> Executive DORA Grid
+                            </h4>
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-zinc-200 text-center">
+                                    <div class="text-[10px] uppercase tracking-widest text-emerald-600 font-bold mb-1">Velocity</div>
+                                    <div class="font-bold text-zinc-900">Deploy Freq</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-zinc-200 text-center">
+                                    <div class="text-[10px] uppercase tracking-widest text-emerald-600 font-bold mb-1">Velocity</div>
+                                    <div class="font-bold text-zinc-900">Lead Time</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-zinc-200 text-center">
+                                    <div class="text-[10px] uppercase tracking-widest text-rose-600 font-bold mb-1">Quality</div>
+                                    <div class="font-bold text-zinc-900">MTTR</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-sm border border-zinc-200 text-center">
+                                    <div class="text-[10px] uppercase tracking-widest text-rose-600 font-bold mb-1">Quality</div>
+                                    <div class="font-bold text-zinc-900">Failure Rate</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Human Element: The SPACE Framework</h3>
                         <p>High deployment frequency is irrelevant if developers are burning out or building the wrong product. The SPACE framework (Satisfaction, Performance, Activity, Communication, Efficiency) introduces the critical qualitative layer. It forces leadership to evaluate developer satisfaction, the clarity of product requirements, and the amount of systemic interruption destroying deep-work blocks.</p>
                         
@@ -236,6 +429,41 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <p>To retain top-tier talent, it is financially imperative to establish a formal "Dual-Track" career ladder. The Individual Contributor (IC) track must scale perfectly in parallel to the Management track regarding compensation, equity structure, and executive respect.</p>
                         <p>A Principal Engineer (IC6) should wield the exact same financial compensation and boardroom influence as a Senior Engineering Manager (M6). A Distinguished Engineer (IC7) must be treated with the same deference as a Director of Engineering (M7).</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-violet-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center text-sm">🪜</span> The Dual-Track Pay Parity Map
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-200">
+                                            <th class="py-2 px-4 font-bold text-zinc-800">Comp & Equity Bracket</th>
+                                            <th class="py-2 px-4 font-bold text-violet-700">IC Track (Architecture)</th>
+                                            <th class="py-2 px-4 font-bold text-cyan-700">Mgmt Track (People & Ops)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-zinc-600 font-medium">
+                                        <tr class="border-b border-zinc-100">
+                                            <td class="py-3 px-4 bg-white">L4 / Mid</td>
+                                            <td class="py-3 px-4">Senior Engineer</td>
+                                            <td class="py-3 px-4 text-zinc-400 italic">N/A</td>
+                                        </tr>
+                                        <tr class="border-b border-zinc-100 bg-zinc-50/50">
+                                            <td class="py-3 px-4 bg-white">L5 / Senior</td>
+                                            <td class="py-3 px-4 font-bold text-zinc-900">Staff Engineer</td>
+                                            <td class="py-3 px-4 font-bold text-zinc-900">Engineering Manager</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 bg-white rounded-bl-lg">L6 / Exec</td>
+                                            <td class="py-3 px-4 font-bold text-violet-800">Principal Engineer</td>
+                                            <td class="py-3 px-4 font-bold text-cyan-800">Director of Engineering</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">Preventing Organizational Bloat</h3>
                         <p>Beyond retention, formalizing strict job levels manages capital burn. If a company does not clearly delineate the impact radius required for an IC5 vs an IC6, engineering salary inflation will shatter the P&L as subjective promotions trigger cascading salary adjustments without corresponding increases in production velocity.</p>
                     `,
@@ -253,6 +481,22 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The CTO: The Visionary Architect</h3>
                         <p>A CTO is fundamentally an outward-facing visionary. Their mandate is to lock in the 36-month technical strategy, identify massive technological shifts (like generative AI adoption), evaluate M&A technical targets, and ensure the architectural foundation of the product can survive future scale. They are usually highly academic, deeply immersed in the code, and often terrible at human management and sprint planning.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm">⚔️</span> The Executive Dichotomy
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-5">
+                                    <div class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-2 border-b border-white/10 pb-2">The CTO (External)</div>
+                                    <div class="text-sm font-medium text-zinc-300">Evangelizes architecture, runs M&A technical diligence, leads forward-looking 36-month R&D, identifies paradigm shifts.</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-5">
+                                    <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest mb-2 border-b border-white/10 pb-2">The VP of Eng (Internal)</div>
+                                    <div class="text-sm font-medium text-zinc-300">Owns delivery speed, P&L engineering budgets, DORA metrics, rigorous hiring loops, and resolves execution friction.</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The VP of Engineering: The Operational Executioner</h3>
                         <p>A VP of Engineering is an inward-facing operational leader. Their mandate is execution. They live and die by delivery speed, sprint cadence, DORA metrics, rigorous hiring loops, and career pathing for junior developers. They exist to remove friction from the engineering floor and ensure product roadmaps are hit exactly on time.</p>
                         
@@ -279,6 +523,20 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The Illusion of Margins</h3>
                         <p>During diligence, the deal team must convert engineering friction into a tangible dollar liability. If a target SaaS company is reporting incredibly strong 80% Gross Margins, but their lead time for deployments is 14 days and coordination overhead is 35%, that 80% margin is an illusion. It is "deferred misery." They achieved those margins by cutting corners on infrastructure, documentation, and automated testing.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">📉</span> Diligence Valuation Matrix
+                            </h4>
+                            <div class="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+                                <div class="bg-red-500/10 rounded p-4 border border-red-500/20 text-center">
+                                    <div class="text-xs font-bold font-mono text-red-700 uppercase tracking-widest mb-1">Valuation Carve-Out Equation</div>
+                                    <div class="text-lg font-bold text-zinc-900">Maint % × Engineering Payroll × Integration Years</div>
+                                    <div class="text-sm font-medium text-zinc-600 mt-2 max-w-sm mx-auto">This specific dollar amount must be subtracted directly from the initial purchase enterprise value.</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">Calculating the Product Debt Index (PDI)</h3>
                         <p>To accurately value the asset, utilize the <strong>Product Debt Index (PDI)</strong>. You must demand the target's internal git metrics and sprint completion rates. If the codebase requires an 18-month architectural rebuild to reach the scale required by your investment thesis, you must model the Total Engineering Run Rate for that exact 18-month duration.</p>
                         <p>If refactoring that technical debt will exhaust $3,000,000 in engineering salaries just to "stabilize" the platform, that $3,000,000 is a hard liability. It should be negotiated fiercely and carved directly out of the initial purchase price valuation multiple.</p>
@@ -300,6 +558,27 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>Post-Implementation Stage (Expensed):</strong> Routine maintenance, bug fixing, and training. Once the feature hits production, the capitalization window slams shut.</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm">📈</span> The ASC 350-40 Optimization Wall
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center">
+                                <div class="bg-red-500/10 p-4 rounded-lg border border-red-500/20">
+                                    <span class="block text-[10px] font-mono text-red-400 uppercase tracking-widest mb-1">Phase 1: Concept</span>
+                                    <span class="block text-white font-bold">100% Expensed (OpEx)</span>
+                                </div>
+                                <div class="bg-emerald-500/20 p-4 rounded-lg border border-emerald-500/40 transform scale-105 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                                    <span class="block text-[10px] font-mono text-emerald-400 uppercase tracking-widest mb-1">Phase 2: Build</span>
+                                    <span class="block text-white font-bold text-lg">Fully Capitalized (CapEx)</span>
+                                    <span class="block text-xs text-emerald-200/50 mt-1">Boosts EBITDA directly</span>
+                                </div>
+                                <div class="bg-red-500/10 p-4 rounded-lg border border-red-500/20">
+                                    <span class="block text-[10px] font-mono text-red-400 uppercase tracking-widest mb-1">Phase 3: Production</span>
+                                    <span class="block text-white font-bold">100% Expensed (OpEx)</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">Unlocking Enterprise Value</h3>
                         <p>CFOs and Controllers lose millions in enterprise value because they fail to force Jira or Agile story points to map back to these capitalization stages. If an engineer making $200,000/year spends 60% of their sprints building net-new functionality in the Application Development Stage, $120,000 of their salary can be capitalized onto the balance sheet. By establishing rigorous, automated engineering time-tracking linked to specific feature development phases, CFOs can dramatically elevate reported net income, directly multiplying enterprise valuation.</p>
                     `,
@@ -319,6 +598,20 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>The Synchronization Tax:</strong> Building highly-available federation queries that respect EU PII (Personally Identifiable Information) borders while still returning aggregate intelligence to US datacenters is notoriously difficult and will exhaust specialized engineering SRE labor (CapEx).</li>
                         </ul>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-sm">🌍</span> Data Sovereignty Cost Multipier
+                            </h4>
+                            <div class="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm text-center max-w-sm mx-auto">
+                                <span class="block text-sm font-bold text-zinc-900 mb-2">Expansion Break-Even Threshold:</span>
+                                <div class="bg-red-50 text-red-800 font-bold p-3 rounded-lg border border-red-200 font-mono">
+                                    New ARR > (New Stack Infra Costs + 2x SRE Headcount) × 1.3
+                                </div>
+                                <span class="block text-xs font-medium text-zinc-500 mt-2">Never launch into a sovereign region until the pipeline physically validates this equation.</span>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Compliance Break-Even Point</h3>
                         <p>Never commit to multi-region data residency architectures until the Annual Recurring Revenue (ARR) of the targeted regional enterprise contracts definitively eclipses the projected engineering expansion overhead for 36 months.</p>
                     `,
@@ -343,6 +636,22 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <p>Technical debt only matters when it actively impedes progress. To prioritize it on the roadmap, you must calculate its <em>Interest Rate</em>: How many hours does the engineering team lose every single sprint explicitly fighting this specific legacy component?</p>
                         <p>If an outdated billing API requires 15 hours of manual engineering intervention every week, you are paying a massive interest rate on that debt. Convert those lost 15 hours into a dollar amount using the team's hourly fully-loaded salary.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm">💡</span> Executive ROI Translation
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/10 opacity-60">
+                                    <span class="block text-xs font-mono font-bold text-red-400 uppercase tracking-widest mb-2 border-b border-white/10 pb-2">How Engineers Pitch It</span>
+                                    <span class="text-white text-sm">"The billing API is v1 REST and uses terrible anti-patterns. We need 2 sprints to rewrite it." (Denied)</span>
+                                </div>
+                                <div class="bg-amber-500/10 p-4 rounded-xl border border-amber-500/30">
+                                    <span class="block text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest mb-2 border-b border-amber-500/20 pb-2">How PMs Must Pitch It</span>
+                                    <span class="text-white text-sm">"The corrupted billing API burns $15k per sprint in manual developer fixes. A 2-sprint $30k rewrite yields a 90-day cash break-even." (Approved)</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The Prioritization Formula</h3>
                         <p>Prioritization becomes simple math. If paying down the debt (CapEx) costs $50,000 in engineering time today, but it saves $120,000/year in continuous operational friction (OpEx), the ROI is exceptional. Product Managers must allocate 15-20% of every sprint explicitly for high-yield technical debt reduction. By treating tech debt resolution as a high-margin "feature" that accelerates future velocity, you keep the product roadmap continuously profitable.</p>
                     `,
@@ -358,6 +667,33 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The Origins of Product Debt</h3>
                         <p>Product debt is almost always created when aggressive sales teams commit to bespoke, hyper-specific features to close massive enterprise deals. Rather than maintaining a unified platform, the software mutates into a "Frankenstein" architecture attempting to appease every edge case requested by a loud minority of customers.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-gradient-to-br from-zinc-50 to-zinc-100 border border-zinc-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-zinc-900 mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-red-100 text-red-700 flex items-center justify-center text-sm">☠️</span> The Product Death Spiral
+                            </h4>
+                            <div class="bg-white p-5 rounded-xl border border-zinc-200 shadow-sm">
+                                <ul class="text-sm font-medium text-zinc-700 space-y-3">
+                                    <li class="flex justify-between items-center border-b pb-2">
+                                        <span class="text-zinc-500">1. Sales-Led Feature Dev</span>
+                                        <span class="font-bold text-zinc-900">→</label>
+                                    </li>
+                                    <li class="flex justify-between items-center border-b pb-2">
+                                        <span class="text-zinc-500">2. UI/UX Cognitive Overload</span>
+                                        <span class="font-bold text-amber-500">→</label>
+                                    </li>
+                                    <li class="flex justify-between items-center border-b pb-2">
+                                        <span class="text-zinc-500">3. Failed User Onboarding</span>
+                                        <span class="font-bold text-orange-500">→</label>
+                                    </li>
+                                    <li class="flex justify-between items-center">
+                                        <span class="text-red-500 font-bold">4. Massive NRR Churn Event</span>
+                                        <span class="font-bold text-red-600">💥</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">The NRR Collapse Mechanism</h3>
                         <p>Every unused or overly-complex feature sitting in production requires relentless engineering maintenance, expands the documentation surface area, complicates the UI, and dramatically increases cognitive load for the end user. This bloats your Cost of Goods Sold (COGS) through increased support tickets and maintenance requirements.</p>
                         <p>Eventually, the core product becomes so convoluted that new users fail to understand the fundamental value proposition during onboarding. This leads directly to low adoption rates, high churn, and a catastrophic collapse in Net Revenue Retention (NRR). Product Debt cannot be refactored; it must be aggressively deprecated through bold executive leadership and rigid product boundaries.</p>
@@ -374,6 +710,28 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                         <h3 class="text-xl font-bold mt-8 mb-4">The Mini-CEO Fallacy</h3>
                         <p>Saying a PM is the "CEO of the Product" is a lie unless they are tasked with the economic consequences of their roadmap. When a PM demands an AI feature, they must be held strictly accountable for the ballooning OpenAI inference bills (COGS) required to operate that feature in production.</p>
                         
+                        <div class="my-10 p-8 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl relative overflow-hidden">
+                            <h4 class="text-lg font-bold font-grotesk tracking-tight text-white mb-6 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm">💰</span> Financial PM Checklist
+                            </h4>
+                            <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+                                <ul class="text-sm font-medium text-zinc-300 space-y-3 list-none">
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-emerald-400 mt-0.5">✓</span>
+                                        <span><strong>CapEx Approval:</strong> "This feature costs $140,000 in dev salaries."</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-emerald-400 mt-0.5">✓</span>
+                                        <span><strong>OpEx Run-Rate:</strong> "Running this incurs $0.03 COGS per interaction."</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="text-emerald-400 mt-0.5">✓</span>
+                                        <span><strong>Revenue Hurdle:</strong> "Thus, we need $250k in ARR upgrades to hit break-even."</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <h3 class="text-xl font-bold mt-8 mb-4">Executing Financial Product Management</h3>
                         <p>To establish P&L ownership, PMs must defend their epics against three constraints before a single line of code is written:</p>
                         <ul class="list-disc pl-6 space-y-2 mb-6">
@@ -392,7 +750,7 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
 ];
 
 export function getAllSpokeRoutes() {
-    const routes: { topic: string; persona: string; questionSlug: string }[] = [];
+    const routes: { topic: string; topicName: string; persona: string; questionSlug: string; questionHeadline: string }[] = [];
     
     SPOKE_MATRIX.forEach(topic => {
         const personas = Object.keys(topic.personas) as Persona[];
@@ -401,8 +759,10 @@ export function getAllSpokeRoutes() {
             queries.forEach(query => {
                 routes.push({
                     topic: topic.topicSlug,
+                    topicName: topic.topicName,
                     persona: persona,
-                    questionSlug: query.questionSlug
+                    questionSlug: query.questionSlug,
+                    questionHeadline: query.questionHeadline
                 });
             });
         });
