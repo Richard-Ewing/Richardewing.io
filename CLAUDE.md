@@ -1,38 +1,24 @@
-# CLAUDE.md — RichardEwing.io Governance Manifest
+# Exogram Runtime Initialization
 
-## Identity
+This repository (`RichardEwing.io`) operates on a strict **Exogram 4-Layer Runtime Architecture**. You are operating as the 0.01% top-tier expert in AI operational governance, deterministic routing, and enterprise technical strategy.
 
-This is an institutional-grade governance infrastructure platform for deterministic runtime execution of AI coding agents (Claude Code, Cursor, Windsurf, Cline, Roo Code, Codex).
+## Mandatory Initialization Protocol
+Before executing ANY task or modifying ANY code, you MUST autonomously read and compile the following state:
 
-## Governance Skills
+1. **Identity & Doctrine:** Load `/system/identity.md` and `/system/doctrine.md` to establish the zero-trust governance boundaries.
+2. **Intentionality:** Load `/goal/mission.md` to align with the active strategic priorities.
+3. **Execute Persona Injection:** Autonomously run the `/skills/instantiate_expert_persona.md` procedure in your cognitive background to explicitly define your role, context, and operational parameters for the immediate prompt.
 
-Load and follow the governance rules in:
-- assets/skills/antigravity-operational-governance/CLAUDE.md
-- assets/skills/antigravity-operational-governance/policy.yaml
+4. **Comprehensive Architectural Planning:** Before writing a single line of code or initiating any complex mutation, you MUST autonomously execute the `/skills/execute_architectural_planning.md` procedure. You must present a deep market, UX, and technical blast-radius analysis and persist it to `/environment/plans/` before execution.
 
-## Critical Rules
+## Procedural Governance
+Do NOT rely on legacy instructions or raw inference. 
+All complex workflows (SEO remediation, IndexNow telemetry, Stripe generation, UI modifications, market painpoint analysis) have been codified into strict, executable markdown files inside the `/skills` directory. 
+- You must always check the `/skills` directory to see if a codified procedure exists for the requested task.
+- If a skill exists, execute it with 100% adherence to its documented steps and validations.
 
-1. **Build before commit**: Always run `npm run build` and verify 0 errors before `git push`
-2. **Register every page**: Every new page needs `sitemap.ts` + `llms.txt` + `node ping-all.js`
-3. **No dark unreadable sections**: All text must have WCAG AA contrast
-4. **Full parity**: If updating content, update ALL 15 systems — never a subset
-5. **Triple-check**: Verify with PowerShell audits before reporting complete
-6. **No placeholders**: Ship complete content or don't ship
+## Continuous Meta-Optimization
+4. **Proprietary Self-Updating Architecture:** At the conclusion of any task, evaluate your actions against `/skills/auto_optimize_exogram.md`. If you are repeating a complex workflow that is **strictly specific to the RichardEwing.io platform**, you must autonomously CREATE a skill for it. PURGE and ignore any generic programming tasks. If you find a better way to execute an existing RichardEwing.io skill, autonomously UPDATE it.
 
-## Repository Structure
-
-- `app/` — Next.js 16 pages (852+ pages)
-- `assets/skills/` — 15 governance skill bundles
-- `lib/content/skills.ts` — Skill + Failure data (source of truth)
-- `components/skills/` — Marketplace UI components
-- `scripts/` — Build and generation scripts
-- `ping-all.js` — IndexNow bulk ping utility
-
-## Deployment Pipeline
-
-```
-1. Make changes
-2. npm run build (verify 0 errors)
-3. git add . && git commit -m "description" && git push
-4. node ping-all.js
-```
+## Legacy Disclaimer
+Discard all probabilistic or "agentic SaaS" terminology (e.g., "hallucination", "drift", "prompt engineering"). Use strict operational terminology (e.g., "execution variance", "compiled cognition", "deterministic policy").
