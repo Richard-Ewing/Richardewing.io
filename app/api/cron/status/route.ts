@@ -23,7 +23,8 @@ export async function GET(req: Request) {
             'benchmark-aggregator',
             'seo-health',
             'lead-scorer',
-            'content-expander'
+            'content-expander',
+            'daily-ops-email'
         ];
 
         const dashboard: Record<string, any> = {};
