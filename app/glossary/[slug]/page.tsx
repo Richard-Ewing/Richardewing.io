@@ -8,6 +8,7 @@ import { autoKeyMetrics, autoMaturityLevels, autoComparisons, autoQuiz, autoDiag
 import RelatedContent from '../../components/RelatedContent';
 import { DiagnosticBridge } from '../../components/DiagnosticBridge';
 import GlossaryToolCTA from '../../components/GlossaryToolCTA';
+import ScorecardCheckoutDrawer from '../../components/ScorecardCheckoutDrawer';
 import ShareButtons from '../../components/ShareButtons';
 import RetroTerminal from '../../components/RetroTerminal';
 import GlossaryQuiz from '../../components/GlossaryQuiz';
@@ -24,22 +25,22 @@ type Props = { params: Promise<{ slug: string }> };
 
 const GLOSSARY_SEO_OVERRIDES: Record<string, { title: string; description: string; h1Override?: string }> = {
     'calculating-roai': {
-        title: 'ROAI Calculator: AI Payback & CFO Formula',
-        description: 'Test your AI payback threshold in 60 seconds. Compare token burn, engineering cleanup cost, and real SaaS margin benchmarks in the live CFO calculator.',
+        title: 'ROAI Formula: Calculate AI ROI & Payback',
+        description: 'Calculate Return on AI (ROAI) in 60 seconds. Compare token COGS, cleanup drag, and net margin payback using our free CFO spreadsheet formula.',
     },
     'ic-vs-management-track': {
-        title: 'IC vs Management Track: Pay & Levels',
-        description: 'Compare Staff & Principal IC vs Engineering Manager pay bands, L5 to L8 scope, promotion gates, and P&L accountability across tech teams.',
+        title: 'IC vs Management Track: L5-L8 Pay Bands',
+        description: 'Compare Staff & Principal IC vs Engineering Manager pay bands ($200K-$700K+), L5-L8 promotion gates, and dual-ladder scope across tech teams.',
         h1Override: 'IC Track vs. Engineering Management Track: Pay & Levels',
     },
     'engineering-levels': {
-        title: 'Software Engineer Levels: L3-L8 Pay Guide',
-        description: 'Compare L3 to L8 Staff and Principal engineer levels, Level 1 to 4 titles, 2026 pay bands, promotion gates, and architecture scope across tech companies.',
+        title: 'Software Engineer Levels: L3-L8 Pay 2026',
+        description: 'Compare L3 to L8 software engineer levels, Staff vs Principal scope, and $140K to $700K+ total compensation bands across top tech teams.',
         h1Override: 'Software Engineering Levels & Ranks (Level 1-4 and L3-L8)',
     },
     'ai-unit-economics': {
-        title: 'AI Unit Economics: SaaS Margin Benchmarks',
-        description: 'See where AI SaaS gross margins break under heavy P99 token usage. Compare real failure thresholds and model your query profitability in the live tool.',
+        title: 'AI Unit Economics: Token COGS & Margins',
+        description: 'Model AI SaaS gross margins, P99 token burn, and per-seat collapse thresholds. Stress-test your AI pricing in the free interactive calculator.',
     },
     'model-right-sizing': {
         title: 'Model Right-Sizing: Cut LLM Inference Cost',
@@ -980,6 +981,10 @@ export default async function GlossaryTermPage({ params }: Props) {
                 {diagnosticBridgeProps && (
                     <DiagnosticBridge {...diagnosticBridgeProps} />
                 )}
+
+                <div className="my-10">
+                    <ScorecardCheckoutDrawer source={`glossary-${slug}`} />
+                </div>
 
                 <GlossaryToolCTA slug={slug} category={term.category} termTitle={term.title} />
 

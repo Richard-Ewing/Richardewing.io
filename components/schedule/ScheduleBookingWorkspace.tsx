@@ -45,14 +45,14 @@ function resolveInitialMode(typeParam: string | null, sourceParam: string | null
 
   if (
     ['15min', '15', 'intro', 'partner', 'sponsorship'].includes(normType) ||
-    normSource === 'sponsorship'
+    ['sponsorship', 'partnerships', 'partner'].includes(normSource)
   ) {
     return 'intro15';
   }
 
   if (
     ['30min', '30', 'open', 'free', 'consulting'].includes(normType) ||
-    ['open-call', 'speaking', 'exogram-demo'].includes(normSource)
+    ['open-call', 'speaking', 'exogram-demo', 'exogram', 'exogram-mcp'].includes(normSource)
   ) {
     return 'open30';
   }

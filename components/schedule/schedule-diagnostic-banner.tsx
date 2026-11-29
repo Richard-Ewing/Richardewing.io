@@ -222,14 +222,14 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     description: 'Select an Executive Advisory session below. Bring your capitalization schedules or balance sheet data to review your software asset valuation.',
   },
   'exogram': {
-    title: 'Exogram Architectural Boundary Audit & Runtime Briefing',
-    badgeLabel: 'Runtime Policy Gate',
-    description: 'Select a 30-Minute Architectural Triage or 60-Minute Working Session below. Bring your agent topology, MCP server manifests, or VPC requirements to design deterministic execution boundaries and token circuit breakers.',
+    title: 'Exogram Architectural Boundary & Memory Layer Scoping',
+    badgeLabel: 'Free 30-Min Open Call',
+    description: 'The Free 30-Min Open Call tab is pre-selected below. Pick a time to review persistent AI memory, deterministic approval gates, or enterprise MCP integration for your team.',
   },
   'exogram-demo': {
-    title: 'Exogram Live VPC Sandbox & Deployment Briefing',
-    badgeLabel: 'VPC Sandbox Provisioning',
-    description: 'Select a session below to fast-track your Exogram VPC sandbox credentials, review your cloud ingress topology, and configure EAAP v1.0 policy-as-code rules.',
+    title: 'Exogram Team Architecture & MCP Demo Call',
+    badgeLabel: 'Free 30-Min Open Call',
+    description: 'The Free 30-Min Open Call tab is pre-selected below. Pick a slot to walk through Exogram MCP deployment, encrypted memory graphs, and governed agent execution.',
   },
   'exogram-docs': {
     title: 'Exogram SDK & Runtime Integration Architecture Review',
@@ -406,6 +406,21 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Glossary Pillar Execution',
     description: 'Select a 30-minute triage or 60-minute working session below. Bring your P&L statements, LLM token bills, or R&D sprint allocations to turn these definitions into concrete margin recovery.',
   },
+  'glossary': {
+    title: 'Executive Economics & Governance Implementation Briefing',
+    badgeLabel: 'Glossary Framework Execution',
+    description: 'Select a working session below. Bring your engineering payroll, LLM token invoices, or pricing sheet to turn these economics benchmarks into an actionable margin recovery plan.',
+  },
+  'paid_sprint': {
+    title: 'Payment Confirmed: Lock In Your Kickoff or Teardown Slot',
+    badgeLabel: 'Priority Client Onboarding',
+    description: 'Thank you for completing payment. Select your 60-minute teardown or 48-hour sprint kickoff window below. Mutual NDA and intake checklist are ready immediately upon booking.',
+  },
+  'partnerships': {
+    title: 'Advisory, Licensing & Platform Partnership Introduction',
+    badgeLabel: 'Free 15-Min Partner Call',
+    description: 'The Free 15-Min Intro & Partner Call tab is pre-selected below. Pick any open time slot to discuss platform integrations, consulting licenses, or PE/VC portfolio audits.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {
@@ -439,7 +454,11 @@ export function ScheduleDiagnosticBanner() {
 
   const config =
     SOURCE_CONFIGS[source] ||
-    (source.startsWith('glossary-pillar-') ? SOURCE_CONFIGS['glossary-pillar'] : undefined) || {
+    (source.startsWith('glossary-pillar-')
+      ? SOURCE_CONFIGS['glossary-pillar']
+      : source.startsWith('glossary-')
+        ? SOURCE_CONFIGS['glossary']
+        : undefined) || {
       title: 'Reviewing Your Diagnostic Scorecard',
       badgeLabel: 'Annual Operational Drag',
       description: 'Select a 30-Minute Triage or Executive Advisory session below. Bring your data and estimates to isolate your primary capital leak.',
