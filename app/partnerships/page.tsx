@@ -303,12 +303,20 @@ export default function PartnershipsPage() {
                                             Tailored partnership agreement
                                         </div>
                                     </div>
-                                    <a
-                                        href="mailto:richardewing@exogram.ai?subject=Strategic%20Partnership%20Inquiry"
-                                        className="block text-center py-3 rounded-xl border border-emerald-600/40 hover:border-emerald-600 text-emerald-900 font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-emerald-50 transition-colors"
-                                    >
-                                        Schedule Strategic Discussion →
-                                    </a>
+                                    <div className="space-y-2.5">
+                                        <Link
+                                            href="/schedule?type=15min&source=partnerships"
+                                            className="block text-center py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-grotesk font-bold text-xs uppercase tracking-wider shadow-xs transition-colors"
+                                        >
+                                            Book 15-Min Partner Call →
+                                        </Link>
+                                        <a
+                                            href="mailto:richardewing@exogram.ai?subject=Strategic%20Partnership%20Inquiry"
+                                            className="block text-center py-2.5 rounded-xl border border-emerald-600/40 hover:border-emerald-600 text-emerald-900 font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-emerald-50 transition-colors"
+                                        >
+                                            Email Partnership Desk
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -336,11 +344,17 @@ export default function PartnershipsPage() {
                         </p>
                         
                         <div className="flex flex-wrap items-center justify-center gap-4">
-                            <a
-                                href="mailto:richardewing@exogram.ai?subject=Technology%20Partnership%20Inquiry"
+                            <Link
+                                href="/schedule?type=15min&source=partnerships"
                                 className="inline-block px-8 py-4 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-grotesk font-bold text-sm shadow-md transition-colors"
                             >
-                                Contact Engineering Team →
+                                Book 15-Min Partner Call →
+                            </Link>
+                            <a
+                                href="mailto:richardewing@exogram.ai?subject=Technology%20Partnership%20Inquiry"
+                                className="inline-block px-8 py-4 rounded-xl bg-white hover:bg-zinc-50 text-zinc-900 border border-zinc-300 font-grotesk font-bold text-sm shadow-xs transition-colors"
+                            >
+                                Email Engineering Team →
                             </a>
                             <Link
                                 href="/services"
