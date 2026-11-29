@@ -99,6 +99,9 @@ const TIER_A_COMPARE_SLUGS = new Set([
   'advisory-vs-crosslake',
   'advisory-vs-monetizely-pricingio',
   'advisory-vs-svpg',
+  'advisory-vs-ringstone',
+  'advisory-vs-holistic-ai',
+  'advisory-vs-product-institute',
 ]);
 
 function isValid200Route(routeWithOptionalHash: string): boolean {

@@ -800,6 +800,15 @@ export default function AdvisoryPage() {
             <Link href="/compare/advisory-vs-svpg" className="hover:underline">
               vs. SVPG ↗
             </Link>
+            <Link href="/compare/advisory-vs-ringstone" className="hover:underline">
+              vs. RingStone ↗
+            </Link>
+            <Link href="/compare/advisory-vs-holistic-ai" className="hover:underline">
+              vs. Holistic AI ↗
+            </Link>
+            <Link href="/compare/advisory-vs-product-institute" className="hover:underline">
+              vs. Product Institute ↗
+            </Link>
             <Link href="/compare/pricing-when-ai-agents-buy" className="hover:underline">
               Agent Buyers Pricing ↗
             </Link>

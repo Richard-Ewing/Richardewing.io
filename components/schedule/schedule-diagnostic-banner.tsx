@@ -191,6 +191,21 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'P&L & Backlog Surgery',
     description: 'Select a session below. Bring your active initiative list and maintenance payroll numbers so we can cut dead weight within two weeks.',
   },
+  'vs-ringstone': {
+    title: 'Pre-LOI PE Margin & AI Cost Audit ($15,000 Fixed)',
+    badgeLabel: '14-Day Deal Room Check',
+    description: 'Select a confidential slot below. Bring your target summary, top customer usage bills, and backlog questions so we lock down profit risks before exclusivity closes.',
+  },
+  'vs-holistic-ai': {
+    title: 'Hard AI Contract, Spend Cap & Refund Guardrails',
+    badgeLabel: 'Operator Fix vs. Software',
+    description: 'Select a session below. Bring your live customer AI features and enterprise contract terms so we put spend ceilings and refund rules in place inside 14 to 21 days.',
+  },
+  'vs-product-institute': {
+    title: '14-Day Backlog Surgery vs. Training Cohort Review',
+    badgeLabel: 'Payroll & Roadmap Reset',
+    description: 'Select a working session below. Bring your active project list and headcount split so we free trapped engineering capacity before your next board review.',
+  },
   'ai-guardrails': {
     title: 'AI Guardrails & Runtime Execution Architecture Briefing',
     badgeLabel: 'Deterministic Runtime Boundary',

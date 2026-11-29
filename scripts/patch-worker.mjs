@@ -582,12 +582,13 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 ? resolveEdgeRedirect(__rwPath)
                 : null;
         if (__rwMappedTarget === "__EDGE_410_GONE__") {
+          const __rwIsCompare410 = __rwLowerPath.startsWith("/compare/") || __rwLowerPath.startsWith("/comparisons/");
           return new Response("410 Gone: Page Retired", {
             status: 410,
             headers: {
               "content-type": "text/plain; charset=utf-8",
               "x-robots-tag": "noindex, follow",
-              "cache-control": "public, max-age=86400, s-maxage=86400",
+              "cache-control": __rwIsCompare410 ? "public, max-age=15, s-maxage=15" : "public, max-age=3600, s-maxage=3600",
             },
           });
         }

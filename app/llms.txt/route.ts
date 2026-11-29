@@ -276,6 +276,9 @@ Plain-English CFO, CEO, Board, and Private Equity decision guides paired with in
 - [Richard Ewing vs. Crosslake PE Tech Audit](https://www.richardewing.io/compare/advisory-vs-crosslake): Deal-stage guide comparing fast 14-day pre-LOI operator diligence for lower-middle-market funds against institutional confirmation audits for billion-dollar buyouts.
 - [Richard Ewing vs. Monetizely & Pricing I/O](https://www.richardewing.io/compare/advisory-vs-monetizely-pricingio): Pricing advisory comparison showing when CFOs need full cost, gross margin, and engineering guardrails fixed alongside packaging rather than standalone willingness-to-pay surveys.
 - [Richard Ewing vs. SVPG Product Coaching](https://www.richardewing.io/compare/advisory-vs-svpg): Leadership turnaround comparison explaining when an embedded operator who steps into executive meetings beats long-horizon team coaching workshops.
+- [Richard Ewing vs. RingStone PE Audit](https://www.richardewing.io/compare/advisory-vs-ringstone): Private equity diligence comparison showing when deal partners need a 14-day $15,000 pre-LOI AI margin and dead-payroll audit versus an 85-area multi-person IT sweep.
+- [Richard Ewing vs. Holistic AI Guide](https://www.richardewing.io/compare/advisory-vs-holistic-ai): Practical comparison between ongoing EU AI Act compliance software subscriptions and fixed-fee 14-to-21-day customer spend caps, refund shields, and M&A dealbreaker cleanup.
+- [Richard Ewing vs. Product Institute](https://www.richardewing.io/compare/advisory-vs-product-institute): Operating model guide showing when CEOs and VPs of Product need Day-14 backlog surgery ($2,500) before enrolling managers in multi-quarter product training cohorts.
 
 ## Industry Specializations
 
