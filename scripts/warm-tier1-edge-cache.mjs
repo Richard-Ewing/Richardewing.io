@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Post-Deploy Tier-1 Edge Cache Warmer (`scripts/warm-tier1-edge-cache.mjs`)
- * Warms 44 high-intent commercial, diagnostic, and SEO routes on www.richardewing.io
+ * Warms 47 high-intent commercial, diagnostic, and SEO routes on www.richardewing.io
  * so Pillar-9 endpoints serve X-RW-Edge-Cache: HIT immediately after deployment.
  */
 
@@ -56,6 +56,9 @@ const TIER1_ROUTES = [
   '/compare/advisory-vs-crosslake',
   '/compare/advisory-vs-monetizely-pricingio',
   '/compare/advisory-vs-svpg',
+  '/compare/advisory-vs-ringstone',
+  '/compare/advisory-vs-holistic-ai',
+  '/compare/advisory-vs-product-institute',
 ];
 
 async function hitRoute(pathname) {
@@ -118,6 +121,24 @@ async function main() {
     await new Promise((r) => setTimeout(r, 1000));
     for (const idx of pendingIdx) {
       pass2[idx] = await hitRoute(TIER1_ROUTES[idx]);
+    }
+  }
+
+  // If any brand-new /compare/* route hit a cold POP during deploy rollout and got a 15s cached 410,
+  // wait 16.5s for the short 410 TTL to expire and re-warm cleanly.
+  const stale410Idx = pass2
+    .map((r, idx) => (r.status === 410 ? idx : -1))
+    .filter((idx) => idx !== -1);
+  if (stale410Idx.length > 0) {
+    await new Promise((r) => setTimeout(r, 16500));
+    for (const idx of stale410Idx) {
+      try {
+        await hitRoute(TIER1_ROUTES[idx]);
+        await new Promise((r) => setTimeout(r, 500));
+        pass2[idx] = await hitRoute(TIER1_ROUTES[idx]);
+      } catch (e) {
+        pass2[idx] = { pathname: TIER1_ROUTES[idx], status: 0, elapsedMs: 0, edgeCache: 'ERR:' + e.message };
+      }
     }
   }
 

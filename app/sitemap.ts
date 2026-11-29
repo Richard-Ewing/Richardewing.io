@@ -94,13 +94,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Truthful, deterministic release/update dates so Google trusts <lastmod> instead of ignoring uniform build timestamps.
     const DATES = {
+        wave5Golden: new Date('2026-11-29T00:00:00Z'),
         nov28Leadership: new Date('2026-11-28T00:00:00Z'),
         nov27Leadership: new Date('2026-11-27T00:00:00Z'),
         wave34: new Date('2026-11-25T00:00:00Z'),
         nov24Release: new Date('2026-11-24T00:00:00Z'),
         newGoldenSample: new Date('2026-11-23T00:00:00Z'),
         homepageFrozen: new Date('2026-10-06T00:00:00Z'),
-        hubsRefreshed: new Date('2026-11-25T00:00:00Z'),
+        hubsRefreshed: new Date('2026-11-29T00:00:00Z'),
         coreAdvisory: new Date('2026-10-28T00:00:00Z'),
         toolsSuite: new Date('2026-10-18T00:00:00Z'),
         combatSeo: new Date('2026-10-15T00:00:00Z'),
@@ -374,6 +375,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/compare/advisory-vs-crosslake`, 'weekly', 0.95, DATES.wave34);
     add(`${baseUrl}/compare/advisory-vs-monetizely-pricingio`, 'weekly', 0.95, DATES.wave34);
     add(`${baseUrl}/compare/advisory-vs-svpg`, 'weekly', 0.95, DATES.wave34);
+
+    // Nov 29 Wave 5 Golden-Sample Competitor Pages (Nov 2026)
+    add(`${baseUrl}/compare/advisory-vs-ringstone`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-holistic-ai`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-product-institute`, 'weekly', 0.95, DATES.wave5Golden);
 
     // === DYNAMICALLY GENERATED PAGES ===
 

@@ -80,6 +80,27 @@ const curattedComparisons = [
         color: 'amber'
     },
     {
+        title: 'Richard Ewing vs. RingStone (PE Technical Diligence)',
+        subtitle: '14-Day $15K Margin Audit vs. 85-Area Multi-Person Sweep',
+        description: 'Compare pre-LOI operator AI margin and dead-payroll checks against comprehensive 85-area PE IT diligence teams.',
+        href: '/compare/advisory-vs-ringstone',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. Holistic AI (Governance Software)',
+        subtitle: '14-to-21-Day Contract Guardrails vs. Annual Compliance Platform',
+        description: 'Compare ongoing EU AI Act and ISO registry software against fixed-fee contract spend caps and refund shields.',
+        href: '/compare/advisory-vs-holistic-ai',
+        color: 'emerald'
+    },
+    {
+        title: 'Richard Ewing vs. Product Institute (PM Training)',
+        subtitle: 'Day-14 Backlog Surgery vs. Multi-Quarter Training Cohorts',
+        description: 'See when structured PM training courses fit and when urgent payroll burn requires cutting dead projects first.',
+        href: '/compare/advisory-vs-product-institute',
+        color: 'amber'
+    },
+    {
         title: 'Why AI API Bills Jump 4x After Adding Tools',
         subtitle: 'Token Inflation & Schema Re-Transmission',
         description: 'Why adding web search or database tools multiplies token bills by 400% and how prompt caching solves it.',

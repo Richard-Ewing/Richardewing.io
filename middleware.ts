@@ -159,12 +159,13 @@ export default async function middleware(req: NextRequest, event: NextFetchEvent
     : null;
 
   if (mappedTarget === '__EDGE_410_GONE__') {
+    const isComparePath = pathname.startsWith('/compare/') || pathname.startsWith('/comparisons/');
     return new NextResponse('410 Gone: Page Retired', {
       status: 410,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
         'X-Robots-Tag': 'noindex, follow',
-        'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+        'Cache-Control': isComparePath ? 'public, max-age=15, s-maxage=15' : 'public, max-age=3600, s-maxage=3600',
       },
     });
   }
@@ -234,7 +235,7 @@ export default async function middleware(req: NextRequest, event: NextFetchEvent
         headers: {
           'Content-Type': 'text/plain; charset=utf-8',
           'X-Robots-Tag': 'noindex, follow',
-          'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+          'Cache-Control': 'public, max-age=15, s-maxage=15',
         },
       });
     }

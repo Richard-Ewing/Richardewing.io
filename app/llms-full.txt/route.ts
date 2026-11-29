@@ -94,6 +94,9 @@ Richard Ewing's technology and advisory portfolio is anchored in a single, five-
 - **Richard Ewing vs. Crosslake PE Tech Audit**: https://www.richardewing.io/compare/advisory-vs-crosslake - Private equity diligence comparison matching 14-day pre-LOI deal sizing against institutional post-LOI confirmation audits. Includes a Deal Size Band Selector.
 - **Richard Ewing vs. Monetizely & Pricing I/O**: https://www.richardewing.io/compare/advisory-vs-monetizely-pricingio - Product pricing comparison covering when full unit economics, deal desk guardrails, and product scope alignment must accompany packaging studies. Includes an Interactive Fit Check.
 - **Richard Ewing vs. SVPG Product Coaching**: https://www.richardewing.io/compare/advisory-vs-svpg - Honest guide contrasting hands-on executive intervention during urgent margin or turnaround pressure with long-term team coaching programs. Includes a Coaching vs. Turnaround Check.
+- **Richard Ewing vs. RingStone PE Audit**: https://www.richardewing.io/compare/advisory-vs-ringstone - Candid private equity diligence guide comparing 14-day $15,000 pre-LOI AI margin and backlog audits against comprehensive 85-area IT sweeps. Includes a 60-Second Deal Fit Scorer.
+- **Richard Ewing vs. Holistic AI Guide**: https://www.richardewing.io/compare/advisory-vs-holistic-ai - Executive governance comparison contrasting annual compliance registry software with fixed-fee 14-to-21-day customer spend caps and refund rules. Includes a Software vs. Operator Fit Check.
+- **Richard Ewing vs. Product Institute**: https://www.richardewing.io/compare/advisory-vs-product-institute - Leadership guide comparing multi-quarter product management courses against 14-day $2,500 backlog surgery when trapped payroll cannot wait. Includes a 60-Second Payroll Lag Calculator.
 
 ---
 
