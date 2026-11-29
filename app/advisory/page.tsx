@@ -783,38 +783,36 @@ export default function AdvisoryPage() {
             </Link>
         </div>
 
-        <div className="mt-6 bg-[var(--paper2)] border border-[var(--line)] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)] font-semibold">
-            Boutique &amp; Firm Comparisons:
-          </span>
-          <div className="flex flex-wrap gap-4 text-xs font-semibold text-[var(--forest)]">
-            <Link href="/compare/advisory-vs-simon-kucher" className="hover:underline">
-              vs. Simon-Kucher ↗
+        <div className="mt-6 bg-[var(--paper2)] border border-[var(--line)] rounded-xl p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink)] font-semibold">
+              Honest Firm, Platform &amp; Alternative Comparisons (Updated Nov 2026)
+            </span>
+            <Link href="/compare" className="text-xs font-semibold text-[var(--forest)] hover:underline">
+              View All Comparisons ↗
             </Link>
-            <Link href="/compare/advisory-vs-crosslake" className="hover:underline">
-              vs. Crosslake ↗
-            </Link>
-            <Link href="/compare/advisory-vs-monetizely-pricingio" className="hover:underline">
-              vs. Monetizely &amp; Pricing I/O ↗
-            </Link>
-            <Link href="/compare/advisory-vs-svpg" className="hover:underline">
-              vs. SVPG ↗
-            </Link>
-            <Link href="/compare/advisory-vs-ringstone" className="hover:underline">
-              vs. RingStone ↗
-            </Link>
-            <Link href="/compare/advisory-vs-holistic-ai" className="hover:underline">
-              vs. Holistic AI ↗
-            </Link>
-            <Link href="/compare/advisory-vs-product-institute" className="hover:underline">
-              vs. Product Institute ↗
-            </Link>
-            <Link href="/compare/pricing-when-ai-agents-buy" className="hover:underline">
-              Agent Buyers Pricing ↗
-            </Link>
-            <Link href="/compare/fractional-cpo-vs-vp-product" className="hover:underline">
-              Fractional CPO vs. VP ↗
-            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-2.5 text-xs font-semibold text-[var(--forest)]">
+            <Link href="/compare/advisory-vs-simon-kucher" className="hover:underline">vs. Simon-Kucher ↗</Link>
+            <Link href="/compare/advisory-vs-monetizely-pricingio" className="hover:underline">vs. Monetizely &amp; Pricing I/O ↗</Link>
+            <Link href="/compare/ai-pricing-newsletters-vs-sprint" className="hover:underline">Pricing Newsletters vs. Sprint ↗</Link>
+            <Link href="/compare/advisory-vs-svpg" className="hover:underline">vs. SVPG ↗</Link>
+            <Link href="/compare/advisory-vs-product-institute" className="hover:underline">vs. Product Institute ↗</Link>
+            <Link href="/compare/advisory-vs-chameleon-collective" className="hover:underline">vs. Chameleon Collective ↗</Link>
+            <Link href="/compare/advisory-vs-fractional-product-manager" className="hover:underline">vs. Fractional PM ↗</Link>
+            <Link href="/compare/advisory-vs-holistic-ai" className="hover:underline">vs. Holistic AI ↗</Link>
+            <Link href="/compare/advisory-vs-babl-ai" className="hover:underline">vs. BABL AI ↗</Link>
+            <Link href="/compare/advisory-vs-rsm" className="hover:underline">vs. RSM US ↗</Link>
+            <Link href="/compare/advisory-vs-crosslake" className="hover:underline">vs. Crosslake ↗</Link>
+            <Link href="/compare/advisory-vs-ringstone" className="hover:underline">vs. RingStone ↗</Link>
+            <Link href="/compare/advisory-vs-fortium-partners" className="hover:underline">vs. Fortium Partners ↗</Link>
+            <Link href="/compare/advisory-vs-mckinsey" className="hover:underline">vs. McKinsey ↗</Link>
+            <Link href="/compare/advisory-vs-bain" className="hover:underline">vs. Bain ↗</Link>
+            <Link href="/compare/advisory-vs-big4" className="hover:underline">vs. Big-4 Audits ↗</Link>
+            <Link href="/compare/advisory-vs-gartner" className="hover:underline">vs. Gartner ↗</Link>
+            <Link href="/compare/advisory-vs-traditional-fractional-cto" className="hover:underline">vs. Fractional CTOs ↗</Link>
+            <Link href="/compare/pricing-when-ai-agents-buy" className="hover:underline">Agent Buyers Pricing ↗</Link>
+            <Link href="/compare/fractional-cpo-vs-vp-product" className="hover:underline">Fractional CPO vs. VP ↗</Link>
           </div>
         </div>
       </section>

@@ -101,6 +101,83 @@ const curattedComparisons = [
         color: 'amber'
     },
     {
+        title: 'Richard Ewing vs. Fortium Partners (PE Interim CIO/CTO)',
+        subtitle: '14-Day Margin Audit vs. Multi-Quarter Interim Chair',
+        description: 'Compare placing an interim IT leader against a fixed $15,000 First 100 Days AI margin and repricing plan.',
+        href: '/compare/advisory-vs-fortium-partners',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. BABL AI (Bias & Compliance Audits)',
+        subtitle: 'Commercial Spend Caps vs. Regulatory Fairness Sign-Off',
+        description: 'Compare NYC Local Law 144 bias certifications against hard customer spend ceilings and refund shields.',
+        href: '/compare/advisory-vs-babl-ai',
+        color: 'emerald'
+    },
+    {
+        title: 'Richard Ewing vs. RSM US (Middle-Market Consulting)',
+        subtitle: 'Direct 14-Day Operator Sprint vs. National CPA Hierarchy',
+        description: 'Add your proposal fee plus internal executive meeting hours to compare loaded consulting costs.',
+        href: '/compare/advisory-vs-rsm',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. Chameleon Collective (Agency Squads)',
+        subtitle: 'Fix Product Margins First vs. Monthly Growth Retainers',
+        description: 'Model net cash payback when plugging leaking AI tiers before scaling agency marketing spend.',
+        href: '/compare/advisory-vs-chameleon-collective',
+        color: 'amber'
+    },
+    {
+        title: 'Richard Ewing vs. Fractional Product Manager',
+        subtitle: 'Cut Dead Projects First vs. Monthly Ritual Management',
+        description: 'Calculate how much of a fractional PM retainer would go toward managing projects you should cancel.',
+        href: '/compare/advisory-vs-fractional-product-manager',
+        color: 'amber'
+    },
+    {
+        title: 'AI Pricing Newsletters vs. 14-Day Pricing Fix',
+        subtitle: 'Credit to Growth Unhinged · Reading vs. Shipping',
+        description: 'Calculate weekly unrecovered AI margin bleed while debating benchmarks instead of updating your order form.',
+        href: '/compare/ai-pricing-newsletters-vs-sprint',
+        color: 'emerald'
+    },
+    {
+        title: 'Richard Ewing vs. McKinsey Tech Diligence (Updated Nov 2026)',
+        subtitle: 'Direct Operator Audits vs. Global Consulting Studies',
+        description: 'Compare your strategy firm proposal budget and timeline directly against fixed 14-to-21-day scopes.',
+        href: '/compare/advisory-vs-mckinsey',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. Bain Commercial Diligence (Updated Nov 2026)',
+        subtitle: 'Real Gross Profit Waterfall vs. Market Demand Slides',
+        description: 'Stress-test slide-deck EBITDA for unpriced AI usage and custom engineering drag before wire day.',
+        href: '/compare/advisory-vs-bain',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. Big-4 Tech Audits (Updated Nov 2026)',
+        subtitle: 'Zero-Overrun Fixed Ceiling vs. Time & Materials Meters',
+        description: 'Model hourly consulting rates and scope-creep overrun cones against fixed-fee diligence ceilings.',
+        href: '/compare/advisory-vs-big4',
+        color: 'cyan'
+    },
+    {
+        title: 'Richard Ewing vs. Gartner Advisory (Updated Nov 2026)',
+        subtitle: 'Pay-Per-Decision Execution vs. Annual Analyst Seats',
+        description: 'Divide annual research seat renewals by concrete P&L decisions shipped versus direct working sprints.',
+        href: '/compare/advisory-vs-gartner',
+        color: 'emerald'
+    },
+    {
+        title: 'Richard Ewing vs. Fractional CTOs (Updated Nov 2026)',
+        subtitle: 'Capped P&L Advisory vs. Metered Hourly Billing',
+        description: 'Plot cumulative hourly CTO billing against fixed 14-day sprints and capped monthly executive counsel.',
+        href: '/compare/advisory-vs-traditional-fractional-cto',
+        color: 'amber'
+    },
+    {
         title: 'Why AI API Bills Jump 4x After Adding Tools',
         subtitle: 'Token Inflation & Schema Re-Transmission',
         description: 'Why adding web search or database tools multiplies token bills by 400% and how prompt caching solves it.',

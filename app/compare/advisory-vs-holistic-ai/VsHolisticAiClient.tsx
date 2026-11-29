@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, MotionConfig } from 'framer-motion';
 import FAQItem from '@/app/components/FAQItem';
 import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
+import { ADVISORY_OFFERS, formatUsd } from '@/app/lib/advisory-offers';
 
 interface FaqEntry {
   q: string;
@@ -14,23 +15,19 @@ interface FaqEntry {
 export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
   const [goal, setGoal] = useState<'caps' | 'ma' | 'registry'>('caps');
   const [featureCount, setFeatureCount] = useState<number>(6);
+  const [quotedSoftwareYr, setQuotedSoftwareYr] = useState<number>(36000);
+  const [hoursPerFeatureYr, setHoursPerFeatureYr] = useState<number>(20);
 
-  const internalHoursYr1 = featureCount * 24 + 90;
-  const recommendedFee = goal === 'ma' ? '$7,500 (21-Day Sprint)' : '$2,500 (14-Day Sprint)';
+  const internalHoursYr1 = featureCount * hoursPerFeatureYr;
+  const ewingFee =
+    goal === 'ma' ? ADVISORY_OFFERS.BUILD_SPRINT_21D_USD : ADVISORY_OFFERS.SPRINT_14D_USD;
+  const ewingLabel =
+    goal === 'ma'
+      ? `${formatUsd(ewingFee)} (${ADVISORY_OFFERS.BUILD_SPRINT_21D_DAYS}-Day Sprint)`
+      : `${formatUsd(ewingFee)} (${ADVISORY_OFFERS.SPRINT_14D_DAYS}-Day Sprint)`;
   const pickHolistic = goal === 'registry' && featureCount >= 12;
-
-  const laneSteps =
-    goal === 'registry'
-      ? [
-          { title: '1. Inventory', sub: 'Log every internal tool', w: 96, color: '#29473b' },
-          { title: '2. Policy Binder', sub: 'EU AI Act & ISO logs', w: 94, color: '#29473b' },
-          { title: '3. Spend Caps', sub: 'Contract & margin walls', w: 34, color: '#b77a35' },
-        ]
-      : [
-          { title: '1. Inventory', sub: 'Audit live customer tools', w: 86, color: '#52525b' },
-          { title: '2. Refund Rules', sub: 'Stop unapproved promises', w: 96, color: '#047857' },
-          { title: '3. Spend Caps', sub: 'Hard per-account ceiling', w: 98, color: '#b77a35' },
-        ];
+  const cashKeptYr1 = Math.max(0, quotedSoftwareYr - ewingFee);
+  const maxBar = Math.max(quotedSoftwareYr, ewingFee, 1);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -47,9 +44,12 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
             </h1>
             <p className="text-[16px] sm:text-[17.5px] leading-relaxed text-zinc-200 max-w-3xl mb-8">
               Holistic AI sells enterprise compliance software built to document EU AI Act, ISO
-              42001, and risk inventories across big organizations. I step in for 14 to 21 days
-              ($2,500 to $7,500 fixed) to cap runaway customer usage bills, tighten refund rules,
-              and remove M&amp;A dealbreakers with zero annual license.
+              42001, and risk inventories across big organizations. I step in for{' '}
+              {ADVISORY_OFFERS.SPRINT_14D_DAYS} to {ADVISORY_OFFERS.BUILD_SPRINT_21D_DAYS} days (
+              {formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)} to{' '}
+              {formatUsd(ADVISORY_OFFERS.BUILD_SPRINT_21D_USD)} fixed) so we cap runaway customer
+              usage bills, tighten refund rules, and remove M&amp;A dealbreakers with zero annual
+              license.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -57,20 +57,20 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 style={{ color: '#09090b' }}
                 className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#d8c7a8] !text-zinc-950 font-semibold text-sm hover:opacity-95 transition-opacity min-h-[44px]"
               >
-                Check software vs. operator fit ↗
+                Model your software quote vs. fix ↗
               </a>
               <Link
                 href="/schedule?source=vs-holistic-ai"
                 style={{ color: '#ffffff' }}
                 className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-white/30 !text-white font-semibold text-sm hover:bg-white/10 transition-colors min-h-[44px]"
               >
-                Book a $450 risk &amp; margin review
+                Book a {formatUsd(ADVISORY_OFFERS.TEARDOWN_60MIN_USD)} risk &amp; margin review
               </Link>
             </div>
           </div>
         </section>
 
-        {/* 02. COMPLIANCE REGISTRY VS COMMERCIAL GUARDRAIL BOUNDARY SVG */}
+        {/* 02. LIVE YEAR-1 CASH & UPKEEP BOUNDARY SVG */}
         <section className="max-w-[var(--max)] mx-auto px-[5vw] py-14">
           <div className="bg-white border border-[var(--line)] rounded-2xl p-6 sm:p-9">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
@@ -83,7 +83,7 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 </h2>
               </div>
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                Source baseline: Holistic AI public platform scope (Nov 2026)
+                Chart scales live from your quote &amp; feature count below
               </span>
             </div>
 
@@ -92,33 +92,48 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 viewBox="0 0 640 165"
                 className="w-full h-auto block"
                 role="img"
-                aria-label="Three-stage comparison between compliance inventory and commercial guardrails"
+                aria-label="Live Year-1 cost comparison between your quoted governance software license and Richard Ewing fixed guardrail sprint"
               >
-                <title>Compliance registry coverage versus hard commercial guardrails</title>
-                {laneSteps.map((step, i) => {
-                  const y = 12 + i * 50;
-                  return (
-                    <g key={step.title}>
-                      <text x={8} y={y + 18} fill="#1e2924" fontSize="13" fontWeight="700" fontFamily="var(--sans)">
-                        {step.title}
-                      </text>
-                      <text x={8} y={y + 34} fill="#52525b" fontSize="11" fontFamily="var(--sans)">
-                        {step.sub}
-                      </text>
-                      <rect x={185} y={y + 10} width={445} height={24} rx={6} fill="#ffffff" stroke="#dfd9cd" />
-                      <motion.rect
-                        x={185}
-                        y={y + 10}
-                        height={24}
-                        rx={6}
-                        fill={step.color}
-                        initial={false}
-                        animate={{ width: (step.w / 100) * 445 }}
-                        transition={{ type: 'spring', stiffness: 120, damping: 20, delay: i * 0.06 }}
-                      />
-                    </g>
-                  );
-                })}
+                <title>Your quoted Year-1 software fee versus Richard Ewing fixed sprint</title>
+                <text x={8} y={28} fill="#1e2924" fontSize="13" fontWeight="700" fontFamily="var(--sans)">
+                  Quoted Annual Platform
+                </text>
+                <text x={8} y={44} fill="#52525b" fontSize="11" fontFamily="var(--mono)">
+                  {formatUsd(quotedSoftwareYr)}/yr + {internalHoursYr1} staff hrs
+                </text>
+                <rect x={215} y={18} width={415} height={26} rx={6} fill="#ffffff" stroke="#dfd9cd" />
+                <motion.rect
+                  x={215}
+                  y={18}
+                  height={26}
+                  rx={6}
+                  fill="#29473b"
+                  initial={false}
+                  animate={{ width: Math.max(24, (quotedSoftwareYr / maxBar) * 415) }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+                />
+
+                <text x={8} y={84} fill="#1e2924" fontSize="13" fontWeight="700" fontFamily="var(--sans)">
+                  Richard Ewing Fixed Sprint
+                </text>
+                <text x={8} y={100} fill="#52525b" fontSize="11" fontFamily="var(--mono)">
+                  {ewingLabel} · $0 renewal
+                </text>
+                <rect x={215} y={74} width={415} height={26} rx={6} fill="#ffffff" stroke="#dfd9cd" />
+                <motion.rect
+                  x={215}
+                  y={74}
+                  height={26}
+                  rx={6}
+                  fill="#b77a35"
+                  initial={false}
+                  animate={{ width: Math.max(24, (ewingFee / maxBar) * 415) }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+                />
+
+                <text x={8} y={145} fill="#162e26" fontSize="12" fontWeight="700" fontFamily="var(--mono)">
+                  YEAR-1 LICENSE DIFFERENCE ON YOUR NUMBERS: {formatUsd(cashKeptYr1)} KEPT IN CASH
+                </text>
               </svg>
             </div>
 
@@ -129,8 +144,8 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 </span>
                 <p className="text-[14.5px] leading-relaxed text-[var(--ink)] m-0">
                   If your General Counsel must keep an evergreen compliance binder for European
-                  regulators, ISO 42001 auditors, and annual bias reports across forty internal
-                  models, buy Holistic AI. Ongoing software is built for permanent recordkeeping.
+                  regulators, ISO 42001 auditors, and annual bias reports across dozens of internal
+                  tools, buy Holistic AI. Ongoing software is built for permanent recordkeeping.
                 </p>
               </div>
               <div className="p-5 rounded-xl bg-[#faf8f2] border border-[var(--line)]">
@@ -140,8 +155,8 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 <p className="text-[14.5px] leading-relaxed text-[var(--ink)] m-0">
                   Most mid-market software companies do not have a paperwork crisis. They have
                   customer-facing AI tools making unapproved refund promises, exposing wrong account
-                  records, or running uncapped compute bills on flat contracts. Fix those before
-                  buying governance shelfware.
+                  records, or running uncapped compute bills on flat contracts. We fix those before
+                  you buy governance shelfware.
                 </p>
               </div>
             </div>
@@ -155,7 +170,7 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
               60-SECOND GOVERNANCE FIT CHECK
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl leading-tight font-medium text-[var(--ink)] mb-6">
-              Do you need an annual software license or a 14-day fix?
+              Enter your quote and feature count to compare both options
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -189,6 +204,25 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
 
                 <div>
                   <div className="flex justify-between text-sm font-semibold text-[var(--ink)] mb-1.5">
+                    <label htmlFor="holistic-quote">Quoted annual governance software license</label>
+                    <span className="font-mono text-[var(--forest)]">
+                      {formatUsd(quotedSoftwareYr)}/yr
+                    </span>
+                  </div>
+                  <input
+                    id="holistic-quote"
+                    type="range"
+                    min={10000}
+                    max={100000}
+                    step={2000}
+                    value={quotedSoftwareYr}
+                    onChange={(e) => setQuotedSoftwareYr(Number(e.target.value))}
+                    className="w-full accent-[var(--forest)] h-2 cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-sm font-semibold text-[var(--ink)] mb-1.5">
                     <label htmlFor="ai-features-count">Live AI features your company manages</label>
                     <span className="font-mono text-[var(--forest)]">{featureCount} features</span>
                   </div>
@@ -203,6 +237,25 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                     className="w-full accent-[var(--forest)] h-2 cursor-pointer"
                   />
                 </div>
+
+                <div>
+                  <div className="flex justify-between text-sm font-semibold text-[var(--ink)] mb-1.5">
+                    <label htmlFor="upkeep-hrs">Internal upkeep hours per feature each year</label>
+                    <span className="font-mono text-[var(--forest)]">
+                      {hoursPerFeatureYr} hrs/feature
+                    </span>
+                  </div>
+                  <input
+                    id="upkeep-hrs"
+                    type="range"
+                    min={4}
+                    max={40}
+                    step={2}
+                    value={hoursPerFeatureYr}
+                    onChange={(e) => setHoursPerFeatureYr(Number(e.target.value))}
+                    className="w-full accent-[var(--forest)] h-2 cursor-pointer"
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-5 bg-[var(--forest2)] text-white rounded-2xl p-6">
@@ -212,12 +265,12 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                 <h3 className="font-serif text-2xl text-white mb-3">
                   {pickHolistic
                     ? 'Buy Holistic AI for permanent audit logging'
-                    : `Install hard guardrails first: ${recommendedFee}`}
+                    : `Install hard guardrails first: ${ewingLabel}`}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                   <div className="bg-white/10 rounded-xl p-3.5 border border-white/15">
                     <span className="block font-mono text-[10px] uppercase text-zinc-200">
-                      Est. Staff Upkeep / Yr
+                      Your Staff Upkeep / Yr
                     </span>
                     <span className="font-serif text-xl font-bold text-white">
                       {internalHoursYr1} hrs
@@ -225,20 +278,20 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
                   </div>
                   <div className="bg-white/10 rounded-xl p-3.5 border border-white/15">
                     <span className="block font-mono text-[10px] uppercase text-zinc-200">
-                      Ewing Sprint Fee
+                      Year-1 Cash Kept
                     </span>
                     <span className="font-serif text-xl font-bold text-[#f3e3c6]">
-                      {goal === 'ma' ? '$7,500' : '$2,500'}
+                      {formatUsd(cashKeptYr1)}
                     </span>
                   </div>
                 </div>
                 <p className="text-[13.5px] leading-relaxed text-zinc-100 mb-5">
                   {pickHolistic
-                    ? `With ${featureCount} live AI tools under formal regulatory review, an ongoing platform justifies the internal staff hours (${internalHoursYr1} hrs/yr) to maintain continuous audit trails.`
-                    : `Managing ${featureCount} features does not justify an annual governance subscription before your pricing caps, refund limits, and data boundaries are fixed.`}
+                    ? `With ${featureCount} live AI tools under formal regulatory review, your ${formatUsd(quotedSoftwareYr)}/yr platform quote and ${internalHoursYr1} staff upkeep hours make sense for permanent audit logs.`
+                    : `Managing ${featureCount} features does not justify spending ${formatUsd(quotedSoftwareYr)}/yr on governance software before we lock down your pricing caps, refund limits, and data boundaries for ${formatUsd(ewingFee)}.`}
                 </p>
                 <Link
-                  href={`/schedule?source=vs-holistic-ai&leak=${encodeURIComponent(`${featureCount} AI Features (${goal})`)}`}
+                  href={`/schedule?source=vs-holistic-ai&leak=${encodeURIComponent(`${formatUsd(cashKeptYr1)} Kept vs ${featureCount} Features`)}`}
                   style={{ color: '#09090b' }}
                   className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#d8c7a8] !text-zinc-950 font-semibold text-sm hover:opacity-95 transition-opacity min-h-[44px]"
                 >
@@ -254,9 +307,9 @@ export default function VsHolisticAiClient({ faqs }: { faqs: FaqEntry[] }) {
           <ScorecardCheckoutDrawer
             source="vs-holistic-ai"
             metricLabel="Zero Annual Lock-In"
-            metricValue="$2,500 to $7,500"
+            metricValue={`${formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)} to ${formatUsd(ADVISORY_OFFERS.BUILD_SPRINT_21D_USD)}`}
             headline="Install Hard Contract & Cost Guardrails Before Buying Compliance Software"
-            subheadline="Start with the $29 executive workbook, bring your riskiest AI feature to a $450 teardown, or ship full guardrails in 14 to 21 days."
+            subheadline={`Start with the ${formatUsd(ADVISORY_OFFERS.WORKBOOK_KIT_USD)} executive workbook, bring your riskiest AI feature to a ${formatUsd(ADVISORY_OFFERS.TEARDOWN_60MIN_USD)} teardown, or ship full guardrails in 14 to 21 days.`}
           />
 
           <div className="mt-12 max-w-4xl">

@@ -211,6 +211,66 @@ export default function ForInvestorsPage() {
                                     Run Deal Fit Scorer &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-fortium-partners"
+                                className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-cyan-900 uppercase tracking-widest block mb-2">
+                                        Interim vs. Margin Audit
+                                    </span>
+                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 group-hover:text-cyan-900 mb-2">
+                                        Richard Ewing vs. Fortium Partners
+                                    </h3>
+                                    <p className="text-sm text-zinc-900 leading-relaxed mb-4">
+                                        Model monthly interim CIO/CTO seats against a fixed 14-day $15,000 First 100 Days margin plan.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-cyan-900 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Model Outflow Staircase &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-bain"
+                                className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-cyan-900 uppercase tracking-widest block mb-2">
+                                        EBITDA Waterfall
+                                    </span>
+                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 group-hover:text-cyan-900 mb-2">
+                                        Richard Ewing vs. Bain Commercial DD
+                                    </h3>
+                                    <p className="text-sm text-zinc-900 leading-relaxed mb-4">
+                                        Stress-test slide-deck software margins for unpriced AI bills and custom build drag before wire day.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-cyan-900 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Check Real Profit Bridge &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-big4"
+                                className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-cyan-900 uppercase tracking-widest block mb-2">
+                                        Zero-Overrun Diligence
+                                    </span>
+                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 group-hover:text-cyan-900 mb-2">
+                                        Richard Ewing vs. Big-4 &amp; McKinsey
+                                    </h3>
+                                    <p className="text-sm text-zinc-900 leading-relaxed mb-4">
+                                        Compare hourly consulting meters and scope overrun cones against fixed-fee 14-day ceilings.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-cyan-900 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Model Fixed Ceiling &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 

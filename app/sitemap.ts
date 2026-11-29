@@ -376,10 +376,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/compare/advisory-vs-monetizely-pricingio`, 'weekly', 0.95, DATES.wave34);
     add(`${baseUrl}/compare/advisory-vs-svpg`, 'weekly', 0.95, DATES.wave34);
 
-    // Nov 29 Wave 5 Golden-Sample Competitor Pages (Nov 2026)
+    // Nov 29 Wave 5 Golden-Sample & Complete Competitor Suite + Legacy Refreshes (Nov 2026)
     add(`${baseUrl}/compare/advisory-vs-ringstone`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-holistic-ai`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-product-institute`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-fortium-partners`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-babl-ai`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-rsm`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-chameleon-collective`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-fractional-product-manager`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/ai-pricing-newsletters-vs-sprint`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-mckinsey`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-bain`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-big4`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-gartner`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-traditional-fractional-cto`, 'weekly', 0.95, DATES.wave5Golden);
 
     // === DYNAMICALLY GENERATED PAGES ===
 

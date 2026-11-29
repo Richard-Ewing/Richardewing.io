@@ -206,6 +206,61 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Payroll & Roadmap Reset',
     description: 'Select a working session below. Bring your active project list and headcount split so we free trapped engineering capacity before your next board review.',
   },
+  'vs-fortium': {
+    title: 'PE Margin Audit vs. Interim Executive Placement',
+    badgeLabel: 'First 100 Days & Cash Plan',
+    description: 'Select a confidential operating partner slot below. Bring your portfolio AI bills and interim quote so we isolate profit leaks in 14 days.',
+  },
+  'vs-babl-ai': {
+    title: 'Commercial AI Spend Caps & Refund Guardrails',
+    badgeLabel: 'Profit & Action Boundaries',
+    description: 'Select a session below. Bring your live customer AI workflows so we install spend ceilings and human approval walls alongside any compliance work.',
+  },
+  'vs-rsm': {
+    title: 'Direct 14-Day P&L Sprint vs. National CPA Proposal',
+    badgeLabel: 'Zero Consulting Overhead',
+    description: 'Select a CFO working slot below. Bring your price sheet and active backlog so we lock down margin fixes directly in two weeks.',
+  },
+  'vs-chameleon': {
+    title: 'Product Margin Repair Before Agency Demand Spend',
+    badgeLabel: 'Unit Profit Sequence Check',
+    description: 'Select a CEO session below. Bring your current price tiers and growth plan so we plug unit leaks before scaling marketing spend.',
+  },
+  'vs-fractional-pm': {
+    title: '14-Day Backlog Cut Before Monthly PM Retainer',
+    badgeLabel: 'Cut Dead Work First',
+    description: 'Select a founder session below. Bring your active initiative list so we cancel unprofitable projects before paying recurring PM fees.',
+  },
+  'newsletters-vs-sprint': {
+    title: 'Turn Pricing Benchmarks Into Your Live Order Form',
+    badgeLabel: '14-Day Pricing Execution',
+    description: 'Select a working session below. Bring your current pricing page and top 20 customer usage rows so we ship a profitable tier structure.',
+  },
+  'vs-mckinsey': {
+    title: 'Direct Operator Diligence vs. Global Strategy Study',
+    badgeLabel: 'Fixed 14-to-21-Day Scope',
+    description: 'Select a confidential executive slot below. Bring your diligence questions or active consulting scope for direct software margin clarity.',
+  },
+  'vs-bain': {
+    title: 'Software Unit Profit Verification Alongside Commercial DD',
+    badgeLabel: 'EBITDA & Margin Proof',
+    description: 'Select a deal-team slot below. Bring your target revenue and reported gross margin so we verify whether customer AI costs scale profitably.',
+  },
+  'vs-big4': {
+    title: 'Zero-Overrun Fixed-Fee Product & Backlog Audit',
+    badgeLabel: 'No Hourly Change Orders',
+    description: 'Select a CFO slot below. Bring your hourly audit estimate and top risk questions so we lock in a clear 14-day fixed scope.',
+  },
+  'vs-gartner': {
+    title: 'Pay-Per-Decision Execution vs. Annual Research Seats',
+    badgeLabel: 'Your Own Numbers First',
+    description: 'Select a working slot below. Bring your price sheet, roadmap, or upcoming QBR deck so we build answers inside your real spreadsheet.',
+  },
+  'vs-fractional-cto': {
+    title: 'Capped P&L Advisory vs. Metered Hourly CTO Billing',
+    badgeLabel: 'Fixed Outcome Ceiling',
+    description: 'Select a CEO session below. Bring your technology spend and margin goals so we align engineering output directly with net profit.',
+  },
   'ai-guardrails': {
     title: 'AI Guardrails & Runtime Execution Architecture Briefing',
     badgeLabel: 'Deterministic Runtime Boundary',

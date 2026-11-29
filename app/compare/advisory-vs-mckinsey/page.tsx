@@ -1,135 +1,113 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
-import ProductBridgeCard from '@/app/components/ProductBridgeCard';
+import VsMckinseyClient from './VsMckinseyClient';
+
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+McKinsey&category=Diligence+Comparison&readingTime=Updated+Nov+2026&ml=Fixed+Scope&mv=%247%2C500+to+%2415%2C000';
 
 export const metadata: Metadata = {
-  title: 'Advisory vs McKinsey Due Diligence',
-  description: 'Compare Richard Ewing R&D capital audits with McKinsey tech due diligence. Replace survey checklists with empirical codebase analysis and unit economics.',
-  alternates: { canonical: 'https://www.richardewing.io/compare/advisory-vs-mckinsey' },
+  title: 'Richard Ewing vs. McKinsey Diligence',
+  description:
+    'Updated November 2026 comparison between McKinsey global transformation consulting and Richard Ewing fixed-fee 14-to-21-day margin and diligence sprints.',
+  alternates: {
+    canonical: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
+  },
   openGraph: {
-    title: 'Richard Ewing Advisory vs McKinsey Tech Due Diligence',
-    description: 'Empirical codebase and R&D capital audits vs survey-based management consulting checklists.',
+    title: 'Richard Ewing vs. McKinsey Diligence | Richard Ewing',
+    description:
+      'Compare global multi-continent consulting programs against fixed-fee 14-to-21-day product profit, AI cost, and backlog audits.',
     url: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
-    type: 'website',
+    type: 'article',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. McKinsey Diligence' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Richard Ewing vs. McKinsey Diligence | Richard Ewing',
+    description:
+      'Compare global multi-continent consulting programs against fixed-fee 14-to-21-day product profit, AI cost, and backlog audits.',
+    images: [OG_IMAGE],
   },
 };
 
+const FAQ_ITEMS = [
+  {
+    q: 'When should a board hire McKinsey instead of Richard Ewing?',
+    a: 'Hire McKinsey when a public-company board is reorganizing ten thousand employees across multiple continents after a mega-merger and needs dozens of global consultants coordinating every business unit at once.',
+  },
+  {
+    q: 'What changes when you work directly with Richard Ewing instead of a giant firm?',
+    a: 'You never sit through a senior partner pitch only to watch recent graduates interview your engineers for six weeks. You and I look straight at your customer bills, engineering payroll, and pricing tiers so you receive concrete cash decisions in two to three weeks.',
+  },
+  {
+    q: 'How are your fees structured for mid-market diligence and turnaround work?',
+    a: 'Every engagement carries a published fixed fee: $450 for a sixty-minute working teardown, $2,500 for a 14-day margin and backlog sprint, $7,500 for a 21-day build and audit sprint, or $15,000 for a standalone 14-day PE diligence audit.',
+  },
+  {
+    q: 'Will your written findings hold up in front of institutional investors or lenders?',
+    a: 'Yes. Everything we deliver is tied directly to real customer billing rows, payroll allocation, and contract terms rather than subjective maturity scores, so CFOs and deal partners can defend every line in committee.',
+  },
+];
+
 export default function AdvisoryVsMcKinseyPage() {
-  const faqSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How does a Richard Ewing R&D Capital Audit compare to McKinsey Tech Due Diligence?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'McKinsey relies primarily on high-level management interviews, qualitative scorecards, and strategy frameworks. Richard Ewing Advisory performs empirical codebase diagnostics, Product Debt Index (PDI) financial modeling, AI unit economics calculations, and Technical Insolvency Date determination.',
-        },
+    '@type': 'Article',
+    headline: 'A board deck built by recent graduates will not catch a failing software margin.',
+    description:
+      'McKinsey leads massive multi-continent reorganizations for Fortune 500 boards. Richard Ewing delivers fixed-fee 14-to-21-day product P&L, AI cost, and PE diligence audits ($7,500 to $15,000) directly with your CEO and CFO.',
+    datePublished: '2026-07-15',
+    dateModified: '2026-11-29',
+    image: OG_IMAGE,
+    author: {
+      '@type': 'Person',
+      name: 'Richard Ewing',
+      url: 'https://www.richardewing.io/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Richard Ewing Advisory',
+      url: 'https://www.richardewing.io',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
       },
+    },
+    mainEntityOfPage: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://www.richardewing.io/compare' },
       {
-        '@type': 'Question',
-        name: 'What is the pricing and timeline difference between Richard Ewing Advisory and McKinsey?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'McKinsey tech engagements typically run 8 to 12 weeks with fees ranging from $150,000 to $500,000+. Richard Ewing R&D Capital Audits are fixed-fee ($7,500) completed in 3 weeks with clear, quantitative deliverables.',
-        },
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Richard Ewing vs. McKinsey Diligence',
+        item: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
       },
     ],
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
-    <main className="min-h-screen bg-[var(--paper,#f4f1e9)] pt-32 pb-24 text-zinc-900">
+    <main className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pt-24 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <BreadcrumbSchema items={[
-        { name: 'Compare', url: 'https://www.richardewing.io/compare' },
-        { name: 'Advisory vs McKinsey', url: 'https://www.richardewing.io/compare/advisory-vs-mckinsey' },
-      ]} />
-
-      <div className="page-container max-w-4xl mx-auto px-6">
-        <div className="mb-6 flex items-center gap-2 text-xs font-mono font-bold text-zinc-700 uppercase tracking-widest">
-          <Link href="/compare" className="hover:text-zinc-950 transition-colors">Compare</Link>
-          <span>/</span>
-          <span className="text-[var(--gold,#b77a35)] font-extrabold">Richard Ewing Advisory vs McKinsey &amp; Company</span>
-        </div>
-
-        <div className="mb-12 border-b border-[var(--line,#e2ded4)] pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] text-[var(--forest2,#162e26)] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold,#b77a35)]" />
-            <span>Empirical Methodology &bull; Capital Due Diligence</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[var(--forest2,#162e26)] mb-6 tracking-tight">
-            Richard Ewing Advisory vs. McKinsey Tech Due Diligence
-          </h1>
-          <p className="text-xl text-zinc-800 leading-relaxed font-medium">
-            Empirical Code &amp; Cloud Telemetry Audits vs. Management Interview Checklists. A methodology comparison for CFOs, Board Members, and PE Operating Partners.
-          </p>
-        </div>
-
-        {/* Comparison Matrix Table */}
-        <section className="mb-16 bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] rounded-2xl p-6 sm:p-8 shadow-sm overflow-x-auto">
-          <h2 className="text-2xl font-bold font-serif text-[var(--forest2,#162e26)] mb-6">Methodology &amp; Deliverable Comparison</h2>
-          <table className="w-full text-left text-sm font-sans border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--line,#e2ded4)] font-mono text-xs text-zinc-600 uppercase tracking-wider">
-                <th className="py-4 px-4">Evaluation Dimension</th>
-                <th className="py-4 px-4 bg-[var(--forest2,#162e26)]/10 text-[var(--forest2,#162e26)] font-bold border-x border-[var(--line,#e2ded4)]">Richard Ewing Advisory</th>
-                <th className="py-4 px-4 text-zinc-700">McKinsey Digital / Tech Due Diligence</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line,#e2ded4)]">
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Audit Foundation</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Empirical Codebase &amp; Cloud Telemetry Diagnostics</td>
-                <td className="py-4 px-4 text-zinc-700">Executive &amp; Management Interviews</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Primary Metric</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Technical Insolvency Date &amp; Product Debt Index ($)</td>
-                <td className="py-4 px-4 text-zinc-700">Qualitative Maturity Scorecard (1-5)</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">AI Unit Economics</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Inference Cost Margin Erosion per Feature Interaction</td>
-                <td className="py-4 px-4 text-zinc-700">Strategic AI Transformation Frameworks</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Turnaround &amp; Fee Structure</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">3 Weeks Fixed ($7,500 Audit / $450 Gut-Check)</td>
-                <td className="py-4 px-4 text-zinc-700">8–12 Weeks T&amp;M ($150,000–$500,000+)</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Runtime Enforcement Integration</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Direct Gateway Integration with Exogram Platform</td>
-                <td className="py-4 px-4 text-zinc-700">Hand-off to Third-Party SI Partners</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        {/* Narrative Section */}
-        <section className="mb-16 space-y-8">
-          <div className="bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] rounded-2xl p-6 sm:p-8 shadow-sm">
-            <h3 className="text-xl font-bold font-serif text-[var(--forest2,#162e26)] mb-3">Why Empirical Code Diagnostics Beat Interview Checklists</h3>
-            <p className="text-zinc-800 leading-relaxed font-medium text-base mb-4">
-              Traditional management consulting firms audit technology organizations by interviewing key personnel and reviewing org charts. In an age of AI-augmented software development, management interviews miss the invisible accumulation of technical debt and unverified AI code.
-            </p>
-            <p className="text-zinc-800 leading-relaxed font-medium text-base">
-              <strong>Richard Ewing Advisory measures the code, not opinions.</strong> We calculate exact dollar figures for your R&amp;D waste, establish your Technical Insolvency Date, and provide actionable 90-day remediation roadmaps.
-            </p>
-          </div>
-        </section>
-
-        <ProductBridgeCard variant="both" />
-
-        <div className="text-center pt-8">
-          <Link href="/services" className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--forest2,#162e26)] hover:bg-[var(--forest,#224b3d)] text-[var(--paper,#f4f1e9)] font-bold font-mono text-xs uppercase tracking-widest rounded-xl transition-all shadow-md border border-[var(--gold,#b77a35)]/40">
-            View Advisory Packages &amp; Rates <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
+      <VsMckinseyClient faqs={FAQ_ITEMS} />
     </main>
   );
 }

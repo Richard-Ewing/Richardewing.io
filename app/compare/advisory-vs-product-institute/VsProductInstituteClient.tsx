@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, MotionConfig } from 'framer-motion';
 import FAQItem from '@/app/components/FAQItem';
 import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
+import { ADVISORY_OFFERS, formatUsd } from '@/app/lib/advisory-offers';
 
 interface FaqEntry {
   q: string;
@@ -13,12 +14,17 @@ interface FaqEntry {
 
 export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] }) {
   const [teamSize, setTeamSize] = useState<number>(32);
+  const [monthlyCostPerPerson, setMonthlyCostPerPerson] = useState<number>(14000);
   const [wastePct, setWastePct] = useState<number>(30);
 
-  const avgMonthlyLoadedPerPerson = 15500;
-  const monthlyPayrollStuck = Math.round(teamSize * avgMonthlyLoadedPerPerson * (wastePct / 100));
+  const monthlyPayrollStuck = Math.round(teamSize * monthlyCostPerPerson * (wastePct / 100));
   const twoQuarterLagCost = monthlyPayrollStuck * 6;
-  const surgeryMode = wastePct >= 25 || monthlyPayrollStuck >= 90000;
+  const surgeryMode = wastePct >= 25 || monthlyPayrollStuck >= 80000;
+
+  // Dynamic SVG path driven directly by user's wastePct (10..60)
+  const recoveredY = Math.round(150 - (wastePct / 60) * 110);
+  const slowMidY = Math.round(154 - (wastePct / 60) * 44);
+  const slowEndY = Math.round(150 - (wastePct / 60) * 86);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -36,29 +42,30 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
               </h1>
               <p className="text-[16px] sm:text-[17.5px] leading-relaxed text-[var(--muted)] max-w-3xl mb-7">
                 Product Institute, founded by Melissa Perri, runs respected product management
-                courses and multi-month operating model academies. I run fixed-fee 14-day backlog
-                surgery ($2,500) for CEOs and VPs of Product who need payroll freed and losing work
-                cut this month, not two quarters from now.
+                courses and multi-month operating model academies. I run fixed-fee{' '}
+                {ADVISORY_OFFERS.SPRINT_14D_DAYS}-day backlog surgery (
+                {formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)}) so we free your trapped payroll and cut
+                losing work this month instead of waiting two quarters.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a href="#surgery-calc" className="button button-gold">
                   Calculate two-quarter waiting cost ↗
                 </a>
                 <Link href="/schedule?source=vs-product-institute" className="button button-outline">
-                  Book a $450 roadmap teardown
+                  Book a {formatUsd(ADVISORY_OFFERS.TEARDOWN_60MIN_USD)} roadmap teardown
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 02. TRAINING CURVE VS DAY-14 BACKLOG SURGERY SVG + FOREST LEDGER */}
+        {/* 02. LIVE DYNAMIC TRAINING CURVE VS DAY-14 BACKLOG SURGERY SVG + FOREST LEDGER */}
         <section className="max-w-[var(--max)] mx-auto px-[5vw] py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7 bg-white border border-[var(--line)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--gold)] block mb-1">
-                  TIME TO RECOVERED PAYROLL (MONTHS 1 TO 6)
+                  LIVE RECOVERED CAPACITY CURVE ({wastePct}% TRAPPED PAYROLL)
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl leading-tight font-medium text-[var(--ink)] mb-5">
                   Classroom habits compound slowly. Cutting dead work pays back on Day 14.
@@ -69,39 +76,43 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
                     viewBox="0 0 600 195"
                     className="w-full h-auto block"
                     role="img"
-                    aria-label="Six-month curve comparing 14-day backlog surgery against multi-quarter training cohorts"
+                    aria-label="Dynamic six-month payroll recovery curve computed from your headcount and low-return roadmap share"
                   >
-                    <title>Recovered capacity timeline: 14-day surgery vs 6-month training</title>
+                    <title>Live recovered payroll timeline: 14-day surgery vs 6-month training</title>
                     <line x1={48} y1={160} x2={576} y2={160} stroke="#dfd9cd" strokeWidth={1.5} />
                     <line x1={48} y1={24} x2={48} y2={160} stroke="#dfd9cd" strokeWidth={1.5} />
 
                     <motion.path
-                      d="M 48 156 L 96 52 L 576 42"
+                      initial={false}
+                      animate={{ d: `M 48 156 L 96 ${recoveredY} L 576 ${Math.max(28, recoveredY - 8)}` }}
                       fill="none"
                       stroke="#29473b"
                       strokeWidth={4}
                       strokeLinecap="round"
-                      initial={{ pathLength: 0.15 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.9 }}
+                      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
                     />
                     <motion.path
-                      d="M 48 156 Q 240 150, 390 112 T 576 68"
+                      initial={false}
+                      animate={{ d: `M 48 156 Q 240 152, 390 ${slowMidY} T 576 ${slowEndY}` }}
                       fill="none"
                       stroke="#b77a35"
                       strokeWidth={3}
                       strokeDasharray="7 5"
-                      initial={{ pathLength: 0.15 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.0, delay: 0.1 }}
+                      transition={{ type: 'spring', stiffness: 120, damping: 20 }}
                     />
 
-                    <circle cx={96} cy={52} r={5.5} fill="#29473b" />
-                    <text x={108} y={46} fill="#162e26" fontSize="12" fontWeight="700" fontFamily="var(--sans)">
-                      Day 14: Richard Ewing Backlog Cut ($2,500)
+                    <motion.circle
+                      cx={96}
+                      initial={false}
+                      animate={{ cy: recoveredY }}
+                      r={5.5}
+                      fill="#29473b"
+                    />
+                    <text x={110} y={Math.max(36, recoveredY + 4)} fill="#162e26" fontSize="12" fontWeight="700" fontFamily="var(--sans)">
+                      Day 14 Cut: {formatUsd(monthlyPayrollStuck)}/mo Freed ({formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)})
                     </text>
-                    <circle cx={430} cy={100} r={5} fill="#b77a35" />
-                    <text x={320} y={136} fill="#8a5a22" fontSize="11.5" fontWeight="600" fontFamily="var(--sans)">
+
+                    <text x={320} y={146} fill="#8a5a22" fontSize="11.5" fontWeight="600" fontFamily="var(--sans)">
                       Month 4-6: Course Cohort Habits Take Hold
                     </text>
 
@@ -122,8 +133,8 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
               </div>
 
               <p className="text-[14px] leading-relaxed text-[var(--muted)] mt-4 mb-0">
-                Reference baseline: Product Institute&apos;s public self-paced academy and
-                product operating model programs as of November 2026.
+                Curve height updates directly from your team headcount, monthly cost per person,
+                and low-return roadmap percentage below.
               </p>
             </div>
 
@@ -183,7 +194,7 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
               60-SECOND PAYROLL LAG CALCULATOR
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl leading-tight font-medium text-[var(--ink)] mb-6">
-              What waiting two quarters for training costs when your backlog is jammed
+              Enter your real team numbers to see what waiting two quarters costs
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -201,6 +212,25 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
                     step={2}
                     value={teamSize}
                     onChange={(e) => setTeamSize(Number(e.target.value))}
+                    className="w-full accent-[var(--forest)] h-2 cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-sm font-semibold text-[var(--ink)] mb-1.5">
+                    <label htmlFor="pi-monthly-cost">Your average monthly cost per person</label>
+                    <span className="font-mono text-[var(--forest)]">
+                      {formatUsd(monthlyCostPerPerson)}/mo
+                    </span>
+                  </div>
+                  <input
+                    id="pi-monthly-cost"
+                    type="range"
+                    min={8000}
+                    max={25000}
+                    step={500}
+                    value={monthlyCostPerPerson}
+                    onChange={(e) => setMonthlyCostPerPerson(Number(e.target.value))}
                     className="w-full accent-[var(--forest)] h-2 cursor-pointer"
                   />
                 </div>
@@ -233,7 +263,7 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
                       Stuck Monthly Payroll
                     </span>
                     <span className="font-serif text-xl sm:text-2xl font-bold text-rose-800">
-                      ${monthlyPayrollStuck.toLocaleString('en-US')}
+                      {formatUsd(monthlyPayrollStuck)}
                     </span>
                   </div>
                   <div className="bg-white rounded-xl p-3.5 border border-[var(--line)]">
@@ -241,17 +271,17 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
                       6-Month Lag Burn
                     </span>
                     <span className="font-serif text-xl sm:text-2xl font-bold text-[var(--forest2)]">
-                      ${twoQuarterLagCost.toLocaleString('en-US')}
+                      {formatUsd(twoQuarterLagCost)}
                     </span>
                   </div>
                 </div>
                 <p className="text-[13.5px] leading-relaxed text-[var(--ink)] mb-5">
                   {surgeryMode
-                    ? `With $${monthlyPayrollStuck.toLocaleString('en-US')}/mo locked in low-return work, training alone waits too long. Cut the backlog in 14 days for $2,500 first.`
-                    : `Your backlog drag looks manageable ($${monthlyPayrollStuck.toLocaleString('en-US')}/mo). Product Institute training cohorts are a strong long-term fit here.`}
+                    ? `With ${formatUsd(monthlyPayrollStuck)}/mo locked in low-return work, training alone waits too long. Cut the backlog in 14 days for ${formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)} first.`
+                    : `Your backlog drag looks manageable (${formatUsd(monthlyPayrollStuck)}/mo). Product Institute training cohorts are a strong long-term fit here.`}
                 </p>
                 <Link
-                  href={`/schedule?source=vs-product-institute&leak=${encodeURIComponent(`$${monthlyPayrollStuck.toLocaleString('en-US')}/mo Stuck Payroll`)}`}
+                  href={`/schedule?source=vs-product-institute&leak=${encodeURIComponent(`${formatUsd(monthlyPayrollStuck)}/mo Stuck Payroll`)}`}
                   style={{ color: '#ffffff' }}
                   className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[var(--forest2)] !text-white font-semibold text-sm hover:opacity-95 transition-opacity min-h-[44px]"
                 >
@@ -267,9 +297,9 @@ export default function VsProductInstituteClient({ faqs }: { faqs: FaqEntry[] })
           <ScorecardCheckoutDrawer
             source="vs-product-institute"
             metricLabel="Stuck Monthly Payroll"
-            metricValue={`$${monthlyPayrollStuck.toLocaleString('en-US')}/mo`}
+            metricValue={`${formatUsd(monthlyPayrollStuck)}/mo`}
             headline="Clear the Dead Backlog in 14 Days Before Spending Two Quarters Training"
-            subheadline="Run the $29 backlog audit kit yourself, book a $450 executive session this week, or schedule the $2,500 14-day surgery sprint."
+            subheadline={`Run the ${formatUsd(ADVISORY_OFFERS.WORKBOOK_KIT_USD)} backlog audit kit yourself, book a ${formatUsd(ADVISORY_OFFERS.TEARDOWN_60MIN_USD)} session this week, or schedule the ${formatUsd(ADVISORY_OFFERS.SPRINT_14D_USD)} 14-day surgery sprint.`}
           />
 
           <div className="mt-12 max-w-4xl">
