@@ -1,108 +1,113 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
-import ProductBridgeCard from '@/app/components/ProductBridgeCard';
+import VsBig4Client from './VsBig4Client';
+
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Big-4+Audits&category=Audit+Scope+Comparison&readingTime=Updated+Nov+2026&ml=Price+Ceiling&mv=%240+Hourly+Overrun';
 
 export const metadata: Metadata = {
-  title: 'Advisory vs Big-4 Tech Audits',
-  description: 'Compare forensic R&D capital audits with Big-4 tech due diligence. Replace generic checklists with deep codebase analysis and balance sheet clarity.',
-  alternates: { canonical: 'https://www.richardewing.io/compare/advisory-vs-big4' },
+  title: 'Richard Ewing vs. Big-4 Tech Audits',
+  description:
+    'Updated November 2026 comparison between Big-4 time-and-materials tech audits and Richard Ewing fixed-fee 14-to-21-day product profit and diligence audits.',
+  alternates: {
+    canonical: 'https://www.richardewing.io/compare/advisory-vs-big4',
+  },
   openGraph: {
-    title: 'Richard Ewing Advisory vs Big-4 Tech Due Diligence',
-    description: 'Empirical R&D capital audits vs survey checklists for CFOs and PE operating partners.',
+    title: 'Richard Ewing vs. Big-4 Tech Audits | Richard Ewing',
+    description:
+      'Compare Big-4 hourly consulting scopes against zero-overrun fixed-fee software margin and backlog audits.',
     url: 'https://www.richardewing.io/compare/advisory-vs-big4',
-    type: 'website',
+    type: 'article',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. Big-4 Tech Audits' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Richard Ewing vs. Big-4 Tech Audits | Richard Ewing',
+    description:
+      'Compare Big-4 hourly consulting scopes against zero-overrun fixed-fee software margin and backlog audits.',
+    images: [OG_IMAGE],
   },
 };
 
+const FAQ_ITEMS = [
+  {
+    q: 'When should a CFO hire Deloitte, PwC, EY, or KPMG instead of Richard Ewing?',
+    a: 'Hire a Big-4 firm whenever your deal or board requires statutory financial audits, tax opinions, SOC 2 or ISO attestation letters, or a fifty-person team running a global ERP system cutover.',
+  },
+  {
+    q: 'Why do time-and-materials Big-4 tech scopes regularly go over budget?',
+    a: 'When an audit bills by the hour across partners, senior managers, and associates, every extra document request or follow-up interview expands the invoice. My $7,500 and $15,000 fixed-fee scopes never bill overtime or change orders.',
+  },
+  {
+    q: 'What does a software product operator notice that a Big-4 questionnaire misses?',
+    a: 'Questionnaires collect what management tells an interviewer. I inspect your live customer price sheet, heavy-user delivery bills, and active engineering roadmap to show you which projects drain cash and how to recover margin inside ninety days.',
+  },
+  {
+    q: 'Can we start with one 60-minute call before committing to a full audit?',
+    a: 'Yes. Bring your open diligence questions or a live Big-4 proposal to a $450 sixty-minute teardown and I will tell you plainly which pieces belong with a CPA firm and which pieces we can solve directly in two weeks.',
+  },
+];
+
 export default function AdvisoryVsBig4Page() {
-  const faqSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@type': 'Article',
+    headline: 'Hourly consulting meters reward extra interviews. Fixed-fee audits reward hard answers.',
+    description:
+      'Big-4 firms handle statutory audits, tax opinions, SOC 2 attestation, and global ERP rollouts. Richard Ewing delivers zero-overrun fixed-fee 14-to-21-day product margin and backlog audits ($7,500 to $15,000).',
+    datePublished: '2026-07-15',
+    dateModified: '2026-11-29',
+    image: OG_IMAGE,
+    author: {
+      '@type': 'Person',
+      name: 'Richard Ewing',
+      url: 'https://www.richardewing.io/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Richard Ewing Advisory',
+      url: 'https://www.richardewing.io',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+      },
+    },
+    mainEntityOfPage: 'https://www.richardewing.io/compare/advisory-vs-big4',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://www.richardewing.io/compare' },
       {
-        '@type': 'Question',
-        name: 'What is the difference between an R&D Capital Audit and Big-4 Tech Due Diligence?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Big-4 consulting firms rely on high-level management interview checklists and static documentation. Richard Ewing Advisory performs empirical code analysis, technical debt index modeling (PDI), AI unit economics calculations, and precise insolvency date determination.',
-        },
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Richard Ewing vs. Big-4 Tech Audits',
+        item: 'https://www.richardewing.io/compare/advisory-vs-big4',
       },
     ],
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
-    <main className="min-h-screen bg-[var(--paper,#f4f1e9)] pt-32 pb-24 text-zinc-900">
+    <main className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pt-24 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <BreadcrumbSchema items={[
-        { name: 'Compare', url: 'https://www.richardewing.io/compare' },
-        { name: 'Advisory vs Big-4', url: 'https://www.richardewing.io/compare/advisory-vs-big4' },
-      ]} />
-
-      <div className="page-container max-w-4xl mx-auto px-6">
-        <div className="mb-6 flex items-center gap-2 text-xs font-mono font-bold text-zinc-700 uppercase tracking-widest">
-          <Link href="/compare" className="hover:text-zinc-950 transition-colors">Compare</Link>
-          <span>/</span>
-          <span className="text-[var(--gold,#b77a35)] font-extrabold">Richard Ewing Advisory vs Big-4</span>
-        </div>
-
-        <div className="mb-12 border-b border-[var(--line,#e2ded4)] pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] text-[var(--forest2,#162e26)] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold,#b77a35)]" />
-            <span>Forensic Code &bull; Balance Sheet Integrity</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[var(--forest2,#162e26)] mb-6 tracking-tight">
-            Richard Ewing Advisory vs. Big-4 Tech Due Diligence
-          </h1>
-          <p className="text-xl text-zinc-800 leading-relaxed font-medium">
-            Empirical Code/Capital Diagnostics vs. Management Interview Checklists. Designed for CFOs, Board Members, and PE Operating Partners.
-          </p>
-        </div>
-
-        <section className="mb-16 bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] rounded-2xl p-6 sm:p-8 shadow-sm overflow-x-auto">
-          <h2 className="text-2xl font-bold font-serif text-[var(--forest2,#162e26)] mb-6">Methodology Comparison</h2>
-          <table className="w-full text-left text-sm font-sans border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--line,#e2ded4)] font-mono text-xs text-zinc-600 uppercase tracking-wider">
-                <th className="py-4 px-4">Audit Criterion</th>
-                <th className="py-4 px-4 bg-[var(--forest2,#162e26)]/10 text-[var(--forest2,#162e26)] font-bold border-x border-[var(--line,#e2ded4)]">Richard Ewing Advisory</th>
-                <th className="py-4 px-4 text-zinc-700">Big-4 Consulting Firm</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line,#e2ded4)]">
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Primary Metric</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Technical Insolvency Date &amp; PDI ($)</td>
-                <td className="py-4 px-4 text-zinc-700">Qualitative Risk Scorecard</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Data Extraction</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Forensic Codebase &amp; Cloud Billing Telemetry</td>
-                <td className="py-4 px-4 text-zinc-700">Management Questionnaires</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Turnaround Time</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">3-Week Fixed Engagement</td>
-                <td className="py-4 px-4 text-zinc-700">8–12 Week Advisory Program</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Cost Structure</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Fixed-Fee Guarantee ($450–$7,500)</td>
-                <td className="py-4 px-4 text-zinc-700">$50,000–$150,000 Time &amp; Materials</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <ProductBridgeCard variant="both" />
-
-        <div className="text-center pt-8">
-          <Link href="/services" className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--forest2,#162e26)] hover:bg-[var(--forest,#224b3d)] text-[var(--paper,#f4f1e9)] font-bold font-mono text-xs uppercase tracking-widest rounded-xl transition-all shadow-md border border-[var(--gold,#b77a35)]/40">
-            View Advisory Packages &amp; Rates <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
+      <VsBig4Client faqs={FAQ_ITEMS} />
     </main>
   );
 }

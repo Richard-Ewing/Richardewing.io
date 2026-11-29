@@ -102,6 +102,12 @@ const TIER_A_COMPARE_SLUGS = new Set([
   'advisory-vs-ringstone',
   'advisory-vs-holistic-ai',
   'advisory-vs-product-institute',
+  'advisory-vs-fortium-partners',
+  'advisory-vs-babl-ai',
+  'advisory-vs-rsm',
+  'advisory-vs-chameleon-collective',
+  'advisory-vs-fractional-product-manager',
+  'ai-pricing-newsletters-vs-sprint',
 ]);
 
 function isValid200Route(routeWithOptionalHash: string): boolean {

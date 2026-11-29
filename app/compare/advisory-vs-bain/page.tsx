@@ -1,103 +1,113 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
-import ProductBridgeCard from '@/app/components/ProductBridgeCard';
+import VsBainClient from './VsBainClient';
+
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Bain+Advisory&category=PE+Diligence+Comparison&readingTime=Updated+Nov+2026&ml=Margin+Proof&mv=%2415%2C000+in+14+Days';
 
 export const metadata: Metadata = {
-  title: 'Advisory vs Bain R&D Audits',
-  description: 'Compare Richard Ewing R&D capital audits with Bain consulting. Replace subjective slide decks with empirical codebase analysis and EBITDA metrics.',
-  alternates: { canonical: 'https://www.richardewing.io/compare/advisory-vs-bain' },
+  title: 'Richard Ewing vs. Bain Tech Advisory',
+  description:
+    'Updated November 2026 comparison between Bain commercial market diligence and Richard Ewing fixed-fee 14-day software margin and AI cost audits ($15,000).',
+  alternates: {
+    canonical: 'https://www.richardewing.io/compare/advisory-vs-bain',
+  },
   openGraph: {
-    title: 'Richard Ewing Advisory vs Bain & Company R&D Audits',
-    description: 'Empirical R&D capital audits vs Bain strategic performance advisory.',
+    title: 'Richard Ewing vs. Bain Tech Advisory | Richard Ewing',
+    description:
+      'Compare commercial market-sizing studies against hands-on 14-day checks of gross margin, engineering payroll drag, and AI delivery costs.',
     url: 'https://www.richardewing.io/compare/advisory-vs-bain',
-    type: 'website',
+    type: 'article',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. Bain Tech Advisory' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Richard Ewing vs. Bain Tech Advisory | Richard Ewing',
+    description:
+      'Compare commercial market-sizing studies against hands-on 14-day checks of gross margin, engineering payroll drag, and AI delivery costs.',
+    images: [OG_IMAGE],
   },
 };
 
+const FAQ_ITEMS = [
+  {
+    q: 'When should a private equity fund hire Bain & Company instead of Richard Ewing?',
+    a: 'Hire Bain & Company when your fund is underwriting a large buyout and needs extensive buyer survey panels, total addressable market sizing, and competitive share research across an entire industry category.',
+  },
+  {
+    q: 'Why can a software target pass commercial market diligence and still miss EBITDA after close?',
+    a: 'Market interviews confirm whether customers like the product, not whether the company makes money serving them. Uncapped AI usage bills, unpaid enterprise custom builds, and engineering payroll trapped on aging code regularly erase projected EBITDA once the deal closes.',
+  },
+  {
+    q: 'Can you run your 14-day margin audit right alongside Bain commercial diligence?',
+    a: 'Yes. Deal teams often pair commercial market research with my $15,000 fixed 14-day audit so the investment committee sees both customer demand and real unit economics before final wire approval.',
+  },
+  {
+    q: 'What if we just need a fast board alignment workshop for an existing portfolio company?',
+    a: 'My two-hour Executive Strategy Workshop ($5,000 fixed) puts your CEO, CFO, and product leaders on one shared profit and roadmap model without launching a multi-month consulting engagement.',
+  },
+];
+
 export default function AdvisoryVsBainPage() {
-  const faqSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@type': 'Article',
+    headline: 'Customers can love a software product while every heavy account quietly drains EBITDA.',
+    description:
+      'Bain & Company leads commercial market sizing and buyer survey diligence for large buyouts. Richard Ewing delivers fixed-fee 14-day software unit-economics and backlog audits ($15,000) verifying whether product margins actually scale after close.',
+    datePublished: '2026-07-15',
+    dateModified: '2026-11-29',
+    image: OG_IMAGE,
+    author: {
+      '@type': 'Person',
+      name: 'Richard Ewing',
+      url: 'https://www.richardewing.io/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Richard Ewing Advisory',
+      url: 'https://www.richardewing.io',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+      },
+    },
+    mainEntityOfPage: 'https://www.richardewing.io/compare/advisory-vs-bain',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://www.richardewing.io/compare' },
       {
-        '@type': 'Question',
-        name: 'What is the core difference between Richard Ewing Advisory and Bain & Company tech advisory?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Bain focuses on high-level corporate strategy and operational restructuring. Richard Ewing Advisory provides dollar-denominated technical debt modeling, AI feature margin audits, and exact Technical Insolvency Date projections.',
-        },
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Richard Ewing vs. Bain Tech Advisory',
+        item: 'https://www.richardewing.io/compare/advisory-vs-bain',
       },
     ],
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
-    <main className="min-h-screen bg-[var(--paper,#f4f1e9)] pt-32 pb-24 text-zinc-900">
+    <main className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pt-24 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <BreadcrumbSchema items={[
-        { name: 'Compare', url: 'https://www.richardewing.io/compare' },
-        { name: 'Advisory vs Bain', url: 'https://www.richardewing.io/compare/advisory-vs-bain' },
-      ]} />
-
-      <div className="page-container max-w-4xl mx-auto px-6">
-        <div className="mb-6 flex items-center gap-2 text-xs font-mono font-bold text-zinc-700 uppercase tracking-widest">
-          <Link href="/compare" className="hover:text-zinc-950 transition-colors">Compare</Link>
-          <span>/</span>
-          <span className="text-[var(--gold,#b77a35)] font-extrabold">Richard Ewing Advisory vs Bain &amp; Company</span>
-        </div>
-
-        <div className="mb-12 border-b border-[var(--line,#e2ded4)] pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] text-[var(--forest2,#162e26)] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold,#b77a35)]" />
-            <span>Forensic R&amp;D Diligence &bull; Capital Allocation</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[var(--forest2,#162e26)] mb-6 tracking-tight">
-            Richard Ewing Advisory vs. Bain &amp; Company
-          </h1>
-          <p className="text-xl text-zinc-800 leading-relaxed font-medium">
-            Financial Engineering Metrics vs. Strategic Consulting. Built for CFOs and PE Operating Partners.
-          </p>
-        </div>
-
-        <section className="mb-16 bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] rounded-2xl p-6 sm:p-8 shadow-sm overflow-x-auto">
-          <h2 className="text-2xl font-bold font-serif text-[var(--forest2,#162e26)] mb-6">Methodology Comparison</h2>
-          <table className="w-full text-left text-sm font-sans border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--line,#e2ded4)] font-mono text-xs text-zinc-600 uppercase tracking-wider">
-                <th className="py-4 px-4">Dimension</th>
-                <th className="py-4 px-4 bg-[var(--forest2,#162e26)]/10 text-[var(--forest2,#162e26)] font-bold border-x border-[var(--line,#e2ded4)]">Richard Ewing Advisory</th>
-                <th className="py-4 px-4 text-zinc-700">Bain &amp; Company</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line,#e2ded4)]">
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Technical Analysis</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Direct Codebase &amp; Commit History Diagnostics</td>
-                <td className="py-4 px-4 text-zinc-700">High-Level Operating Model Assessment</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Engineering Output Metric</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Product Debt Index (PDI) &amp; Revenue Per Engineer (APER)</td>
-                <td className="py-4 px-4 text-zinc-700">General Org Productivity Benchmarks</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Cost Ceiling Guarantee</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Guaranteed Fixed Rates ($450–$7,500)</td>
-                <td className="py-4 px-4 text-zinc-700">Retainer Billing ($100k+/month)</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <ProductBridgeCard variant="both" />
-
-        <div className="text-center pt-8">
-          <Link href="/services" className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--forest2,#162e26)] hover:bg-[var(--forest,#224b3d)] text-[var(--paper,#f4f1e9)] font-bold font-mono text-xs uppercase tracking-widest rounded-xl transition-all shadow-md border border-[var(--gold,#b77a35)]/40">
-            View Advisory Packages &amp; Rates <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
+      <VsBainClient faqs={FAQ_ITEMS} />
     </main>
   );
 }

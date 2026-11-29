@@ -1,98 +1,113 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
-import ProductBridgeCard from '@/app/components/ProductBridgeCard';
+import VsGartnerClient from './VsGartnerClient';
+
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Gartner&category=Advisory+Seat+Comparison&readingTime=Updated+Nov+2026&ml=Direct+Execution&mv=%24450+to+%242%2C500';
 
 export const metadata: Metadata = {
-  title: 'Advisory vs Gartner Retainers',
-  description: 'Compare hands-on R&D capital audits with Gartner analyst subscriptions. Get direct codebase remediation instead of generic high-level advisory slides.',
-  alternates: { canonical: 'https://www.richardewing.io/compare/advisory-vs-gartner' },
+  title: 'Richard Ewing vs. Gartner Advisory',
+  description:
+    'Updated Nov 2026 guide comparing annual Gartner research seats against Richard Ewing pay-per-decision pricing, roadmap, and QBR working sprints.',
+  alternates: {
+    canonical: 'https://www.richardewing.io/compare/advisory-vs-gartner',
+  },
   openGraph: {
-    title: 'Richard Ewing Advisory vs Gartner Executive Advisory',
-    description: 'Empirical codebase audits vs analyst research subscriptions.',
+    title: 'Richard Ewing vs. Gartner Advisory | Richard Ewing',
+    description:
+      'Compare annual analyst research seats and market reports against direct 14-day repricing, backlog cuts, and board QBR work built on your numbers.',
     url: 'https://www.richardewing.io/compare/advisory-vs-gartner',
-    type: 'website',
+    type: 'article',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. Gartner Advisory' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Richard Ewing vs. Gartner Advisory | Richard Ewing',
+    description:
+      'Compare annual analyst research seats and market reports against direct 14-day repricing, backlog cuts, and board QBR work built on your numbers.',
+    images: [OG_IMAGE],
   },
 };
 
+const FAQ_ITEMS = [
+  {
+    q: 'When is a Gartner seat subscription genuinely worth keeping?',
+    a: 'Keep Gartner when your CIO or procurement team regularly buys enterprise software and needs year-round access to vendor Magic Quadrants, peer contract price benchmarks, and broad industry trend briefs.',
+  },
+  {
+    q: 'Where do Gartner inquiry calls fall short for CEOs and CFOs under margin pressure?',
+    a: 'Analyst inquiry calls typically last thirty minutes and stay at industry altitude because analysts cannot roll up their sleeves inside your customer billing spreadsheet, cut your active backlog, or rewrite your enterprise deal desk floor. That hands-on surgery is what I do directly with you.',
+  },
+  {
+    q: 'How does your pricing compare to renewing annual analyst seats?',
+    a: 'There is no annual lock-in. You pay per decision: $450 for a sixty-minute working teardown, $2,500 for a 14-day turnaround or pricing sprint, or $5,000 for a two-hour executive QBR and board workshop.',
+  },
+  {
+    q: 'Can we test one working session before deciding whether to renew our research seats?',
+    a: 'Yes. Bring the exact problem you hoped an analyst call would solve to a $450 sixty-minute session and leave with a written 30-day action memo built on your real numbers.',
+  },
+];
+
 export default function AdvisoryVsGartnerPage() {
-  const faqSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+    '@type': 'Article',
+    headline: 'An industry quadrant PDF will not rewrite your losing price sheet before Friday.',
+    description:
+      'Gartner sells annual executive research seat subscriptions for vendor shortlists and market reports. Richard Ewing delivers fixed-fee hands-on working sessions ($450 to $5,000) built directly on your customer bills, backlog, and board QBR deck.',
+    datePublished: '2026-07-15',
+    dateModified: '2026-11-29',
+    image: OG_IMAGE,
+    author: {
+      '@type': 'Person',
+      name: 'Richard Ewing',
+      url: 'https://www.richardewing.io/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Richard Ewing Advisory',
+      url: 'https://www.richardewing.io',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+      },
+    },
+    mainEntityOfPage: 'https://www.richardewing.io/compare/advisory-vs-gartner',
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://www.richardewing.io/compare' },
       {
-        '@type': 'Question',
-        name: 'What is the main difference between Richard Ewing Advisory and Gartner?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Gartner provides broad industry research reports, Magic Quadrants, and subscription analyst calls. Richard Ewing Advisory performs hands-on technical audits of your specific code, cloud architecture, and AI unit margins with guaranteed remediation plans.',
-        },
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Richard Ewing vs. Gartner Advisory',
+        item: 'https://www.richardewing.io/compare/advisory-vs-gartner',
       },
     ],
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
-    <main className="min-h-screen bg-[var(--paper,#f4f1e9)] pt-32 pb-24 text-zinc-900">
+    <main className="min-h-screen bg-[var(--paper)] text-[var(--ink)] pt-24 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <BreadcrumbSchema items={[
-        { name: 'Compare', url: 'https://www.richardewing.io/compare' },
-        { name: 'Advisory vs Gartner', url: 'https://www.richardewing.io/compare/advisory-vs-gartner' },
-      ]} />
-
-      <div className="page-container max-w-4xl mx-auto px-6">
-        <div className="mb-6 flex items-center gap-2 text-xs font-mono font-bold text-zinc-700 uppercase tracking-widest">
-          <Link href="/compare" className="hover:text-zinc-950 transition-colors">Compare</Link>
-          <span>/</span>
-          <span className="text-[var(--gold,#b77a35)] font-extrabold">Richard Ewing Advisory vs Gartner</span>
-        </div>
-
-        <div className="mb-12 border-b border-[var(--line,#e2ded4)] pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] text-[var(--forest2,#162e26)] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-[var(--gold,#b77a35)]" />
-            <span>Remediation Roadmap &bull; Direct Implementation</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[var(--forest2,#162e26)] mb-6 tracking-tight">
-            Richard Ewing Advisory vs. Gartner Executive Advisory
-          </h1>
-          <p className="text-xl text-zinc-800 leading-relaxed font-medium">
-            Actionable Technical Audits vs. Analyst Research Subscriptions.
-          </p>
-        </div>
-
-        <section className="mb-16 bg-[var(--card,#ffffff)] border border-[var(--line,#e2ded4)] rounded-2xl p-6 sm:p-8 shadow-sm overflow-x-auto">
-          <h2 className="text-2xl font-bold font-serif text-[var(--forest2,#162e26)] mb-6">Comparison Matrix</h2>
-          <table className="w-full text-left text-sm font-sans border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--line,#e2ded4)] font-mono text-xs text-zinc-600 uppercase tracking-wider">
-                <th className="py-4 px-4">Dimension</th>
-                <th className="py-4 px-4 bg-[var(--forest2,#162e26)]/10 text-[var(--forest2,#162e26)] font-bold border-x border-[var(--line,#e2ded4)]">Richard Ewing Advisory</th>
-                <th className="py-4 px-4 text-zinc-700">Gartner Subscriptions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line,#e2ded4)]">
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Scope of Work</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">Custom Codebase &amp; AI Unit Economics Audit</td>
-                <td className="py-4 px-4 text-zinc-700">Generic Industry Research Reports &amp; Quadrants</td>
-              </tr>
-              <tr>
-                <td className="py-4 px-4 font-bold text-zinc-950">Actionability</td>
-                <td className="py-4 px-4 bg-[var(--forest2,#162e26)]/[0.04] text-[var(--forest2,#162e26)] font-semibold border-x border-[var(--line,#e2ded4)]">90-Day Remediation Plan &amp; Runtime Gateways</td>
-                <td className="py-4 px-4 text-zinc-700">High-Level Executive Guidance</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <ProductBridgeCard variant="both" />
-
-        <div className="text-center pt-8">
-          <Link href="/services" className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--forest2,#162e26)] hover:bg-[var(--forest,#224b3d)] text-[var(--paper,#f4f1e9)] font-bold font-mono text-xs uppercase tracking-widest rounded-xl transition-all shadow-md border border-[var(--gold,#b77a35)]/40">
-            View Advisory Packages &amp; Rates <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
+      <VsGartnerClient faqs={FAQ_ITEMS} />
     </main>
   );
 }

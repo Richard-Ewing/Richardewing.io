@@ -489,6 +489,20 @@ export default function PricingSprintsPage() {
               Compare packaging survey boutiques against full product profit and AI cost sprints.
             </span>
           </Link>
+          <Link
+            href="/compare/ai-pricing-newsletters-vs-sprint"
+            className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-5 hover:border-[var(--forest)] transition-colors"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--gold)] block mb-1">
+              READ IT VS. SHIP IT
+            </span>
+            <strong className="font-serif text-lg text-[var(--ink)] block mb-1">
+              AI Pricing Newsletters vs. 14-Day Fix ↗
+            </strong>
+            <span className="text-xs text-[var(--muted)]">
+              Calculate weekly margin bleed while debating benchmarks instead of shipping a new order form.
+            </span>
+          </Link>
         </div>
       </div>
 
