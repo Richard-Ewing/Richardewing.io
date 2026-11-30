@@ -17,6 +17,27 @@ export const metadata: Metadata = {
 
 const curattedComparisons = [
     {
+        title: 'AI Due Diligence Alternatives Hub (Updated Nov 2026)',
+        subtitle: 'McKinsey, Bain, Big-4, Crosslake, RingStone & RSM vs. 14-Day Audit',
+        description: 'Compare six private equity diligence paths against your exclusivity clock and fixed $15,000 operator AI margin audits.',
+        href: '/compare/ai-due-diligence-alternatives',
+        color: 'cyan'
+    },
+    {
+        title: 'AI Pricing Consulting Alternatives Hub (Updated Nov 2026)',
+        subtitle: 'Simon-Kucher, Monetizely, Pricing I/O, Gartner & Newsletters',
+        description: 'Add direct consulting quotes to waiting-week margin leaks to see when a fixed $2,500 or $7,500 sprint saves cash.',
+        href: '/compare/ai-pricing-consulting-alternatives',
+        color: 'emerald'
+    },
+    {
+        title: 'Fractional CPO & AI Audit Options Hub (Updated Nov 2026)',
+        subtitle: 'SVPG, Product Institute, Chameleon, Fortium, Holistic AI & BABL AI',
+        description: 'Filter eight leadership, upskilling, and AI compliance options by bottleneck and plot cumulative retainer burn vs. fixed caps.',
+        href: '/compare/fractional-cpo-ai-governance-alternatives',
+        color: 'amber'
+    },
+    {
         title: 'Pass-Through vs. Credit AI Pricing (Interactive Profit Check)',
         subtitle: 'AI Monetization & Heavy-User Margin Defense',
         description: 'Plain-English CFO advice comparing flat seats, prepaid credits, and pass-through billing with a live 60-second margin check.',

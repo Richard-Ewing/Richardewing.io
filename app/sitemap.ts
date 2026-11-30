@@ -391,6 +391,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/compare/advisory-vs-big4`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-gartner`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-traditional-fractional-cto`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/ai-due-diligence-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/ai-pricing-consulting-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/fractional-cpo-ai-governance-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
 
     // === DYNAMICALLY GENERATED PAGES ===
 

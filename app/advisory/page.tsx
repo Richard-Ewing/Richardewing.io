@@ -792,6 +792,29 @@ export default function AdvisoryPage() {
               View All Comparisons ↗
             </Link>
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pb-3 border-b border-[var(--line)]">
+            <Link
+              href="/compare/ai-due-diligence-alternatives"
+              className="bg-white border border-[var(--line)] rounded-lg px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--forest)] transition flex items-center justify-between"
+            >
+              <span>PE &amp; M&amp;A Diligence Alternatives</span>
+              <span className="text-[var(--forest)]">↗</span>
+            </Link>
+            <Link
+              href="/compare/ai-pricing-consulting-alternatives"
+              className="bg-white border border-[var(--line)] rounded-lg px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--forest)] transition flex items-center justify-between"
+            >
+              <span>AI Pricing Consulting Alternatives</span>
+              <span className="text-[var(--forest)]">↗</span>
+            </Link>
+            <Link
+              href="/compare/fractional-cpo-ai-governance-alternatives"
+              className="bg-white border border-[var(--line)] rounded-lg px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--forest)] transition flex items-center justify-between"
+            >
+              <span>Fractional CPO &amp; AI Audit Options</span>
+              <span className="text-[var(--forest)]">↗</span>
+            </Link>
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-2.5 text-xs font-semibold text-[var(--forest)]">
             <Link href="/compare/advisory-vs-simon-kucher" className="hover:underline">vs. Simon-Kucher ↗</Link>
             <Link href="/compare/advisory-vs-monetizely-pricingio" className="hover:underline">vs. Monetizely &amp; Pricing I/O ↗</Link>

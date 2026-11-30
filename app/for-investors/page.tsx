@@ -173,6 +173,26 @@ export default function ForInvestorsPage() {
                             </Link>
 
                             <Link
+                                href="/compare/ai-due-diligence-alternatives"
+                                className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-cyan-900 uppercase tracking-widest block mb-2">
+                                        All 6 Diligence Firms
+                                    </span>
+                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 group-hover:text-cyan-900 mb-2">
+                                        AI Due Diligence Alternatives Hub (2026)
+                                    </h3>
+                                    <p className="text-sm text-zinc-900 leading-relaxed mb-4">
+                                        Compare McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against your bid clock and fixed $15,000 audits.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-cyan-900 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Open 6-Firm Hub &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
                                 href="/compare/advisory-vs-crosslake"
                                 className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
                             >

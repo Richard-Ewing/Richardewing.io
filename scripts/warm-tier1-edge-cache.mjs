@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Post-Deploy Tier-1 Edge Cache Warmer (`scripts/warm-tier1-edge-cache.mjs`)
- * Warms 58 high-intent commercial, diagnostic, and SEO routes on www.richardewing.io
+ * Warms 61 high-intent commercial, diagnostic, and SEO routes on www.richardewing.io
  * so Pillar-9 endpoints serve X-RW-Edge-Cache: HIT immediately after deployment.
  */
 
@@ -70,6 +70,9 @@ const TIER1_ROUTES = [
   '/compare/advisory-vs-big4',
   '/compare/advisory-vs-gartner',
   '/compare/advisory-vs-traditional-fractional-cto',
+  '/compare/ai-due-diligence-alternatives',
+  '/compare/ai-pricing-consulting-alternatives',
+  '/compare/fractional-cpo-ai-governance-alternatives',
 ];
 
 async function hitRoute(pathname) {

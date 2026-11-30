@@ -290,6 +290,9 @@ Plain-English CFO, CEO, Board, and Private Equity decision guides paired with in
 - [Richard Ewing vs. Big-4 Tech Audits](https://www.richardewing.io/compare/advisory-vs-big4): Updated November 2026 comparison between hourly time-and-materials audit meters and zero-overrun fixed-fee diligence ceilings.
 - [Richard Ewing vs. Gartner Advisory](https://www.richardewing.io/compare/advisory-vs-gartner): Updated November 2026 guide comparing annual research seat renewals per shipped decision against pay-per-decision working sprints.
 - [Richard Ewing vs. Fractional CTOs](https://www.richardewing.io/compare/advisory-vs-traditional-fractional-cto): Updated November 2026 comparison between metered hourly CTO billing and capped P&L advisory ($2,500 sprint or $10,000/mo ceiling).
+- [AI Due Diligence Alternatives (2026)](https://www.richardewing.io/compare/ai-due-diligence-alternatives): Pillar alternatives hub comparing McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against fixed $15,000 14-day PE AI margin audits.
+- [AI Pricing Consulting Alternatives](https://www.richardewing.io/compare/ai-pricing-consulting-alternatives): Pillar alternatives hub comparing Simon-Kucher, Monetizely, Pricing I/O, Gartner, and pricing newsletters plus waiting-week margin leak cash drag.
+- [Fractional CPO & AI Audit Options](https://www.richardewing.io/compare/fractional-cpo-ai-governance-alternatives): Pillar alternatives hub filtering SVPG, Product Institute, Chameleon Collective, Fortium Partners, fractional CTOs, fractional PMs, Holistic AI, and BABL AI against fixed-cap sprints.
 
 ## Industry Specializations
 
