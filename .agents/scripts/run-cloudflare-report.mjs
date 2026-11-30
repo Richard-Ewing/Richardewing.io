@@ -530,6 +530,9 @@ async function runAudit() {
           sched: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, clientRequestPath: "/schedule", requestSource: "eyeball" }, limit: 25, orderBy: [count_DESC]) {
             count dimensions { clientCountryName clientDeviceType }
           }
+          funnel: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, edgeResponseStatus: 200, requestSource: "eyeball", OR: [{ clientRequestPath_like: "/compare/%" }, { clientRequestPath_like: "/advisory/%" }] }, limit: 25, orderBy: [count_DESC]) {
+            count dimensions { clientRequestPath }
+          }
         }
         z2: zones(filter: { zoneTag: $z2 }) {
           top: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, edgeResponseStatus: 200, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
@@ -617,6 +620,15 @@ async function runAudit() {
     console.log(`  ${String(sg.count).padStart(4)} pageviews : /schedule [${sg.dimensions.clientCountryName} - ${sg.dimensions.clientDeviceType}]`);
   }
   console.log(`  Total Exact /schedule Views (24h): ${totalSchedPvs}`);
+  console.log('  [Top Advisory & Comparison Funnel Views (24h Eyeball)]');
+  const funnelGroups = uViewer.z1?.[0]?.funnel || [];
+  if (funnelGroups.length === 0) {
+    console.log('    0 /compare or /advisory eyeball views recorded in past 24h.');
+  } else {
+    for (const fg of funnelGroups.slice(0, 15)) {
+      console.log(`    ${String(fg.count).padStart(4)} views : ${fg.dimensions.clientRequestPath}`);
+    }
+  }
   }
 
   console.log('\n--- PILLAR 6B: WAF 403 BLOCKS & VERIFIED SEARCH/AI CRAWLERS (24H) ---');
@@ -879,8 +891,24 @@ async function runAudit() {
       console.log(`  Available Balance: ${(balance.available || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
       console.log(`  Pending Balance  : ${(balance.pending || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
       console.log(`  Recent Checkouts : ${(sessions.data || []).length} sessions (${paid.length} paid)`);
+      const sourceCounts = new Map();
+      for (const s of sessions.data || []) {
+        const ref = s.client_reference_id || '';
+        const parts = ref.split('--');
+        const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
+        sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
+      }
+      if (sourceCounts.size > 0) {
+        const topSrc = [...sourceCounts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join(' | ');
+        console.log(`  Checkout Sources : ${topSrc}`);
+      }
       for (const p of paid.slice(0, 10)) {
-        console.log(`    - Paid Session: $${((p.amount_total || 0) / 100).toFixed(2)} ${(p.currency || 'usd').toUpperCase()} | ${new Date((p.created || 0) * 1000).toISOString()}`);
+        const refTag = p.client_reference_id ? ` | ref: ${p.client_reference_id}` : '';
+        console.log(`    - Paid Session: $${((p.amount_total || 0) / 100).toFixed(2)} ${(p.currency || 'usd').toUpperCase()} | ${new Date((p.created || 0) * 1000).toISOString()}${refTag}`);
       }
     }
   } catch (e) {

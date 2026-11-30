@@ -503,6 +503,20 @@ export default function PricingSprintsPage() {
               Calculate weekly margin bleed while debating benchmarks instead of shipping a new order form.
             </span>
           </Link>
+          <Link
+            href="/compare/ai-pricing-consulting-alternatives"
+            className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-5 hover:border-[var(--forest)] transition-colors"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--gold)] block mb-1">
+              ALL PRICING OPTIONS HUB
+            </span>
+            <strong className="font-serif text-lg text-[var(--ink)] block mb-1">
+              AI Pricing Consulting Alternatives ↗
+            </strong>
+            <span className="text-xs text-[var(--muted)]">
+              Compare Simon-Kucher, Monetizely, Pricing I/O, Gartner, and DIY newsletters plus waiting-week cash drag.
+            </span>
+          </Link>
         </div>
       </div>
 

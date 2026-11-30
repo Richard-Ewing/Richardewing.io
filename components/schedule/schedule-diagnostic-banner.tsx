@@ -536,6 +536,21 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Spec-Driven Engineering Audit',
     description: 'Select a working session below. Bring your current repo specs and coding-agent guidelines so we can install deterministic verification gates and stop agent drift.',
   },
+  'pe-diligence-alternatives': {
+    title: 'PE & M&A Technical Diligence Fit & Pre-LOI Triage',
+    badgeLabel: 'PE Diligence Alternatives Hub',
+    description: 'Pick a working session below. Bring your target deal clock, outside diligence quotes, and top margin questions so we can verify whether a 14-day $15,000 operator audit fits before bid lock.',
+  },
+  'ai-pricing-alternatives': {
+    title: 'AI Pricing & Packaging Consulting Fit Review',
+    badgeLabel: 'AI Pricing Alternatives Hub',
+    description: 'Pick a working session below. Bring your current price sheet, monthly revenue, and any outside consulting proposal so we can scope a 14-day ($2,500) or 21-day ($7,500) pricing turnaround.',
+  },
+  'fractional-cpo-alternatives': {
+    title: 'Fractional Leadership, Training & AI Audit Fit Review',
+    badgeLabel: 'Leadership & Governance Hub',
+    description: 'Pick a working session below. Bring the executive retainer, coaching proposal, or compliance software quote on your desk so we can separate seat coverage from fixed-cap product margin fixes.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {

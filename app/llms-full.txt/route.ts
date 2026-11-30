@@ -108,6 +108,9 @@ Richard Ewing's technology and advisory portfolio is anchored in a single, five-
 - **Richard Ewing vs. Big-4 Tech Audits**: https://www.richardewing.io/compare/advisory-vs-big4 - Updated November 2026 comparison modeling hourly time-and-materials estimates plus scope creep against zero-overrun fixed ceilings.
 - **Richard Ewing vs. Gartner Advisory**: https://www.richardewing.io/compare/advisory-vs-gartner - Updated November 2026 guide calculating annual research seat renewal cost per concrete shipped decision versus pay-per-decision sprints.
 - **Richard Ewing vs. Fractional CTOs**: https://www.richardewing.io/compare/advisory-vs-traditional-fractional-cto - Updated November 2026 comparison plotting metered hourly CTO billing against fixed 14-day sprints and capped monthly advisory.
+- **AI Due Diligence Alternatives (2026)**: https://www.richardewing.io/compare/ai-due-diligence-alternatives - Pillar buyer routing hub comparing McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against fixed $15,000 14-day operator audits with an exclusivity countdown calculator.
+- **AI Pricing Consulting Alternatives**: https://www.richardewing.io/compare/ai-pricing-consulting-alternatives - Pillar buyer routing hub comparing Simon-Kucher, Monetizely, Pricing I/O, Gartner, and pricing newsletters with a stacked consulting fee plus waiting-leak calculator.
+- **Fractional CPO & AI Audit Options**: https://www.richardewing.io/compare/fractional-cpo-ai-governance-alternatives - Pillar buyer routing hub filtering eight leadership, upskilling, and AI compliance options against fixed-cap sprints with a cumulative commitment curve.
 
 ---
 

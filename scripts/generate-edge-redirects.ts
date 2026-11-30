@@ -108,6 +108,9 @@ const TIER_A_COMPARE_SLUGS = new Set([
   'advisory-vs-chameleon-collective',
   'advisory-vs-fractional-product-manager',
   'ai-pricing-newsletters-vs-sprint',
+  'ai-due-diligence-alternatives',
+  'ai-pricing-consulting-alternatives',
+  'fractional-cpo-ai-governance-alternatives',
 ]);
 
 function isValid200Route(routeWithOptionalHash: string): boolean {
