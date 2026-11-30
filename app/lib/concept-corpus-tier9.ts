@@ -192,7 +192,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     positionStatement: 'Sustainable enterprise agent systems must split execution across local on-device neural runtimes and cloud frontier reasoning under deterministic boundary contracts.',
     executableTool: {
       name: 'Google Antigravity Architecture Blueprint',
-      url: '/architecture',
+      url: '/runtime-architecture',
       description: 'Production blueprint for routing tasks between local LiteRT and cloud Gemini frontier engines.',
       type: 'Proving Ground'
     },
@@ -246,7 +246,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       solution: 'Google Antigravity hybrid architecture combining local LiteRT Gemma execution with cloud Gemini reasoning.'
     },
     canonicalReadingOrder: [
-      { step: 1, title: 'ADR-0007: Antigravity Hybrid Cloud and Local Architecture', publisher: 'Architecture Decision Record', type: 'Specification', url: '/architecture' },
+      { step: 1, title: 'ADR-0007: Antigravity Hybrid Cloud and Local Architecture', publisher: 'Architecture Decision Record', type: 'Specification', url: '/runtime-architecture' },
       { step: 2, title: 'Google Antigravity 2.0 Architectural Blueprint', publisher: 'CIO.com', type: 'Architecture', url: 'https://www.cio.com' },
       { step: 3, title: 'SLM vs API Arbitrage Calculator', publisher: 'Richard Ewing Diagnostic', type: 'Calculator', url: '/tools/slm-vs-api' }
     ],
@@ -256,7 +256,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       { stage: 'Tier-1 Article', label: 'Architecting the Hybrid Cloud-Local Agent Engine', publisher: 'CIO.com', date: 'October 2026', summary: 'Published executive enterprise blueprint for hybrid agent deployment.' }
     ],
     evidenceLedger: [
-      { id: 'ev-hcl-1', title: 'ADR-0007: Antigravity Hybrid Architecture', url: '/architecture', publisher: 'Built In', type: 'Production Audit', strength: 5, role: 'Origin', date: 'October 2026' }
+      { id: 'ev-hcl-1', title: 'ADR-0007: Antigravity Hybrid Architecture', url: '/runtime-architecture', publisher: 'Built In', type: 'Production Audit', strength: 5, role: 'Origin', date: 'October 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'deterministic-execution-control', relationship: 'supports' },

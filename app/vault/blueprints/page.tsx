@@ -46,7 +46,7 @@ export default function BlueprintsPage() {
               Apply for Pilot Cohort <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
-              href="/curriculum"
+              href="/vault/curriculum/tracks"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-zinc-900 font-semibold shadow-sm"
             >
               Master Syllabus

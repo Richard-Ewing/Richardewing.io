@@ -67,7 +67,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'Engineering Efficiency & SDLC Throughput Audit',
                         subtext: 'Retain Richard Ewing to audit your PR review funnel, eliminate review queues, and install sovereign verification harnesses.',
-                        actionUrl: '/workspace/engineering',
+                        actionUrl: '/schedule?source=code-review-bottleneck-calc',
                         actionLabel: 'Inquire for SDLC Throughput Audit ↗',
                         targetRole: 'CTOs & Heads of Engineering'
                     }}

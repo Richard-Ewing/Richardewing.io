@@ -1284,7 +1284,7 @@ export const frameworks = [
         relatedArticles: [
             { title: 'When the Cost of Writing Software Approaches Zero, Traditional PM Frameworks Break Down', publication: 'LinkedIn', date: 'Aug 2026', url: 'https://www.linkedin.com/in/richard-ewing-mba/' },
             { title: 'Hey, Senior PMs: Shipping Faster Won’t Get You Promoted', publication: 'CIO.com', date: 'Feb 2026', url: 'https://www.cio.com/article/4128139/hey-senior-pms-shipping-faster-wont-get-you-promoted.html' },
-            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/cost-of-predictivity' }
+            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/frameworks/cost-of-predictivity' }
         ],
         relatedTool: { name: 'Product Debt Index (PDI) Calculator', url: '/tools/pdi' }
     },
@@ -1464,7 +1464,7 @@ export const frameworks = [
         ],
         relatedArticles: [
             { title: 'ROAI is the New ROI: Why CFOs Are Killing Your AI Pilots in 2026', publication: 'The Canon', date: 'Apr 2026', url: '/blog/roai-is-the-new-roi-why-cfos-are-killing-your-ai-pilots-in-2026' },
-            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/cost-of-predictivity' }
+            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/frameworks/cost-of-predictivity' }
         ],
         relatedTool: { name: 'AI Unit Economics Benchmark (AUEB)', url: '/tools/aueb' }
     },
@@ -1494,7 +1494,7 @@ export const frameworks = [
             'Assess regulatory exposure under GDPR or CCPA for multi-tenant model caching'
         ],
         relatedArticles: [
-            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/cost-of-predictivity' }
+            { title: 'The Cost of Predictivity', publication: 'Built In', date: 'Nov 2025', url: '/articles/frameworks/cost-of-predictivity' }
         ]
     },
     {

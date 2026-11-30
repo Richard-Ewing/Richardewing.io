@@ -97,17 +97,17 @@ export default function CIORecapPage() {
                             <h2 className="text-xl font-grotesk font-bold text-zinc-950 mb-4">Related Glossary Terms</h2>
                             <div className="space-y-2">
                                 {[
-                                    'variable-compute-cost',
-                                    'excess-capability',
-                                    'hardware-deflation-illusion',
-                                    'feature-level-finops',
-                                    'technical-debt',
-                                    'innovation-tax',
-                                    'ai-cogs',
-                                    'dora-metrics',
-                                    'cost-of-predictivity'
-                                ].map(slug => (
-                                    <Link key={slug} href={`/glossary/${slug}`} className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ {slug.replace(/-/g, ' ')}</Link>
+                                    { label: 'variable compute cost', href: '/glossary/variable-compute-cost' },
+                                    { label: 'excess capability', href: '/glossary/excess-capability' },
+                                    { label: 'hardware deflation illusion', href: '/glossary/hardware-deflation-illusion' },
+                                    { label: 'feature level finops', href: '/glossary/feature-level-finops' },
+                                    { label: 'technical debt', href: '/glossary/pillars/technical-debt-platform-engineering' },
+                                    { label: 'innovation tax', href: '/glossary/innovation-tax' },
+                                    { label: 'ai cogs', href: '/glossary/ai-cogs' },
+                                    { label: 'dora metrics', href: '/glossary/pillars/engineering-leadership#dora-metrics' },
+                                    { label: 'cost of predictivity', href: '/glossary/pillars/product-economics#cost-of-predictivity' },
+                                ].map(item => (
+                                    <Link key={item.href} href={item.href} className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ {item.label}</Link>
                                 ))}
                             </div>
                         </div>

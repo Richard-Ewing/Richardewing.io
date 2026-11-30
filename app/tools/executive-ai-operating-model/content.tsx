@@ -130,7 +130,7 @@ export default function CEOOperatingModelTool() {
 
                             <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                                 <Link
-                                    href="/workspace/strategy"
+                                    href="/schedule?source=executive-ai-operating-model"
                                     className="text-xs font-bold text-indigo-700 hover:text-indigo-900 hover:underline"
                                 >
                                     Book CEO Strategy Session &rarr;

@@ -659,7 +659,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     ],
     evidenceLedger: [
       { id: 'ev-comp-1', title: 'The Architecture of Runtime Governance', url: '/articles/beehiiv-runtime-governance-architecture', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 5, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-comp-2', title: 'The Moment Your AI Starts Taking Actions, the Rules Change', url: '/articles/linkedin-ai-taking-actions', publisher: 'LinkedIn', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' }
+      { id: 'ev-comp-2', title: 'The Moment Your AI Starts Taking Actions, the Rules Change', url: '/articles/frameworks/the-transaction-that-succeeds', publisher: 'LinkedIn', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'inference-dividend-model', relationship: 'supports' },

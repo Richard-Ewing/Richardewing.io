@@ -157,7 +157,7 @@ export default function CPOProductPortfolioTool() {
 
                             <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                                 <Link
-                                    href="/workspace/products"
+                                    href="/schedule?source=cpo-product-portfolio-matrix"
                                     className="text-xs font-bold text-violet-700 hover:text-violet-900 hover:underline"
                                 >
                                     CPO Advisory Consultation &rarr;

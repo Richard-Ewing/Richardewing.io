@@ -201,7 +201,7 @@ export default function NegativeCarryCodeAuditorTool() {
 
                             <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                                 <Link
-                                    href="/workspace/strategy"
+                                    href="/schedule?source=negative-carry-code-auditor"
                                     className="text-xs font-bold text-rose-700 hover:text-rose-900 hover:underline"
                                 >
                                     Book PE Technical Audit &rarr;

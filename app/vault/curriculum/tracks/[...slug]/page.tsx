@@ -419,38 +419,91 @@ export default async function DynamicModulePage({ params }: { params: Promise<{ 
     let aiContent = null;
     let mappedLessons = mod.lessons; // Default to static lessons
 
-    const demoteInnerH1 = (html: string) =>
+    const sanitizeParsedHtml = (html: string) =>
         typeof html === 'string'
-            ? html.replace(/<h1(\b[^>]*)>/gi, '<h2$1>').replace(/<\/h1>/gi, '</h2>')
+            ? html
+                .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+                .replace(/<\/h1>/gi, '</h2>')
+                .replace(/[\u2013\u2014]/g, ' - ')
             : html;
+
+    const extractPlainText = (html: string) =>
+        typeof html === 'string'
+            ? html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+            : '';
+
+    const STOP_WORDS = new Set([
+        'team', 'teams', 'with', 'from', 'into', 'guide', 'economics', 'playbook',
+        'engineering', 'executive', 'module', 'track', 'strategy', 'framework', 'frameworks',
+        'without', 'over', 'your', 'that', 'this', 'what', 'when', 'cost', 'costs',
+    ]);
+
+    const tokenizeTitle = (input: string): string[] =>
+        input
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, ' ')
+            .split(' ')
+            .filter((w) => w.length > 3 && !STOP_WORDS.has(w));
+
+    const isTopicMatchedJson = (syllabusHtml: string, lessons: any[], expectedTitle: string): boolean => {
+        const h1Match = syllabusHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+        const headingText = h1Match ? extractPlainText(h1Match[1]) : '';
+        const lessonTitlesText = Array.isArray(lessons) ? lessons.map((l: any) => String(l?.title || '')).join(' ') : '';
+        const candidateSource = headingText || lessonTitlesText;
+        if (!candidateSource.trim()) return false;
+
+        const candidateTokens = new Set(
+            candidateSource
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, ' ')
+                .split(' ')
+                .filter(Boolean)
+        );
+        const expectedTokens = Array.from(new Set(tokenizeTitle(expectedTitle)));
+        if (expectedTokens.length === 0) return false;
+
+        const matches = expectedTokens.filter((w) => candidateTokens.has(w)).length;
+        const requiredMatches = expectedTokens.length >= 2 ? 2 : 1;
+        return matches >= requiredMatches;
+    };
 
     try {
         const jsonPath = path.join(process.cwd(), 'app', 'content', 'parsed', `${mod.moduleId}.json`);
         const htmlPath = path.join(process.cwd(), 'app', 'content', 'modules', `${mod.moduleId}.html`);
         
         if (fs.existsSync(jsonPath)) {
-            aiContent = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-            if (aiContent && typeof aiContent === 'object') {
-                if (typeof aiContent.syllabus === 'string') {
-                    aiContent.syllabus = demoteInnerH1(aiContent.syllabus);
-                }
-                if (Array.isArray(aiContent.lessons)) {
-                    aiContent.lessons = aiContent.lessons.map((l: any) => ({
+            const rawJson = fs.readFileSync(jsonPath, 'utf8');
+            const parsedCandidate = JSON.parse(rawJson);
+            const hasNonEmptyLessons = parsedCandidate && typeof parsedCandidate === 'object' && Array.isArray(parsedCandidate.lessons) && parsedCandidate.lessons.length > 0;
+            const hasAutoGenBoilerplate =
+                rawJson.includes('Detailed executive analysis of') ||
+                rawJson.includes('Master the operational frameworks, TCO teardowns') ||
+                rawJson.includes('delivers the operational frameworks, TCO teardowns');
+            const syllabusRaw = typeof parsedCandidate?.syllabus === 'string' ? parsedCandidate.syllabus : '';
+            const topicMatches = isTopicMatchedJson(syllabusRaw, parsedCandidate?.lessons || [], mod.title);
+
+            // Only accept parsed JSON when it has real lessons, zero auto-gen boilerplate, and matches the current module topic.
+            // Otherwise fall back cleanly to the canonical structured TypeScript lessons in mod.lessons.
+            if (hasNonEmptyLessons && !hasAutoGenBoilerplate && topicMatches) {
+                aiContent = {
+                    ...parsedCandidate,
+                    syllabus: sanitizeParsedHtml(syllabusRaw),
+                    lessons: parsedCandidate.lessons.map((l: any) => ({
                         ...l,
-                        html: demoteInnerH1(l.html),
-                    }));
-                    // Map the JSON AI generated structure to the expected `CurriculumModule` lesson structure for the PayGate
-                    mappedLessons = aiContent.lessons.map((l: any) => ({
-                        title: l.title,
-                        content: 'Interactive Module Section.',
-                    }));
-                }
+                        title: typeof l.title === 'string' ? l.title.replace(/[\u2013\u2014]/g, ' - ').trim() : l.title,
+                        html: sanitizeParsedHtml(l.html),
+                    })),
+                };
+                mappedLessons = aiContent.lessons.map((l: any) => ({
+                    title: l.title,
+                    content: extractPlainText(l.html).slice(0, 260) || mod.description,
+                }));
             }
         } else if (fs.existsSync(htmlPath)) {
-            aiContent = demoteInnerH1(fs.readFileSync(htmlPath, 'utf8'));
+            aiContent = sanitizeParsedHtml(fs.readFileSync(htmlPath, 'utf8'));
         }
     } catch (e) {
-        // Silently fallback if content directory or file doesn't exist
+        // Silently fallback to canonical TypeScript lessons if parsed artifact is unavailable
     }
 
     // Pass the unified mappedLessons override

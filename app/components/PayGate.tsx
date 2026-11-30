@@ -75,7 +75,14 @@ export default function PayGate({ moduleTitle, moduleId, trackName, totalLessons
                             Continue Learning: {trackName}
                         </h3>
                         <p className="text-zinc-950 text-sm font-semibold mb-6">
-                            {showPreview ? `${totalLessons - 1} more lesson${totalLessons - 1 === 1 ? '' : 's'}` : `${totalLessons} lesson${totalLessons === 1 ? '' : 's'}`} with actionable playbooks, executive dashboards, and engineering architecture.
+                            {(() => {
+                                const remaining = showPreview ? Math.max(0, totalLessons - 1) : Math.max(0, totalLessons);
+                                if (remaining > 0) {
+                                    const prefix = showPreview ? `${remaining} more` : `${remaining}`;
+                                    return `${prefix} lesson${remaining === 1 ? '' : 's'} with actionable playbooks, executive dashboards, and engineering architecture.`;
+                                }
+                                return 'Includes actionable playbooks, executive dashboards, and engineering architecture templates.';
+                            })()}
                         </p>
 
                         {/* Two-column pricing */}

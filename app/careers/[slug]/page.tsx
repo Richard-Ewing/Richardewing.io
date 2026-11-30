@@ -3,6 +3,7 @@ import { permanentRedirect } from 'next/navigation';
 import { CAREER_PATHS } from '../../lib/career-paths';
 import { tracks } from '../../lib/curriculum-tracks-ui';
 import { glossaryTerms } from '../../glossary/terms';
+import { KEEP_TERMS, CATEGORY_MAP } from '../../glossary/pillarsMapping';
 import Link from 'next/link';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 import { ArrowRight, Cpu, Target, Blocks, LockKeyhole, Database, CheckCircle, Diamond, XCircle, TrendingUp, CalendarDays, DollarSign, HelpCircle, PhoneCall } from 'lucide-react';
@@ -293,8 +294,12 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                             </p>
                             
                             <div className="space-y-3">
-                                {resolvedTerms.map((term: any) => (
-                                    <Link href={`/glossary/${term.slug}`} key={term.slug} className="block group">
+                                {resolvedTerms.map((term: any) => {
+                                    const targetHref = KEEP_TERMS.includes(term.slug)
+                                        ? `/glossary/${term.slug}`
+                                        : `/glossary/pillars/${CATEGORY_MAP[term.category] || 'cloud-infrastructure-finops'}#${term.slug}`;
+                                    return (
+                                    <Link href={targetHref} key={term.slug} className="block group">
                                         <div className="p-4 rounded-xl bg-white/5 border border-zinc-400 hover:border-white/20 hover:bg-white/10 transition-all">
                                             <div className="flex items-center justify-between mb-1">
                                                 <span className={`text-sm font-semibold font-bold text-${pathData.color}-400`}>{term.title}</span>
@@ -303,7 +308,8 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                                             <p className="text-xs font-bold text-zinc-900 font-bold line-clamp-2 mt-2 leading-relaxed">{term.definition}</p>
                                         </div>
                                     </Link>
-                                ))}
+                                    );
+                                })}
                             </div>
                         </div>
                     </ScrollReveal>

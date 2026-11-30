@@ -469,7 +469,7 @@ function APERToolContent() {
                                     remediationTrack={{
                                         trackNumber: 4,
                                         title: 'Engineering Organization Design & Talent Topology',
-                                        href: '/vault/curriculum/tracks/track-04'
+                                        href: '/vault/curriculum/tracks#track-04'
                                     }}
                                     blueprint={{
                                         title: 'Autonomous Agent Governance Proxy & ATC Queue',

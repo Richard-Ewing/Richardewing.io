@@ -39,9 +39,14 @@ export default function TrackAccordion({ track, colorMap, textMap, serverComplet
 
     const completionCount = track.modules.filter((m: any) => completedModules.includes(m.id)).length;
     const progressPercent = track.modules.length > 0 ? (completionCount / track.modules.length) * 100 : 0;
+    const trackNumMatch = typeof track?.subtitle === 'string' ? track.subtitle.match(/Track\s+(\d+)/i) : null;
+    const trackAnchorId = trackNumMatch ? `track-${String(parseInt(trackNumMatch[1], 10)).padStart(2, '0')}` : undefined;
 
     return (
-        <div className={`rounded-2xl border transition-all duration-300 overflow-hidden ${colorMap[track.color]} ${isOpen ? 'shadow-lg shadow-' + track.color + '-500/10' : ''}`}>
+        <div
+            id={trackAnchorId}
+            className={`scroll-mt-24 rounded-2xl border transition-shadow duration-300 overflow-hidden ${colorMap[track.color]} ${isOpen ? 'shadow-lg shadow-' + track.color + '-500/10' : ''}`}
+        >
             
             {/* Header (Clickable) */}
             <button 

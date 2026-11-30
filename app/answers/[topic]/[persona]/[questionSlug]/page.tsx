@@ -167,7 +167,7 @@ export default async function AnswerPage({ params }: Props) {
             {/* Direct 1-Click Checkout Ladder */}
             <div className="mt-10">
                 <ScorecardCheckoutDrawer
-                    sourceTool={`Answer Spoke (${p.questionSlug})`}
+                    sourceTool={`answer-${p.questionSlug}`}
                     headline="Fix This Bottleneck Today: Choose Your Execution Speed"
                 />
             </div>

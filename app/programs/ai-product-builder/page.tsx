@@ -272,7 +272,7 @@ export default function AIProductBuilderPage() {
               </h2>
             </div>
             <Link
-              href="/curriculum"
+              href="/vault/curriculum/tracks"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-700 hover:text-purple-900 transition-colors"
             >
               View Full 20-Day Interactive Syllabus <ChevronRight className="w-4 h-4" />
