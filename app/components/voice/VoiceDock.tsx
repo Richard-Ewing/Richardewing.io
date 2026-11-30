@@ -1117,7 +1117,7 @@ export default function VoiceDock() {
 
                   {/* 3. Curriculum Tracks */}
                   <a
-                    href="/curriculum"
+                    href="/vault/curriculum/tracks"
                     className="group flex items-start gap-3 p-2.5 rounded-xl bg-zinc-900 border border-zinc-700/80 hover:border-indigo-500/60 hover:bg-zinc-850 transition-colors text-left shadow-sm"
                   >
                     <div className="p-2 rounded-lg bg-indigo-950 text-indigo-400 border border-indigo-800/60 group-hover:scale-105 transition-transform shrink-0">
@@ -1286,7 +1286,7 @@ export default function VoiceDock() {
                     Tools
                   </a>
                   <span className="text-zinc-600">•</span>
-                  <a href="/curriculum" className="hover:text-cyan-300 transition-colors">
+                  <a href="/vault/curriculum/tracks" className="hover:text-cyan-300 transition-colors">
                     Curriculum
                   </a>
                   <span className="text-zinc-600">•</span>

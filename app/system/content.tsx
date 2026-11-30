@@ -148,7 +148,44 @@ export default function SystemPage() {
                                 <li className="flex items-center gap-3"><span className="w-2 h-2 bg-cobalt rounded-full" />PHASE 2: CapEx vs. OpEx Re-Classification</li>
                                 <li className="flex items-center gap-3"><span className="w-2 h-2 bg-cobalt rounded-full" />PHASE 3: The "Win Locker" Implementation</li>
                             </ul>
-                            <Link href="/system" className="px-4 py-2 bg-cobalt/10 border border-cobalt/30 text-cobalt text-xs font-bold font-mono uppercase tracking-widest rounded-lg hover:bg-cobalt/20 transition">View Framework →</Link>
+                            <Link href="/framework" className="px-4 py-2 bg-cobalt/10 border border-cobalt/30 text-cobalt text-xs font-bold font-mono uppercase tracking-widest rounded-lg hover:bg-cobalt/20 transition">Explore All Frameworks →</Link>
+                        </div>
+                    </div>
+                </section>
+            </ScrollReveal>
+
+            {/* 5-Step Operating Loop */}
+            <ScrollReveal delay={250}>
+                <section id="operating-loop" className="mb-10 border-t border-zinc-400 pt-8">
+                    <div className="grid grid-cols-1 md:grid-cols-[80px_1fr] gap-4 sm:gap-6">
+                        <div className="text-3xl sm:text-4xl font-mono text-zinc-950 font-bold">03</div>
+                        <div className="space-y-4">
+                            <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950">How the 5-Step Operating System Works</h2>
+                            <p className="text-zinc-900 text-base leading-relaxed">
+                                Every diagnostic on richardewing.io connects into a closed-loop operating model built for CEOs, CFOs, CTOs, and VPs of Product. Instead of reading isolated blog posts or trusting vendor ROI decks, leadership teams move through five concrete stages in sequence.
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div className="p-4 rounded-xl border border-zinc-300 bg-white">
+                                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 mb-1">1. Primary Research</div>
+                                    <p className="text-sm text-zinc-800 leading-relaxed">Start from empirical field studies and published executive analysis in our <Link href="/research/publications" className="underline font-semibold text-zinc-950">Research Publications Corpus</Link> rather than vendor marketing claims.</p>
+                                </div>
+                                <div className="p-4 rounded-xl border border-zinc-300 bg-white">
+                                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 mb-1">2. Canonical Concept</div>
+                                    <p className="text-sm text-zinc-800 leading-relaxed">Standardize definitions across our <Link href="/concepts" className="underline font-semibold text-zinc-950">132+ Canonical Concepts</Link> and <Link href="/glossary" className="underline font-semibold text-zinc-950">Executive Glossary</Link> so engineering and finance measure the same liabilities.</p>
+                                </div>
+                                <div className="p-4 rounded-xl border border-zinc-300 bg-white">
+                                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 mb-1">3. Economic Framework</div>
+                                    <p className="text-sm text-zinc-800 leading-relaxed">Apply formal capital formulas including <Link href="/articles/frameworks/technical-insolvency-date" className="underline font-semibold text-zinc-950">Technical Insolvency Date</Link>, <Link href="/articles/frameworks/synthetic-cogs" className="underline font-semibold text-zinc-950">Synthetic COGS</Link>, and <Link href="/articles/frameworks/innovation-tax" className="underline font-semibold text-zinc-950">Innovation Tax</Link>.</p>
+                                </div>
+                                <div className="p-4 rounded-xl border border-zinc-300 bg-white">
+                                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 mb-1">4. Diagnostic Proving Ground</div>
+                                    <p className="text-sm text-zinc-800 leading-relaxed">Quantify payroll drag, API token burn, and capitalization exposure in 60 seconds across <Link href="/tools" className="underline font-semibold text-zinc-950">35+ free browser calculators</Link> with zero repository access required.</p>
+                                </div>
+                                <div className="p-4 rounded-xl border border-zinc-300 bg-white sm:col-span-2">
+                                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 mb-1">5. Implementation &amp; Runtime Enforcement</div>
+                                    <p className="text-sm text-zinc-800 leading-relaxed">Convert diagnostic scorecards into deterministic production guardrails through <Link href="/exogram" className="underline font-semibold text-zinc-950">Exogram</Link> or execute a <Link href="/pricing-sprints" className="underline font-semibold text-zinc-950">fixed-scope turnaround sprint</Link>.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -160,7 +197,7 @@ export default function SystemPage() {
                     <p className="text-zinc-900 mb-6">Ready to install financial transparency?</p>
                     <ShineBorder borderColor="rgba(0, 240, 255, 0.6)" duration={2}>
                         <Link
-                            href="/services"
+                            href="/schedule?source=system"
                             className="inline-block bg-white text-black font-bold uppercase text-sm font-semibold px-10 py-4 tracking-widest hover:bg-cyan-400 transition-colors"
                         >
                             Book an Intervention →

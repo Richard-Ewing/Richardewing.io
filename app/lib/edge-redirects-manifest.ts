@@ -1316,6 +1316,7 @@ export const EXACT_EDGE_REDIRECTS: Record<string, string> = {
   "/manifesto.html": "/manifesto",
   "/media-kit": "/brand",
   "/methodology.html": "/system",
+  "/mo": "/",
   "/partnerships/brand-assets": "/brand",
   "/partnerships/integrations": "/partnerships/integration-docs",
   "/partnerships/supabase": "/integrations/supabase",

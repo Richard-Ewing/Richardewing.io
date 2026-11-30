@@ -67,7 +67,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'Model Right-Sizing & Inference FinOps Audit',
                         subtext: 'Retain Richard Ewing to audit your inference pipeline, calculate token elasticity curves, and architect dedicated SLM distillation clusters.',
-                        actionUrl: '/workspace/finance',
+                        actionUrl: '/schedule?source=slm-break-even',
                         actionLabel: 'Inquire for Inference FinOps Audit ↗',
                         targetRole: 'CFOs & Chief Technology Officers'
                     }}

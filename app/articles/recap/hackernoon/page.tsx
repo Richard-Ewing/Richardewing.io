@@ -12,28 +12,39 @@ export const metadata: Metadata = {
 const articles = [
     {
         title: 'The Economics of AI Agents: What Nobody Tells You About Cost',
-        description: 'Breaking down the real cost of running AI agents in production: token economics, orchestration overhead, and the 5-50x cost multiplier of agentic systems.',
+        description: 'Breaking down the real unit cost of running autonomous AI agents in production: quadratic context-window inflation, orchestration retries, and the 5x to 50x token multiplier separating prototypes from live agentic loops.',
+        takeaway: 'Every multi-step tool loop re-sends prior conversation state plus tool JSON back to the LLM. Cap loop depth, prune tool payloads, and route classification steps to small models before scaling customer traffic.',
+        internalLink: { label: 'Model token compounding in the Agent Router Emulator', href: '/tools/agent-router' },
         topics: ['AI Agents', 'Token Economics', 'Agentic Workflow', 'AI COGS'],
-        icon: '🤖',
     },
     {
         title: 'Open Source Is Not Free: Hidden OSS Dependency Costs',
-        description: 'The true total cost of open-source dependencies: security vulnerability monitoring, license compliance, upgrade maintenance, and risk mitigation.',
+        description: 'The true total cost of open-source dependencies inside commercial software: CVE security patching, breaking major-version migrations, transitive supply chain risk, and silent engineering hours diverted away from core product features.',
+        takeaway: 'Treat every third-party open-source package as a recurring capital obligation. Audit transitive dependency depth quarterly so abandoned packages do not pull senior engineers into emergency rewrites.',
+        internalLink: { label: 'Price maintenance drag in the Product Debt Index (PDI)', href: '/tools/pdi' },
         topics: ['Open Source', 'Dependency Debt', 'Supply Chain Security', 'License Compliance'],
-        icon: '📦',
     },
     {
         title: 'Technical Debt for Startups: When to Ignore and When to Fix',
-        description: 'A stage-appropriate guide to technical debt management. Pre-PMF: ignore it. Post-PMF: classify and prioritize. Pre-Series B: quantify in dollars.',
+        description: 'A stage-appropriate capital guide to technical debt management. Pre-PMF: ship to validate demand and ignore perfection. Post-PMF: separate high-interest architectural debt from harmless shortcuts. Pre-Series B: price debt in payroll dollars before investor diligence.',
+        takeaway: 'Never ask a CFO or investor to fund "code cleanup." Translate maintenance creep into quarters remaining until Technical Insolvency so refactoring competes directly with roadmap ROI.',
+        internalLink: { label: 'Read the Technical Insolvency Date Framework', href: '/articles/frameworks/technical-insolvency-date' },
         topics: ['Technical Debt', 'Startup Strategy', 'Series Funding', 'VC Due Diligence'],
-        icon: '🚀',
     },
+];
+
+const canonicalGlossaryLinks = [
+    { label: 'AI COGS', href: '/glossary/ai-cogs' },
+    { label: 'Product Debt Index (PDI)', href: '/glossary/product-debt-index' },
+    { label: 'Agentic Workflow Economics', href: '/glossary/pillars/ai-unit-economics#agentic-workflow' },
+    { label: 'Technical Debt & Platform Engineering', href: '/glossary/pillars/technical-debt-platform-engineering' },
+    { label: 'VC & PE Technical Due Diligence', href: '/glossary/pillars/saas-metrics-due-diligence#vc-due-diligence' },
 ];
 
 export default function HackerNoonRecapPage() {
     const articleSchema = {
-        '@context': 'https://schema.org', '@type': 'Article',
-        headline: 'Richard Ewing HackerNoon Articles  -  Developer-Focused Economics',
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: 'Richard Ewing HackerNoon Publications - Developer Economics',
         author: { '@type': 'Person', name: 'Richard Ewing', url: 'https://www.richardewing.io/about' },
         publisher: { '@type': 'Organization', name: 'HackerNoon' },
         url: 'https://www.richardewing.io/articles/recap/hackernoon',
@@ -53,60 +64,80 @@ export default function HackerNoonRecapPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
             <div className="page-container">
                 <div className="max-w-4xl mx-auto">
-                    <div className="mb-6 flex items-center gap-2 text-xs font-bold font-medium font-mono text-zinc-950 font-bold uppercase tracking-widest">
-                        <Link href="/articles" className="hover:text-cyan-900 font-extrabold font-semibold">Articles</Link><span>/</span><span className="text-orange-900 font-extrabold font-semibold font-bold">HackerNoon</span>
+                    <div className="mb-6 flex items-center gap-2 text-xs font-bold font-mono text-zinc-950 uppercase tracking-widest">
+                        <Link href="/articles" className="hover:text-cyan-900 font-extrabold">Articles</Link>
+                        <span>/</span>
+                        <span className="text-orange-900 font-extrabold">HackerNoon</span>
                     </div>
                     <h1 className="text-4xl sm:text-5xl font-grotesk font-bold text-zinc-950 mb-6">
                         Published on{' '}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-400">HackerNoon</span>
+                        <span className="text-orange-700">HackerNoon</span>
                     </h1>
-                    <p className="text-lg text-zinc-900 mb-4 max-w-2xl">
-                        Richard Ewing&apos;s articles on HackerNoon  -  the leading platform for developer-focused content, covering AI agent economics, open-source sustainability, and technical debt strategy for startups.
+                    <p className="text-lg text-zinc-900 mb-4 max-w-3xl leading-relaxed">
+                        Richard Ewing&apos;s technical essays on HackerNoon break down developer economics, multi-step AI agent token compounding, open-source carry costs, and stage-gated technical debt strategy for founders and staff engineers.
                     </p>
-                    <p className="text-sm font-semibold text-zinc-950 mb-12">HackerNoon reaches 4M+ developers and technical decision-makers monthly.</p>
+                    <p className="text-sm font-semibold text-zinc-700 mb-10">
+                        HackerNoon reaches 4M+ developers and technical decision-makers monthly. Each publication below links directly to its companion diagnostic tool and framework on richardewing.io.
+                    </p>
 
-                    <div className="space-y-6 mb-16">
+                    <div className="space-y-6 mb-14">
                         {articles.map((article, i) => (
-                            <div key={i} className="rounded-2xl border border-orange-500/20 bg-orange-500/5 p-8 hover:border-orange-500/40 transition-colors">
-                                <div className="flex items-start gap-4">
-                                    <span className="text-3xl">{article.icon}</span>
-                                    <div className="flex-1">
-                                        <h2 className="text-xl font-grotesk font-bold text-zinc-950 mb-3">{article.title}</h2>
-                                        <p className="text-zinc-900 mb-4">{article.description}</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {article.topics.map(topic => (
-                                                <span key={topic} className="px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-bold text-zinc-900 font-bold font-mono">{topic}</span>
-                                            ))}
-                                        </div>
-                                    </div>
+                            <article key={i} className="rounded-2xl border border-orange-500/25 bg-orange-50/40 p-7 sm:p-8 hover:border-orange-500/50 transition-colors">
+                                <div className="text-xs font-mono font-bold uppercase tracking-wider text-orange-900 mb-2">
+                                    Essay 0{i + 1} · HackerNoon Archive
                                 </div>
-                            </div>
+                                <h2 className="text-xl sm:text-2xl font-grotesk font-bold text-zinc-950 mb-3">{article.title}</h2>
+                                <p className="text-zinc-900 mb-4 leading-relaxed">{article.description}</p>
+                                <div className="rounded-xl bg-white border border-orange-200 p-4 mb-4">
+                                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-600 mb-1">
+                                        Field Takeaway
+                                    </div>
+                                    <p className="text-sm text-zinc-900 leading-relaxed">{article.takeaway}</p>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                                    <div className="flex flex-wrap gap-2">
+                                        {article.topics.map(topic => (
+                                            <span key={topic} className="px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-bold text-zinc-900 font-mono">{topic}</span>
+                                        ))}
+                                    </div>
+                                    <Link href={article.internalLink.href} className="text-xs font-mono font-bold text-orange-900 hover:underline">
+                                        {article.internalLink.label} &rarr;
+                                    </Link>
+                                </div>
+                            </article>
                         ))}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
-                        <div className="rounded-2xl border border-zinc-400 bg-zinc-50 p-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-14">
+                        <div className="rounded-2xl border border-zinc-300 bg-zinc-50 p-7">
                             <h2 className="text-xl font-grotesk font-bold text-zinc-950 mb-4">Related Glossary Terms</h2>
-                            <div className="space-y-2">
-                                {['agentic-workflow', 'ai-cogs', 'technical-debt', 'vc-due-diligence', 'dependency-debt'].map(slug => (
-                                    <Link key={slug} href={`/glossary/${slug}`} className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ {slug.replace(/-/g, ' ')}</Link>
+                            <div className="space-y-2.5">
+                                {canonicalGlossaryLinks.map(item => (
+                                    <Link key={item.href} href={item.href} className="block text-sm font-semibold text-zinc-900 hover:text-cyan-900 transition-colors">
+                                        &rarr; {item.label}
+                                    </Link>
                                 ))}
                             </div>
                         </div>
-                        <div className="rounded-2xl border border-zinc-400 bg-zinc-50 p-8">
-                            <h2 className="text-xl font-grotesk font-bold text-zinc-950 mb-4">Related Tools</h2>
-                            <div className="space-y-2">
-                                <Link href="/tools/pdi" className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ Product Debt Index (PDI)</Link>
-                                <Link href="/tools/aueb" className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ AUEB Calculator</Link>
-                                <Link href="/tools/scoring" className="block text-sm font-semibold text-zinc-900 font-medium hover:text-cyan-900 font-extrabold font-semibold transition-colors">→ AI Scoring Engine</Link>
+                        <div className="rounded-2xl border border-zinc-300 bg-zinc-50 p-7">
+                            <h2 className="text-xl font-grotesk font-bold text-zinc-950 mb-4">Companion Diagnostic Tools</h2>
+                            <div className="space-y-2.5">
+                                <Link href="/tools/pdi" className="block text-sm font-semibold text-zinc-900 hover:text-cyan-900 transition-colors">&rarr; Product Debt Index (PDI)</Link>
+                                <Link href="/tools/aueb" className="block text-sm font-semibold text-zinc-900 hover:text-cyan-900 transition-colors">&rarr; AI Unit Economics Baseline (AUEB)</Link>
+                                <Link href="/tools/agent-router" className="block text-sm font-semibold text-zinc-900 hover:text-cyan-900 transition-colors">&rarr; Agentic Router FinOps Emulator</Link>
+                                <Link href="/tools/scoring" className="block text-sm font-semibold text-zinc-900 hover:text-cyan-900 transition-colors">&rarr; AI Scoring Engine</Link>
                             </div>
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-orange-500/30 bg-orange-500/5 p-8">
-                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-4">Work With Richard</h2>
-                        <p className="text-zinc-950 mb-6">From AI agent cost modeling to technical debt quantification  -  get the frameworks used by PE firms and Fortune 500 companies.</p>
-                        <Link href="/services" className="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-orange-500 to-yellow-500 text-zinc-950 font-semibold font-bold hover:opacity-90 transition-opacity">Book Advisory →</Link>
+                    <div className="rounded-2xl border border-orange-500/30 bg-orange-50/50 p-8">
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-3">Apply These Frameworks to Your Stack</h2>
+                        <p className="text-zinc-900 mb-6 leading-relaxed">
+                            From AI agent token budgets to Series B technical debt quantification, book a fixed-scope working session to audit your real numbers.
+                        </p>
+                        <Link href="/schedule?source=recap-hackernoon" className="inline-block px-7 py-4 rounded-lg bg-zinc-950 text-white font-semibold hover:bg-zinc-800 transition-colors">
+                            Book Working Session &rarr;
+                        </Link>
                     </div>
                 </div>
             </div>

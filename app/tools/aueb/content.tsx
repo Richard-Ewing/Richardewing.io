@@ -645,7 +645,7 @@ function AUEBToolContent() {
                                     remediationTrack={{
                                         trackNumber: 2,
                                         title: 'AI Product Economics & Unit Margins',
-                                        href: '/vault/curriculum/tracks/track-02'
+                                        href: '/vault/curriculum/tracks#track-02'
                                     }}
                                     blueprint={{
                                         title: 'FinOps Real-Time Token Budget & Rate Limiting Guard',

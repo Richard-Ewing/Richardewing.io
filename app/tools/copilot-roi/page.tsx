@@ -52,7 +52,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'R&D Productivity & AI Tooling Economics Audit',
                         subtext: 'Retain Richard Ewing to benchmark AI developer tool ROI, code churn rates, and engineering capacity allocation, addressing the Engineering Bottleneck Illusion.',
-                        actionUrl: '/workspace/engineering',
+                        actionUrl: '/schedule?source=copilot-roi',
                         actionLabel: 'Inquire for Engineering Audit ↗',
                         targetRole: 'VPs of Engineering & CTOs'
                     }}

@@ -5,20 +5,28 @@ import { GooglePreferredBadge } from './GooglePreferredBadge';
 interface DiagnosticBridgeProps {
     diagnosticName: string;
     frameworkSlug: string;
+    frameworkHref?: string;
     frameworkName: string;
     frameworkDescription: string;
     exogramRisk: string;
     exogramDescription: string;
 }
 
+const FRAMEWORK_CANONICAL_OVERRIDES: Record<string, string> = {
+    'product-debt-index': '/glossary/product-debt-index',
+};
+
 export function DiagnosticBridge({
     diagnosticName,
     frameworkSlug,
+    frameworkHref,
     frameworkName,
     frameworkDescription,
     exogramRisk,
     exogramDescription
 }: DiagnosticBridgeProps) {
+    const resolvedFrameworkHref =
+        frameworkHref || FRAMEWORK_CANONICAL_OVERRIDES[frameworkSlug] || `/articles/frameworks/${frameworkSlug}`;
     return (
         <div className="mt-16 mb-8 border-t border-zinc-400 pt-16" data-html2canvas-ignore>
             <div className="flex items-center gap-2 mb-8">
@@ -46,7 +54,7 @@ export function DiagnosticBridge({
                             <p className="text-sm font-semibold text-zinc-900 leading-relaxed mb-4">
                                 {frameworkDescription}
                             </p>
-                            <Link href={`/articles/frameworks/${frameworkSlug}`} className="inline-flex items-center gap-2 text-cyan-900 font-extrabold text-sm uppercase tracking-widest hover:text-zinc-900 transition-colors">
+                            <Link href={resolvedFrameworkHref} className="inline-flex items-center gap-2 text-cyan-900 font-extrabold text-sm uppercase tracking-widest hover:text-zinc-900 transition-colors">
                                 Read The Framework <ArrowRight className="w-4 h-4" />
                             </Link>
                         </div>

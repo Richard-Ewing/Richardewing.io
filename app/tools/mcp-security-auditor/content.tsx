@@ -329,7 +329,7 @@ export default function MCPAuditorTool() {
                     remediationTrack={{
                         trackNumber: 21,
                         title: 'AI Agent Governance & Trust Infrastructure',
-                        href: '/vault/curriculum/tracks/track-21'
+                        href: '/vault/curriculum/tracks#track-21'
                     }}
                     blueprint={{
                         title: 'Deterministic MCP Execution Gateway & Payload Filter',

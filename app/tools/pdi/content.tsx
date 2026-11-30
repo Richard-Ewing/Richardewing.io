@@ -1031,7 +1031,7 @@ Migrate from Heroku to AWS"
                         remediationTrack={{
                             trackNumber: 1,
                             title: 'Technical Debt Forensics & Legacy Modernization',
-                            href: '/vault/curriculum/tracks/track-01'
+                            href: '/vault/curriculum/tracks#track-01'
                         }}
                         blueprint={{
                             title: 'Autonomous Agent Governance Proxy with Circuit Breakers',

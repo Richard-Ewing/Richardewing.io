@@ -283,6 +283,7 @@ export default async function PillarPage({ params }: Props) {
                     <DiagnosticBridge 
                         diagnosticName="R&D Capital Diagnostic"
                         frameworkSlug="product-debt-index"
+                        frameworkHref="/glossary/product-debt-index"
                         frameworkName="Product Debt Index"
                         frameworkDescription="Quantify the financial impact of unaddressed technical debt and margin erosion."
                         exogramRisk="Margin Collapse"

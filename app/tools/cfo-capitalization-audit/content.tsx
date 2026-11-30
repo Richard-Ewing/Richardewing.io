@@ -177,7 +177,7 @@ export default function CFOCapitalizationTool({ hideDiagnosticCTA = false }: { h
 
                             <div className="pt-2 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2">
                                 <Link
-                                    href="/workspace/finance"
+                                    href={`/schedule?source=cfo-capitalization-audit&leak=${Math.round(innovationTaxWastedSpend)}`}
                                     className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline"
                                 >
                                     Book CFO Capital Audit &rarr;

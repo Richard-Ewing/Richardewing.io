@@ -82,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/vault/curriculum/tracks/product-economics/5-3',
         '/vault/curriculum/tracks/product-economics/5-14',
         '/vault/curriculum/tracks/ai-pricing/8-5',
+        '/curriculum',
         '/curriculum/tracks',
         '/tools/verify',
         '/vibe-coding-security-scanner',
@@ -103,19 +104,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         homepageFrozen: new Date('2026-10-06T00:00:00Z'),
         hubsRefreshed: new Date('2026-11-29T00:00:00Z'),
         coreAdvisory: new Date('2026-10-28T00:00:00Z'),
-        toolsSuite: new Date('2026-10-18T00:00:00Z'),
-        combatSeo: new Date('2026-10-15T00:00:00Z'),
+        toolsSuite: new Date('2026-11-29T00:00:00Z'),
+        combatSeo: new Date('2026-11-29T00:00:00Z'),
         concepts: new Date('2026-10-22T00:00:00Z'),
-        compareTierA: new Date('2026-10-25T00:00:00Z'),
+        compareTierA: new Date('2026-11-29T00:00:00Z'),
         answersSpokes: new Date('2026-10-12T00:00:00Z'),
         glossary: new Date('2026-10-01T00:00:00Z'),
         frameworks: new Date('2026-10-10T00:00:00Z'),
-        vaultCurriculum: new Date('2026-09-18T00:00:00Z'),
+        vaultCurriculum: new Date('2026-11-29T00:00:00Z'),
         exogramDocs: new Date('2026-10-20T00:00:00Z'),
-        industries: new Date('2026-09-28T00:00:00Z'),
-        careers: new Date('2026-09-20T00:00:00Z'),
+        industries: new Date('2026-11-29T00:00:00Z'),
+        careers: new Date('2026-11-29T00:00:00Z'),
         reportsBenchmarks: new Date('2026-10-14T00:00:00Z'),
-        evergreenStatic: new Date('2026-08-15T00:00:00Z'),
+        evergreenStatic: new Date('2026-11-29T00:00:00Z'),
     };
 
     function parseContentDate(raw: string | undefined, fallback: Date): Date {
@@ -192,7 +193,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/careerwin`, 'monthly', 0.8, DATES.coreAdvisory);
     add(`${baseUrl}/directory`, 'weekly', 0.9, DATES.coreAdvisory);
     add(`${baseUrl}/programs/ai-product-builder`, 'weekly', 1.0, DATES.vaultCurriculum);
-    add(`${baseUrl}/curriculum`, 'weekly', 0.95, DATES.vaultCurriculum);
     add(`${baseUrl}/assessment`, 'weekly', 0.9, DATES.toolsSuite);
     add(`${baseUrl}/assessments`, 'monthly', 0.8, DATES.toolsSuite);
     add(`${baseUrl}/apply`, 'weekly', 0.95, DATES.coreAdvisory);

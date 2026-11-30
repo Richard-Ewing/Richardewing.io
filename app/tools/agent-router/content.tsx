@@ -283,7 +283,7 @@ export default function AgentRouterContent() {
                         remediationTrack={{
                             trackNumber: 27,
                             title: 'Hybrid Cloud-Edge Routing & Quantized Inference',
-                            href: '/vault/curriculum/tracks/track-27'
+                            href: '/vault/curriculum/tracks#track-27'
                         }}
                         blueprint={{
                             title: 'Sovereign Agent Gateway & Air Traffic Control Proxy',

@@ -136,6 +136,7 @@ const exactRedirects: Record<string, string> = {
   '/$': '/',
   '/&': '/',
   '/10': '/',
+  '/mo': '/',
   '/index.html': '/',
   '/advisory.html': '/advisory',
   '/principal': '/about',

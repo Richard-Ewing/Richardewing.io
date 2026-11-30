@@ -67,7 +67,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'Agentic SDLC & Repository Governance Advisory',
                         subtext: 'Retain Richard Ewing to audit your software development lifecycle, establish sovereign subagent sandboxes, and configure deterministic rule suites.',
-                        actionUrl: '/workspace/strategy',
+                        actionUrl: '/schedule?source=aari',
                         actionLabel: 'Inquire for SDLC Governance Audit ↗',
                         targetRole: 'CTOs & Engineering Directors'
                     }}

@@ -221,7 +221,7 @@ export default function AIFeatureMarginTool() {
 
                             <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                                 <Link
-                                    href="/workspace/products"
+                                    href="/schedule?source=ai-feature-margin"
                                     className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline"
                                 >
                                     Book Product Economics Audit &rarr;

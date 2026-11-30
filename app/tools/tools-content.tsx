@@ -52,9 +52,9 @@ const ROLES: RoleProfile[] = [
     roleTitle: 'Chief Financial Officer & Director of Finance', 
     desc: 'Protect software gross margins from API token runaway, audit Section 174 software capitalization vs maintenance waste, and calculate tech debt drag on company valuation.',
     remediationTracks: [
-      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks/track-02' },
-      { trackNumber: 6, title: 'R&D Capitalization & Section 174 Compliance', href: '/vault/curriculum/tracks/track-06' },
-      { trackNumber: 21, title: 'Developer Tooling ROI & Engineering Capitalization', href: '/vault/curriculum/tracks/track-21' },
+      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks#track-02' },
+      { trackNumber: 6, title: 'R&D Capitalization & Section 174 Compliance', href: '/vault/curriculum/tracks#track-06' },
+      { trackNumber: 21, title: 'Developer Tooling ROI & Engineering Capitalization', href: '/vault/curriculum/tracks#track-21' },
     ],
     recommendedBlueprints: [
       { title: '12-Month Financial Pro-Forma & Flywheel Engine', href: '/vault/blueprints' },
@@ -67,9 +67,9 @@ const ROLES: RoleProfile[] = [
     roleTitle: 'Chief Product Officer & Product Ops Lead', 
     desc: 'Identify negative-margin AI features, test specification quality before burning developer sprint capacity, and audit product portfolio margins.',
     remediationTracks: [
-      { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks/track-03' },
-      { trackNumber: 11, title: 'Prompt vs Fine-Tuning vs RAG Unit Economics', href: '/vault/curriculum/tracks/track-11' },
-      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks/track-02' },
+      { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks#track-03' },
+      { trackNumber: 11, title: 'Prompt vs Fine-Tuning vs RAG Unit Economics', href: '/vault/curriculum/tracks#track-11' },
+      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks#track-02' },
     ],
     recommendedBlueprints: [
       { title: 'Strategic Pilot Customer Agreement', href: '/vault/blueprints' },
@@ -82,9 +82,9 @@ const ROLES: RoleProfile[] = [
     roleTitle: 'Chief Technology Officer & VP of Engineering', 
     desc: 'Quantify codebase technical debt in dollar terms (PDI), audit MCP tool connection risks, inspect shadow AI leaks, and test prompt injection defenses.',
     remediationTracks: [
-      { trackNumber: 1, title: 'Technical Debt Forensics & Legacy Modernization', href: '/vault/curriculum/tracks/track-01' },
-      { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks/track-08' },
-      { trackNumber: 14, title: 'Local SLMs & Sovereign Inference Infrastructure', href: '/vault/curriculum/tracks/track-14' },
+      { trackNumber: 1, title: 'Technical Debt Forensics & Legacy Modernization', href: '/vault/curriculum/tracks#track-01' },
+      { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks#track-08' },
+      { trackNumber: 14, title: 'Local SLMs & Sovereign Inference Infrastructure', href: '/vault/curriculum/tracks#track-14' },
     ],
     recommendedBlueprints: [
       { title: 'Autonomous Agent Governance Proxy with Circuit Breakers', href: '/vault/blueprints' },
@@ -98,9 +98,9 @@ const ROLES: RoleProfile[] = [
     roleTitle: 'Engineering Manager & Tech Lead', 
     desc: 'Diagnose pull request review bottlenecks, calculate unreviewed vibe coding debt, audit AI coding agent readiness, and validate technical candidate judgment.',
     remediationTracks: [
-      { trackNumber: 4, title: 'Engineering Organization Design & Talent Topology', href: '/vault/curriculum/tracks/track-04' },
-      { trackNumber: 17, title: 'AI Pair Programming & Code Review Architecture', href: '/vault/curriculum/tracks/track-17' },
-      { trackNumber: 22, title: 'Pull Request Bottleneck Eradication', href: '/vault/curriculum/tracks/track-22' },
+      { trackNumber: 4, title: 'Engineering Organization Design & Talent Topology', href: '/vault/curriculum/tracks#track-04' },
+      { trackNumber: 17, title: 'AI Pair Programming & Code Review Architecture', href: '/vault/curriculum/tracks#track-17' },
+      { trackNumber: 22, title: 'Pull Request Bottleneck Eradication', href: '/vault/curriculum/tracks#track-22' },
     ],
     recommendedBlueprints: [
       { title: 'Autonomous Agent Governance Proxy & ATC Queue', href: '/vault/blueprints' },
@@ -113,9 +113,9 @@ const ROLES: RoleProfile[] = [
     roleTitle: 'FinOps Manager & VP of Operations', 
     desc: 'Benchmark AI unit economics (AUEB), calculate small language model break-even vs cloud APIs, audit cloud repatriation savings, and simulate multi-agent token burn.',
     remediationTracks: [
-      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks/track-02' },
-      { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Inference Arbitrage', href: '/vault/curriculum/tracks/track-10' },
-      { trackNumber: 14, title: 'Local SLMs & Sovereign Inference Infrastructure', href: '/vault/curriculum/tracks/track-14' },
+      { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks#track-02' },
+      { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Inference Arbitrage', href: '/vault/curriculum/tracks#track-10' },
+      { trackNumber: 14, title: 'Local SLMs & Sovereign Inference Infrastructure', href: '/vault/curriculum/tracks#track-14' },
     ],
     recommendedBlueprints: [
       { title: 'FinOps Real-Time Token Budget & Rate Limiting Guard', href: '/vault/blueprints' },
@@ -139,7 +139,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CTO', 'EM', 'CFO'],
     category: 1,
-    remediationTrack: { trackNumber: 1, title: 'Technical Debt Forensics', href: '/vault/curriculum/tracks/track-01' },
+    remediationTrack: { trackNumber: 1, title: 'Technical Debt Forensics', href: '/vault/curriculum/tracks#track-01' },
   },
   {
     id: 'cfo-capitalization-audit',
@@ -154,7 +154,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-emerald-900',
     roles: ['CFO'],
     category: 1,
-    remediationTrack: { trackNumber: 6, title: 'R&D Capitalization & Section 174', href: '/vault/curriculum/tracks/track-06' },
+    remediationTrack: { trackNumber: 6, title: 'R&D Capitalization & Section 174', href: '/vault/curriculum/tracks#track-06' },
   },
   {
     id: 'board-risk-scorecard',
@@ -169,7 +169,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-amber-900',
     roles: ['CFO', 'CTO'],
     category: 1,
-    remediationTrack: { trackNumber: 7, title: 'Board AI Governance', href: '/vault/curriculum/tracks/track-07' },
+    remediationTrack: { trackNumber: 7, title: 'Board AI Governance', href: '/vault/curriculum/tracks#track-07' },
   },
   {
     id: 'ev-se',
@@ -184,7 +184,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CFO', 'CTO'],
     category: 1,
-    remediationTrack: { trackNumber: 19, title: 'M&A Technical Due Diligence', href: '/vault/curriculum/tracks/track-19' },
+    remediationTrack: { trackNumber: 19, title: 'M&A Technical Due Diligence', href: '/vault/curriculum/tracks#track-19' },
   },
   {
     id: 'aueb',
@@ -199,7 +199,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CFO', 'FINOPS'],
     category: 1,
-    remediationTrack: { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks/track-02' },
+    remediationTrack: { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks#track-02' },
   },
   {
     id: 'slm-vs-api',
@@ -214,7 +214,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['FINOPS', 'CFO'],
     category: 1,
-    remediationTrack: { trackNumber: 14, title: 'Local SLMs & Sovereign Inference', href: '/vault/curriculum/tracks/track-14' },
+    remediationTrack: { trackNumber: 14, title: 'Local SLMs & Sovereign Inference', href: '/vault/curriculum/tracks#track-14' },
   },
   {
     id: 'fte-displacement',
@@ -229,7 +229,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['FINOPS', 'CFO'],
     category: 1,
-    remediationTrack: { trackNumber: 4, title: 'Engineering Org Design', href: '/vault/curriculum/tracks/track-04' },
+    remediationTrack: { trackNumber: 4, title: 'Engineering Org Design', href: '/vault/curriculum/tracks#track-04' },
   },
   {
     id: 'cloud-repatriation',
@@ -244,7 +244,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['FINOPS', 'CTO'],
     category: 1,
-    remediationTrack: { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Arbitrage', href: '/vault/curriculum/tracks/track-10' },
+    remediationTrack: { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Arbitrage', href: '/vault/curriculum/tracks#track-10' },
   },
   {
     id: 'slm-break-even',
@@ -259,7 +259,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-violet-900',
     roles: ['FINOPS', 'CPO'],
     category: 1,
-    remediationTrack: { trackNumber: 14, title: 'Local SLMs & Sovereign Inference', href: '/vault/curriculum/tracks/track-14' },
+    remediationTrack: { trackNumber: 14, title: 'Local SLMs & Sovereign Inference', href: '/vault/curriculum/tracks#track-14' },
   },
   {
     id: 'ai-feature-margin',
@@ -274,7 +274,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-emerald-900',
     roles: ['CPO', 'CFO'],
     category: 1,
-    remediationTrack: { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks/track-02' },
+    remediationTrack: { trackNumber: 2, title: 'AI Product Economics & Unit Margins', href: '/vault/curriculum/tracks#track-02' },
   },
   {
     id: 'negative-carry-code-auditor',
@@ -289,7 +289,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-rose-900',
     roles: ['CTO', 'EM'],
     category: 1,
-    remediationTrack: { trackNumber: 1, title: 'Technical Debt Forensics', href: '/vault/curriculum/tracks/track-01' },
+    remediationTrack: { trackNumber: 1, title: 'Technical Debt Forensics', href: '/vault/curriculum/tracks#track-01' },
   },
   {
     id: 'aari',
@@ -304,7 +304,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-cyan-900',
     roles: ['CTO', 'EM'],
     category: 1,
-    remediationTrack: { trackNumber: 15, title: 'Multi-Agent Orchestration', href: '/vault/curriculum/tracks/track-15' },
+    remediationTrack: { trackNumber: 15, title: 'Multi-Agent Orchestration', href: '/vault/curriculum/tracks#track-15' },
   },
   {
     id: 'agent-router',
@@ -320,7 +320,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     roles: ['FINOPS', 'CTO'],
     category: 1,
     isSpan2: true,
-    remediationTrack: { trackNumber: 15, title: 'Multi-Agent Orchestration', href: '/vault/curriculum/tracks/track-15' },
+    remediationTrack: { trackNumber: 15, title: 'Multi-Agent Orchestration', href: '/vault/curriculum/tracks#track-15' },
   },
 
   // Category 2: Security Leaks & Rogue AI
@@ -337,7 +337,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CTO'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'exogram-analyze',
@@ -352,7 +352,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CTO'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'mcp-security-auditor',
@@ -367,7 +367,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-rose-900',
     roles: ['CTO'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'shadow-ai',
@@ -382,7 +382,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CTO', 'CFO'],
     category: 2,
-    remediationTrack: { trackNumber: 12, title: 'Enterprise Security & Shadow AI', href: '/vault/curriculum/tracks/track-12' },
+    remediationTrack: { trackNumber: 12, title: 'Enterprise Security & Shadow AI', href: '/vault/curriculum/tracks#track-12' },
   },
   {
     id: 'prompt-injection-sandbox',
@@ -397,7 +397,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CTO'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety & Boundaries', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'rag-chunking-visualizer',
@@ -413,7 +413,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     roles: ['CPO', 'CTO'],
     category: 2,
     isSpan2: true,
-    remediationTrack: { trackNumber: 11, title: 'Prompt vs Fine-Tuning vs RAG', href: '/vault/curriculum/tracks/track-11' },
+    remediationTrack: { trackNumber: 11, title: 'Prompt vs Fine-Tuning vs RAG', href: '/vault/curriculum/tracks#track-11' },
   },
 
   // Category 3: Team Hiring & Engineering Speed
@@ -430,7 +430,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['EM', 'CTO'],
     category: 3,
-    remediationTrack: { trackNumber: 5, title: 'Technical Interview Architecture', href: '/vault/curriculum/tracks/track-05' },
+    remediationTrack: { trackNumber: 5, title: 'Technical Interview Architecture', href: '/vault/curriculum/tracks#track-05' },
   },
   {
     id: 'code-review-bottleneck-calc',
@@ -445,7 +445,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-cyan-900',
     roles: ['EM', 'CTO'],
     category: 3,
-    remediationTrack: { trackNumber: 22, title: 'Pull Request Bottleneck Eradication', href: '/vault/curriculum/tracks/track-22' },
+    remediationTrack: { trackNumber: 22, title: 'Pull Request Bottleneck Eradication', href: '/vault/curriculum/tracks#track-22' },
   },
   {
     id: 'spec-quality-scorecard',
@@ -460,7 +460,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-emerald-900',
     roles: ['CPO', 'EM'],
     category: 3,
-    remediationTrack: { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks/track-03' },
+    remediationTrack: { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks#track-03' },
   },
   {
     id: 'career-pathing',
@@ -475,7 +475,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['EM', 'CTO'],
     category: 3,
-    remediationTrack: { trackNumber: 16, title: 'Engineering Levels & Career Economics', href: '/vault/curriculum/tracks/track-16' },
+    remediationTrack: { trackNumber: 16, title: 'Engineering Levels & Career Economics', href: '/vault/curriculum/tracks#track-16' },
   },
 
   // Category 4: Executive Leadership (Directors On Up)
@@ -492,7 +492,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-indigo-900',
     roles: ['CFO', 'CPO', 'CTO'],
     category: 4,
-    remediationTrack: { trackNumber: 7, title: 'Board AI Governance & Fiduciary Oversight', href: '/vault/curriculum/tracks/track-07' },
+    remediationTrack: { trackNumber: 7, title: 'Board AI Governance & Fiduciary Oversight', href: '/vault/curriculum/tracks#track-07' },
   },
   {
     id: 'cpo-product-portfolio-matrix',
@@ -507,7 +507,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-purple-900',
     roles: ['CPO'],
     category: 4,
-    remediationTrack: { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks/track-03' },
+    remediationTrack: { trackNumber: 3, title: 'AI Product Strategy & Feature Defensibility', href: '/vault/curriculum/tracks#track-03' },
   },
   {
     id: 'vibe-coding-checklist',
@@ -522,7 +522,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-amber-900',
     roles: ['CTO', 'EM', 'CPO'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'automation-cost-calculator',
@@ -537,7 +537,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-emerald-900',
     roles: ['CFO', 'FINOPS', 'CPO'],
     category: 1,
-    remediationTrack: { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Inference Arbitrage', href: '/vault/curriculum/tracks/track-10' },
+    remediationTrack: { trackNumber: 10, title: 'Cloud FinOps & Multi-Cloud Inference Arbitrage', href: '/vault/curriculum/tracks#track-10' },
   },
   {
     id: 'vibe-security-scanner',
@@ -553,7 +553,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     roles: ['CTO', 'EM', 'CPO'],
     category: 2,
     isSpan2: true,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'supabase-rls-checker',
@@ -568,7 +568,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     tagColor: 'text-rose-900',
     roles: ['CTO', 'EM'],
     category: 2,
-    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks/track-08' },
+    remediationTrack: { trackNumber: 8, title: 'Runtime AI Safety, Red Teaming & Boundary Enforcement', href: '/vault/curriculum/tracks#track-08' },
   },
   {
     id: 'department-ai-playbook',
@@ -584,7 +584,7 @@ const DIAGNOSTIC_TOOLS: DiagnosticToolItem[] = [
     roles: ['CFO', 'FINOPS', 'CPO'],
     category: 4,
     isSpan2: true,
-    remediationTrack: { trackNumber: 7, title: 'Board AI Governance & Fiduciary Oversight', href: '/vault/curriculum/tracks/track-07' },
+    remediationTrack: { trackNumber: 7, title: 'Board AI Governance & Fiduciary Oversight', href: '/vault/curriculum/tracks#track-07' },
   },
 ];
 

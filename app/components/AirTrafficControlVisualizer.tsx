@@ -472,7 +472,7 @@ export default function AirTrafficControlVisualizer() {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href="/vault/curriculum/tracks/track-15"
+              href="/vault/curriculum/tracks#track-15"
               className="font-mono text-cyan-400 hover:text-cyan-300 font-bold underline"
             >
               Track 15: Multi-Agent Orchestration &rarr;

@@ -181,7 +181,7 @@ export default function CodeReviewBottleneckTool() {
 
                             <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                                 <Link
-                                    href="/workspace/engineering"
+                                    href="/schedule?source=code-review-bottleneck-calc"
                                     className="text-xs font-bold text-cyan-700 hover:text-cyan-900 hover:underline"
                                 >
                                     Book Engineering SDLC Audit &rarr;

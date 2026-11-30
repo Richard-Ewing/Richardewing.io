@@ -57,7 +57,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'CPO Product Strategy &amp; Pricing Modernization Briefing',
                         subtext: 'Retain Richard Ewing to audit your product portfolio, kill negative-carry AI features, and structure defensible consumption and outcome-based pricing models.',
-                        actionUrl: '/workspace/products',
+                        actionUrl: '/schedule?source=cpo-product-portfolio-matrix',
                         actionLabel: 'Book CPO Advisory Session ↗',
                         targetRole: 'Chief Product Officers, VPs of Product & Product Directors'
                     }}

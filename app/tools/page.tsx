@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ToolsContent from './tools-content';
+import { COMBAT_SEO_MATRIX } from '@/app/lib/combat-seo';
 
 export const metadata: Metadata = {
   title: 'Free AI Cost & Engineering Calculators',
@@ -275,6 +276,38 @@ export default function ToolsPage() {
 
       {/* Full 25-Tool Forensic Diagnostic Suite & Role Routing */}
       <ToolsContent />
+
+      {/* Direct Tool vs. Enterprise Platform Comparisons Directory (Zero-Orphan Internal Mesh) */}
+      <section className="section border-t border-[var(--line)]">
+        <div className="section-heading mb-10">
+          <p className="eyebrow">
+            <i /> Side-by-Side Architecture Comparisons
+          </p>
+          <h2>Diagnostic Calculators vs. Enterprise Telemetry Platforms</h2>
+          <p>
+            Compare where our free browser financial diagnostics complement or replace operational platforms like SonarQube, CloudZero, Wiz, Datadog LLM, and Gartner.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {COMBAT_SEO_MATRIX.flatMap((tool) =>
+            tool.competitors.map((comp) => (
+              <Link
+                key={`${tool.toolSlug}-${comp.slug}`}
+                href={`/tools/${tool.toolSlug}/vs/${comp.slug}`}
+                className="p-4 bg-[#faf8f2] border border-[var(--line)] rounded-xl hover:border-[var(--forest)] transition-colors flex flex-col justify-between gap-2"
+              >
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--gold)] font-bold">
+                  {tool.toolName}
+                </span>
+                <span className="font-serif text-base font-medium text-[var(--ink)]">
+                  vs. {comp.name} ↗
+                </span>
+              </Link>
+            ))
+          )}
+        </div>
+      </section>
     </>
   );
 }

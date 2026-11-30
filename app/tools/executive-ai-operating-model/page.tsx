@@ -57,7 +57,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'CEO Enterprise AI Strategic Realignment Session',
                         subtext: 'Retain Richard Ewing to advise your executive committee on transitioning from fragmented AI pilots into an integrated, sovereign autonomous operating model.',
-                        actionUrl: '/workspace/strategy',
+                        actionUrl: '/schedule?source=executive-ai-operating-model',
                         actionLabel: 'Schedule CEO Strategy Session ↗',
                         targetRole: 'Chief Executive Officers, COOs & Managing Directors'
                     }}

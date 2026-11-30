@@ -57,7 +57,7 @@ export default function Page() {
                         channel: 'EXECUTIVE_ADVISORY',
                         headline: 'R&D Capital Audit & FinOps Financial Realignment',
                         subtext: 'Retain Richard Ewing to conduct forensic sprint audits, classify genuine innovation vs maintenance, and structure defensible Section 174 capitalization ledgers.',
-                        actionUrl: '/workspace/finance',
+                        actionUrl: '/schedule?source=cfo-capitalization-audit',
                         actionLabel: 'Inquire for CFO R&D Capital Audit ↗',
                         targetRole: 'Chief Financial Officers & VPs of Finance'
                     }}

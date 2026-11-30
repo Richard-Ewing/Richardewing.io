@@ -491,6 +491,51 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Free 15-Min Partner Call',
     description: 'The Free 15-Min Intro & Partner Call tab is pre-selected below. Pick any open time slot to discuss platform integrations, consulting licenses, or PE/VC portfolio audits.',
   },
+  'system': {
+    title: 'Product & AI Economics Operating System Briefing',
+    badgeLabel: 'Diagnostic-to-Execution Scope',
+    description: 'Select a working session below to translate your diagnostic calculator scores into a concrete 30-day R&D capital and AI margin turnaround plan.',
+  },
+  'answer-spoke': {
+    title: 'Executive Question & Architecture Working Session',
+    badgeLabel: 'Answer Matrix Escalation',
+    description: 'Select a 30-minute working session below. Bring the operational bottleneck, pricing sheet, or governance question you were researching so we can map a direct fix.',
+  },
+  'compare-tool': {
+    title: 'Platform Comparison & Diagnostic Implementation Review',
+    badgeLabel: 'Tool vs. Platform Scope',
+    description: 'Select a working session below. We will compare your current telemetry stack against financial unit-economics controls and scope a fast implementation.',
+  },
+  'industry-audit': {
+    title: 'Vertical AI Economics & Infrastructure Debt Review',
+    badgeLabel: 'Industry Capital Audit',
+    description: 'Select a working session below. Bring your cloud telemetry bills, compliance overhead, and maintenance ratio to benchmark vertical-specific capital leaks.',
+  },
+  'recap-audit': {
+    title: 'Published Framework & Architecture Working Session',
+    badgeLabel: 'Editorial Publication Follow-Up',
+    description: 'Select a 30-minute working session below to apply the published AI economics and runtime governance frameworks directly to your engineering roadmap and P&L.',
+  },
+  'code-review-bottleneck-calc': {
+    title: 'Reviewing Your AI Code Review Bottleneck & PR Drag Audit',
+    badgeLabel: 'Supervisory Queue & Merge Drag',
+    description: 'Select a working session below. Bring your PR throughput, senior review hours, and defect reopen rates to cut supervisory queue bottlenecks without lowering code quality.',
+  },
+  'cpo-product-portfolio-matrix': {
+    title: 'CPO Product Portfolio & Zombie Feature Kill-List Review',
+    badgeLabel: 'Portfolio Margin & Feature Carry',
+    description: 'Select a working session below. Bring your feature ARR attribution and maintenance load split so we can isolate negative-carry modules and reclaim roadmap capacity.',
+  },
+  'executive-ai-operating-model': {
+    title: 'Executive AI Operating Model & R&D Governance Review',
+    badgeLabel: 'C-Suite AI Operating Cadence',
+    description: 'Select a working session below to align CEO, CFO, CTO, and CPO governance gates, spend caps, and quarterly operating reviews around measurable unit economics.',
+  },
+  'spec-quality-scorecard': {
+    title: 'Reviewing Your SPEC.md & AGENTS.md Governance Scorecard',
+    badgeLabel: 'Spec-Driven Engineering Audit',
+    description: 'Select a working session below. Bring your current repo specs and coding-agent guidelines so we can install deterministic verification gates and stop agent drift.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {
@@ -528,7 +573,15 @@ export function ScheduleDiagnosticBanner() {
       ? SOURCE_CONFIGS['glossary-pillar']
       : source.startsWith('glossary-')
         ? SOURCE_CONFIGS['glossary']
-        : undefined) || {
+        : source.startsWith('answer-') || source.startsWith('Answer Spoke')
+          ? SOURCE_CONFIGS['answer-spoke']
+          : source.startsWith('compare-')
+            ? SOURCE_CONFIGS['compare-tool']
+            : source.startsWith('industry-')
+              ? SOURCE_CONFIGS['industry-audit']
+              : source.startsWith('recap-')
+                ? SOURCE_CONFIGS['recap-audit']
+                : undefined) || {
       title: 'Reviewing Your Diagnostic Scorecard',
       badgeLabel: 'Annual Operational Drag',
       description: 'Select a 30-Minute Triage or Executive Advisory session below. Bring your data and estimates to isolate your primary capital leak.',

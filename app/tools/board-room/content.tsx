@@ -442,7 +442,7 @@ export default function BoardRoom() {
                 remediationTrack={{
                     trackNumber: 3,
                     title: 'R&D Capital Management & Executive Reporting',
-                    href: '/vault/curriculum/tracks/track-03'
+                    href: '/vault/curriculum/tracks#track-03'
                 }}
                 blueprint={{
                     title: 'Sovereign Agent Gateway & Capital Governance Blueprint',
