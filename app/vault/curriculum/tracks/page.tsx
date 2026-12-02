@@ -7,6 +7,7 @@ import ShineBorder from '@/app/components/magicui/shine-border';
 import BlurIn from '@/app/components/magicui/blur-in';
 import { BorderBeam } from '@/app/components/magicui/border-beam';
 import { GooglePreferredBadge } from '@/app/components/GooglePreferredBadge';
+import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 
 export const metadata: Metadata = {
     title: 'Executive AI Engineering Curriculum',
@@ -101,6 +102,38 @@ export default function CurriculumTracksPage() {
                             </div>
                         </div>
                     </div>
+
+                    {/* ENTERPRISE 10-SEAT CORPORATE TEAM LICENSE */}
+                    <section className="mb-12 rounded-3xl bg-[#162e26] text-white border-2 border-[#b77a35]/50 p-6 sm:p-8 shadow-md">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div className="max-w-2xl">
+                                <span className="inline-block px-3 py-1 rounded-full bg-[#b77a35]/20 border border-[#b77a35]/50 text-[#d8c7a8] font-mono text-[11px] font-bold uppercase tracking-widest mb-3">
+                                    Corporate &amp; Engineering Team Licensing · 10 Seats
+                                </span>
+                                <h2 className="text-2xl sm:text-3xl font-serif font-medium text-white mb-2">
+                                    Equip Your Entire Product &amp; Engineering Leadership Team ($1,500)
+                                </h2>
+                                <p className="text-sm text-zinc-200 leading-relaxed font-sans">
+                                    Provision up to 10 seats across all 25 tracks (303 modules) with team progress reporting, automatic corporate PDF tax invoice for expense/PO reimbursement, and 1 live kickoff briefing with Richard Ewing.
+                                </p>
+                            </div>
+                            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                                <BuyRedirectButton
+                                    href="/api/buy/enterprise/enterprise_curriculum_license?source=curriculum-tracks"
+                                    style={{ color: '#09090b' }}
+                                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#d8c7a8] hover:bg-[#e5d7bd] !text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-sm text-center whitespace-nowrap"
+                                >
+                                    Provision 10-Seat Team License ($1,500) →
+                                </BuyRedirectButton>
+                                <Link
+                                    href="/schedule?type=15min&source=curriculum-team"
+                                    className="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 !text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors text-center whitespace-nowrap"
+                                >
+                                    Book Free 15-Min Team Licensing Call →
+                                </Link>
+                            </div>
+                        </div>
+                    </section>
 
                     {/* THE 5-STEP SOVEREIGN ASSET ENGINE PIPELINE */}
                     <div className="mb-16 bg-white border border-[var(--line)] rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
@@ -284,7 +317,7 @@ export default function CurriculumTracksPage() {
                                 <h2 className="text-xs font-semibold font-mono text-[var(--forest2)] uppercase tracking-widest font-bold">Executive &amp; Board Economics</h2>
                                 <div className="h-px bg-[var(--line)] flex-grow"></div>
                             </div>
-                            <p className="text-sm text-[var(--muted)] font-sans mb-8 text-center italic">Board reporting, EBITDA translation, M&amp;A leadership, and technical debt at the balance sheet level &mdash; curated for senior leaders, CTOs, and CFOs.</p>
+                            <p className="text-sm text-[var(--muted)] font-sans mb-8 text-center italic">Board reporting, EBITDA translation, M&amp;A leadership, and technical debt at the balance sheet level: curated for senior leaders, CTOs, and CFOs.</p>
                             <div className="space-y-6">
                                 {/* Track 4: Capstone & Applied Practice */}
                                 {tracks[3] && <TrackAccordion key="exec-capstone" track={tracks[3]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}

@@ -10,6 +10,7 @@ import GovernancePathways from '@/components/semantic/GovernancePathways';
 import RelatedContent from '@/components/RelatedContent';
 import EditorialAdSlot from '@/components/monetization/EditorialAdSlot';
 import CiteThisPage from '@/components/seo/CiteThisPage';
+import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
 import { articleSchemaTemplate } from '@/app/lib/schemas';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { CANONICAL_CONCEPTS } from '@/app/lib/concept-corpus';
@@ -89,6 +90,10 @@ const BLOG_SEO_OVERRIDES: Record<string, { title: string; description: string }>
     'eating-your-seed-corn-junior-rungs': {
         title: 'Fixing the Broken Junior Career Rung',
         description: 'Automating entry-level boilerplate destroys your future senior talent pipeline. Pair junior builders with staff leads using reverse mentoring.',
+    },
+    'meta-muse-code-comparison': {
+        title: 'Meta Muse Code vs Cursor & Antigravity',
+        description: 'Compare Meta Muse Code, Cursor, and Google Antigravity across multi-agent runtime isolation, PR review queues, and real engineering economics.',
     },
 };
 
@@ -305,6 +310,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                         exogramMapping={article.relatedControls?.[0]} 
                     />
                 ) : null}
+
+                <div className="my-10">
+                    <ScorecardCheckoutDrawer source={`blog-${slug}`} />
+                </div>
 
                 <CiteThisPage 
                     title={article.title}

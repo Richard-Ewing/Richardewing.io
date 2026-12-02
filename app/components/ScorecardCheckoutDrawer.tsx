@@ -26,6 +26,38 @@ export default function ScorecardCheckoutDrawer({
 }: ScorecardCheckoutDrawerProps) {
     const resolvedSource = source || sourceTool || 'diagnostic-scorecard';
     const [selectedKit, setSelectedKit] = useState<'29' | '79'>('29');
+    const [showManifest, setShowManifest] = useState(false);
+    const [scopeEmail, setScopeEmail] = useState('');
+    const [scopeStatus, setScopeStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [scopeError, setScopeError] = useState('');
+
+    const handleScopeRequest = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const trimmed = scopeEmail.trim();
+        if (!trimmed) return;
+        setScopeStatus('sending');
+        setScopeError('');
+        try {
+            const res = await fetch('/api/lead-capture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: trimmed,
+                    source: `${resolvedSource}-sprint-scope`,
+                    message: `Requested 1-Page CFO/PO Sprint Scope Sheet ($2,500 / $7,500) from ${resolvedSource}${metricValue ? ` (Metric: ${metricValue})` : ''}`,
+                }),
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.error || 'Could not log your request. Please try again.');
+            }
+            setScopeStatus('sent');
+            setScopeEmail('');
+        } catch (err) {
+            setScopeStatus('error');
+            setScopeError(err instanceof Error ? err.message : 'Request failed. Please try again.');
+        }
+    };
 
     const encodedSource = encodeURIComponent(resolvedSource);
     const buildCheckoutRoute = (productId: keyof typeof PRODUCTS) =>
@@ -129,7 +161,7 @@ export default function ScorecardCheckoutDrawer({
                             <button
                                 type="button"
                                 onClick={() => setSelectedKit('29')}
-                                className={`flex-1 py-1.5 px-2 rounded border text-xs font-mono font-bold transition ${
+                                className={`flex-1 py-1.5 px-2 rounded border text-xs font-mono font-bold transition-colors ${
                                     selectedKit === '29'
                                         ? 'bg-zinc-900 text-white border-zinc-900'
                                         : 'bg-zinc-50 text-zinc-700 border-zinc-300 hover:bg-zinc-100'
@@ -140,7 +172,7 @@ export default function ScorecardCheckoutDrawer({
                             <button
                                 type="button"
                                 onClick={() => setSelectedKit('79')}
-                                className={`flex-1 py-1.5 px-2 rounded border text-xs font-mono font-bold transition ${
+                                className={`flex-1 py-1.5 px-2 rounded border text-xs font-mono font-bold transition-colors ${
                                     selectedKit === '79'
                                         ? 'bg-[#1f3b2c] text-white border-[#1f3b2c]'
                                         : 'bg-zinc-50 text-zinc-700 border-zinc-300 hover:bg-zinc-100'
@@ -148,6 +180,32 @@ export default function ScorecardCheckoutDrawer({
                             >
                                 $79 (+13 Playbooks)
                             </button>
+                        </div>
+
+                        <div className="pt-1">
+                            <button
+                                type="button"
+                                onClick={() => setShowManifest((prev) => !prev)}
+                                className="w-full text-left px-3 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-[11px] font-mono font-bold text-zinc-900 transition-colors cursor-pointer"
+                            >
+                                {showManifest
+                                    ? 'Hide included file manifest ▲'
+                                    : 'Preview exact 5 spreadsheets & 13 playbooks ▾'}
+                            </button>
+                            {showManifest && (
+                                <ul className="mt-2 bg-zinc-50 border border-zinc-200 rounded-lg p-3 text-[11px] font-mono text-zinc-800 space-y-1">
+                                    <li>1. AI_Feature_Margin_Stress_Tester.xlsx</li>
+                                    <li>2. SaaS_PL_Turnaround_Model.xlsx</li>
+                                    <li>3. Zombie_Feature_Kill_Matrix.xlsx</li>
+                                    <li>4. Section_174_RD_Capital_Audit.xlsx</li>
+                                    <li>5. 12_Slide_CFO_Board_Deck.pdf + SPEC.md &amp; AGENTS.md</li>
+                                    <li className="pt-1 border-t border-zinc-200 font-bold text-[#1f3b2c]">
+                                        {selectedKit === '79'
+                                            ? '+ All 13 Department & Pricing Executive Playbooks (Instant ZIP + /workspace)'
+                                            : 'Select $79 above to include all 13 Executive Playbooks (Instant ZIP + /workspace)'}
+                                    </li>
+                                </ul>
+                            )}
                         </div>
                     </div>
 
@@ -250,12 +308,46 @@ export default function ScorecardCheckoutDrawer({
                         <p className="text-center text-[10px] font-mono text-zinc-600">
                             Automatic PDF tax invoice included for CFO and corporate card expensing.
                         </p>
-                        <Link
-                            href={`/schedule?source=${encodeURIComponent(resolvedSource)}${metricValue ? `&leak=${encodeURIComponent(metricValue)}` : ''}`}
-                            className="block text-center text-[11px] font-mono text-zinc-700 hover:text-zinc-950 underline pt-1"
-                        >
-                            Or book a 15-min sprint scope check on Cal.com ↗
-                        </Link>
+                        <div className="pt-2 border-t border-zinc-200 space-y-2">
+                            <p className="text-[11px] font-mono font-bold text-zinc-900">
+                                Need CFO or PO sign-off first? Get the 1-Page Sprint Scope:
+                            </p>
+                            {scopeStatus === 'sent' ? (
+                                <p className="text-[11px] font-mono font-bold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-2">
+                                    Scope request logged. Pick a free 15-min slot below if urgent.
+                                </p>
+                            ) : (
+                                <form onSubmit={handleScopeRequest} className="flex gap-1.5">
+                                    <input
+                                        type="email"
+                                        required
+                                        value={scopeEmail}
+                                        onChange={(e) => setScopeEmail(e.target.value)}
+                                        placeholder="work@company.com"
+                                        aria-label="Work email for 1-page sprint scope PDF"
+                                        className="flex-1 min-w-0 px-2.5 py-2 rounded-lg border border-zinc-300 bg-white text-zinc-950 placeholder:text-zinc-500 text-xs font-sans focus:outline-none focus:border-[#1f3b2c]"
+                                    />
+                                    <button
+                                        type="submit"
+                                        disabled={scopeStatus === 'sending'}
+                                        className="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 disabled:opacity-60 text-white font-mono font-bold text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer"
+                                    >
+                                        {scopeStatus === 'sending' ? 'Sending...' : 'Send Scope'}
+                                    </button>
+                                </form>
+                            )}
+                            {scopeStatus === 'error' && scopeError && (
+                                <p className="text-[11px] font-mono font-semibold text-red-700">
+                                    {scopeError}
+                                </p>
+                            )}
+                            <Link
+                                href={`/schedule?type=15min&source=${encodeURIComponent(resolvedSource)}${metricValue ? `&leak=${encodeURIComponent(metricValue)}` : ''}`}
+                                className="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl border border-zinc-400 bg-zinc-50 hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-[11px] uppercase tracking-wider transition-colors text-center min-h-[40px]"
+                            >
+                                Book Free 15-Min Sprint Scope Check →
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </div>

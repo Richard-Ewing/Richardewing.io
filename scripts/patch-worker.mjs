@@ -672,10 +672,12 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
             );
         const __rwCleanParams = new URLSearchParams();
         if (__rwUrl.search !== "") {
-            const __rwMarketingExact = new Set(["gclid","dclid","wbraid","gbraid","fbclid","msclkid","twclid","ttclid","li_fat_id","mc_cid","mc_eid","igshid","yclid","_hsenc","_hsmi","mkt_tok","s_kwcid","vero_id","oly_enc_id","oly_anon_id","rb_clickid","wickedid","ref"]);
+            const __rwMarketingExact = new Set(["gclid","dclid","wbraid","gbraid","fbclid","msclkid","twclid","ttclid","li_fat_id","mc_cid","mc_eid","igshid","yclid","_hsenc","_hsmi","mkt_tok","s_kwcid","vero_id","oly_enc_id","oly_anon_id","rb_clickid","wickedid","ref","trk","_bhlid","_gl","_ga","_gac","srsltid","v","_cb","cb"]);
+            const __rwScheduleClientParams = new Set(["source","type","leak","tab","mode"]);
             for (const [__k, __v] of __rwUrl.searchParams) {
                 const __lk = __k.toLowerCase();
                 if (__lk === "_rsc" && __rwIsRsc) continue;
+                if (__rwLowerPath === "/schedule" && __rwScheduleClientParams.has(__lk)) continue;
                 if (!__lk.startsWith("utm_") && !__rwMarketingExact.has(__lk)) {
                     __rwCleanParams.append(__k, __v);
                 }
