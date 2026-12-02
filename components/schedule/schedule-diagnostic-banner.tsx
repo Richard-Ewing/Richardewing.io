@@ -551,6 +551,21 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Leadership & Governance Hub',
     description: 'Pick a working session below. Bring the executive retainer, coaching proposal, or compliance software quote on your desk so we can separate seat coverage from fixed-cap product margin fixes.',
   },
+  'curriculum-team': {
+    title: 'Corporate 10-Seat Academy License & Team Onboarding Call',
+    badgeLabel: 'Free 15-Min Team Call',
+    description: 'The Free 15-Min Intro & Partner Call tab is pre-selected below. Pick a slot to review 10-seat team provisioning, corporate PO invoicing, and kickoff scheduling across all 25 tracks.',
+  },
+  'curriculum-tracks': {
+    title: 'Corporate 10-Seat Academy License & Team Onboarding Call',
+    badgeLabel: 'Free 15-Min Team Call',
+    description: 'The Free 15-Min Intro & Partner Call tab is pre-selected below. Pick a slot to review 10-seat team provisioning, corporate PO invoicing, and kickoff scheduling across all 25 tracks.',
+  },
+  'blog': {
+    title: 'Executive Economics & Engineering Architecture Follow-Up',
+    badgeLabel: 'Research Briefing Follow-Up',
+    description: 'Select a working session or complimentary scope check below. Bring your current engineering roadmap, AI inference bills, or pricing model so we can turn this analysis into immediate margin gains.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {
@@ -596,7 +611,9 @@ export function ScheduleDiagnosticBanner() {
               ? SOURCE_CONFIGS['industry-audit']
               : source.startsWith('recap-')
                 ? SOURCE_CONFIGS['recap-audit']
-                : undefined) || {
+                : source.startsWith('blog-')
+                  ? SOURCE_CONFIGS['blog']
+                  : undefined) || {
       title: 'Reviewing Your Diagnostic Scorecard',
       badgeLabel: 'Annual Operational Drag',
       description: 'Select a 30-Minute Triage or Executive Advisory session below. Bring your data and estimates to isolate your primary capital leak.',

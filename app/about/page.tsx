@@ -6,26 +6,26 @@ import { personSchema } from '@/app/lib/schemas';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Richard Ewing | Product & AI Economist, Advisor',
+    absolute: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
   },
   description:
-    'Meet Richard Ewing, MBA: Product & AI Economist ($25M SaaS P&L), founder of Exogram.ai & CareerWin.ai, CIO.com author, and CFO/PE advisor.',
+    'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
   alternates: {
     canonical: 'https://www.richardewing.io/about',
   },
   openGraph: {
-    title: 'Richard Ewing | Product & AI Economist, Advisor',
+    title: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
     description:
-      'Meet Richard Ewing, MBA: Product & AI Economist ($25M SaaS P&L), founder of Exogram.ai & CareerWin.ai, CIO.com author, and CFO/PE advisor.',
+      'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
     url: 'https://www.richardewing.io/about',
     type: 'profile',
     images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing | Product & AI Economist, Advisor',
+    title: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
     description:
-      'Meet Richard Ewing, MBA: Product & AI Economist ($25M SaaS P&L), founder of Exogram.ai & CareerWin.ai, CIO.com author, and CFO/PE advisor.',
+      'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
     images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
   },
 };

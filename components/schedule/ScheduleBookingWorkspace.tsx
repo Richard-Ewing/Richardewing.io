@@ -45,7 +45,7 @@ function resolveInitialMode(typeParam: string | null, sourceParam: string | null
 
   if (
     ['15min', '15', 'intro', 'partner', 'sponsorship'].includes(normType) ||
-    ['sponsorship', 'partnerships', 'partner'].includes(normSource)
+    ['sponsorship', 'partnerships', 'partner', 'curriculum-team', 'curriculum-tracks'].includes(normSource)
   ) {
     return 'intro15';
   }
