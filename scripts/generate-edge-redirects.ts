@@ -242,6 +242,10 @@ const exactRedirects: Record<string, string> = {
   '/tools/ai-workforce-impact': '/tools/fte-displacement',
   '/tools/self-host-vs-api': '/tools/slm-vs-api',
   '/tools/shadow-ai-risk-calculator': '/tools/shadow-ai',
+  '/tools/shadow-ai-scanner': '/tools/shadow-ai',
+  '/tools/predictivity-cost': '/articles/frameworks/cost-of-predictivity',
+  '/tools/org-friction': '/tools/pdi',
+  '/tools/rd-health': '/tools/pdi',
   '/tools/mcp-security-scanner': '/tools/mcp-security-auditor',
   '/tools/ai-pilot-roi-calculator': '/tools/ai-roi-timeline',
   '/tools/roai-calculator': '/tools/ai-roi-timeline',
@@ -306,6 +310,7 @@ const exactRedirects: Record<string, string> = {
   '/failures/orchestration-debt': '/glossary/orchestration-debt',
 
   // Compare Pain-Forward Aliases
+  '/compare/pdi-vs-sonar': '/compare/pdi-vs-sonarqube',
   '/compare/technical-debt-calculator-vs-sonarqube': '/compare/pdi-vs-sonarqube',
   '/compare/revenue-per-engineer-vs-jellyfish': '/compare/aper-vs-jellyfish',
   '/compare/ai-cost-calculator-vs-aws': '/compare/aueb-vs-aws-cost-explorer',
@@ -398,7 +403,7 @@ Object.assign(exactRedirects, retiredProgrammaticArticles);
 // Glossary consolidated terms (443 terms in glossaryTerms not in KEEP_TERMS) -> /glossary/pillars/<pillar>#<slug>
 for (const term of glossaryTerms) {
   if (!keepGlossarySet.has(term.slug)) {
-    const pillar = CATEGORY_MAP[term.category] || 'ai-unit-economics';
+    const pillar = CATEGORY_MAP[term.category] || 'cloud-infrastructure-finops';
     const dest = `/glossary/pillars/${pillar}#${term.slug}`;
     exactRedirects[`/glossary/${term.slug}`] = dest;
     exactRedirects[`/glossary/terms/${term.slug}`] = dest;

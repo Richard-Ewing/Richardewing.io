@@ -109,6 +109,8 @@ const Navigation = () => {
                                             {/* Live Product Economist Workspace */}
                                             <Link 
                                                 href="/workspace" 
+                                                rel="nofollow"
+                                                prefetch={false}
                                                 onClick={() => setProductsDropdownOpen(false)}
                                                 className="block p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all group"
                                             >
@@ -393,7 +395,7 @@ const Navigation = () => {
                                     <Award className="w-4 h-4 text-indigo-600 shrink-0" />
                                     <span>CareerWin.ai (Career Intelligence)</span>
                                 </Link>
-                                <Link href="/workspace" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 text-cyan-900 font-bold text-base">
+                                <Link href="/workspace" rel="nofollow" prefetch={false} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 text-cyan-900 font-bold text-base">
                                     <Calculator className="w-4 h-4 text-cyan-600 shrink-0" />
                                     <span>Product Economist Studio (Live P&amp;L OS)</span>
                                 </Link>

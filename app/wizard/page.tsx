@@ -41,7 +41,7 @@ export default function MissionWizardPage() {
                             </span>
                             <span className="text-xs font-mono text-zinc-500 uppercase font-bold">Universal Executive Mission Wizard</span>
                         </div>
-                        <Link href="/workspace" className="text-xs font-mono text-cyan-700 font-bold hover:underline">
+                        <Link href="/workspace" rel="nofollow" prefetch={false} className="text-xs font-mono text-cyan-700 font-bold hover:underline">
                             View Customer Workspace &rarr;
                         </Link>
                     </div>
@@ -185,6 +185,8 @@ export default function MissionWizardPage() {
                             </button>
                             <Link
                                 href="/workspace"
+                                rel="nofollow"
+                                prefetch={false}
                                 className="px-5 py-2 bg-cyan-600 text-white font-bold rounded-lg text-xs font-mono hover:bg-cyan-700 transition-colors shadow-sm"
                             >
                                 Open Persistent Workspace &rarr;

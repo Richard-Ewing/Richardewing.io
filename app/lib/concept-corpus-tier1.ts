@@ -46,7 +46,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
       { id: 'ev-sai-1', title: 'Data Exfiltration via AI Tools', url: '#', publisher: 'Security Weekly', type: 'Report', strength: 4, role: 'Supports', date: '2024' }
     ],
     reverseCitations: [
-      { targetType: 'Diagnostic Tool', title: 'Exogram Agent Registry', url: 'https://exogram.ai/registry', relationship: 'governs' },
+      { targetType: 'Diagnostic Tool', title: 'Exogram Agent Registry', url: 'https://exogram.ai/integrations/directory', relationship: 'governs' },
       { targetType: 'Curriculum Track', title: 'CareerWin Security Track', url: 'https://careerwin.ai/role/security-engineer', relationship: 'teaches' }
     ],
     relatedConceptSlugs: [
@@ -111,7 +111,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
       { id: 'ev-aas-1', title: 'The Cost of Unmanaged Agents', url: '#', publisher: 'Architecture Today', type: 'Case Study', strength: 3, role: 'Supports', date: '2025' }
     ],
     reverseCitations: [
-      { targetType: 'Framework Module', title: 'Exogram Control Plane', url: 'https://exogram.ai/control-plane', relationship: 'governs' }
+      { targetType: 'Framework Module', title: 'Exogram Control Plane', url: 'https://exogram.ai/architecture', relationship: 'governs' }
     ],
     relatedConceptSlugs: [
       { slug: 'agentic-engineering', relationship: 'depends_on' },
@@ -170,7 +170,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
       { id: 'ev-pi-1', title: 'LLM Vulnerability Report', url: '#', publisher: 'InfoSec Daily', type: 'Report', strength: 5, role: 'Supports', date: '2023' }
     ],
     reverseCitations: [
-      { targetType: 'Diagnostic Tool', title: 'Exogram Prompt Firewall', url: 'https://exogram.ai/firewall', relationship: 'mitigates' as any }
+      { targetType: 'Diagnostic Tool', title: 'Exogram Prompt Firewall', url: 'https://exogram.ai/glossary/what-is-a-semantic-firewall', relationship: 'mitigates' as any }
     ],
     relatedConceptSlugs: [
       { slug: 'deterministic-governance', relationship: 'requires' }
@@ -489,7 +489,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
       { id: 'ev-cr-4', title: 'How Does Meta’s Muse Code Compare to Other AI Coding Tools?', url: 'https://builtin.com/articles/meta-muse-code-comparison', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 24, 2026' }
     ],
     reverseCitations: [
-      { targetType: 'Diagnostic Tool', title: 'Exogram State Monitor', url: 'https://exogram.ai/monitor', relationship: 'measures' },
+      { targetType: 'Diagnostic Tool', title: 'Exogram State Monitor', url: 'https://exogram.ai/how-it-works', relationship: 'measures' },
       { targetType: 'Glossary Term', title: 'CareerWin Prompt Engineering Guide', url: 'https://careerwin.ai/why-not-chatgpt', relationship: 'explains' as any }
     ],
     relatedConceptSlugs: [

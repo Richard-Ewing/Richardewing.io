@@ -438,7 +438,7 @@ export const TIER4_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Silent Model Failures', publisher: 'Industry Meta', date: '2023', summary: 'Observation of prompt degradation in production without error logs.' }
     ],
     evidenceLedger: [
-      { id: 'ev-aio-1', title: 'The Cost of Predictivity', url: 'https://www.richardewing.io/blog/cost-of-predictivity', publisher: 'RichardEwing.io', type: 'Analysis', strength: 5, role: 'Origin', date: '2026' }
+      { id: 'ev-aio-1', title: 'The Cost of Predictivity', url: 'https://www.richardewing.io/articles/frameworks/cost-of-predictivity', publisher: 'RichardEwing.io', type: 'Analysis', strength: 5, role: 'Origin', date: '2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'context-rot', relationship: 'measures' },

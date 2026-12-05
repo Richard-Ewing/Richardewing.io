@@ -101,7 +101,7 @@ export function Footer() {
                     <div>
                         <h4 className="text-xs font-bold text-zinc-900 uppercase tracking-wide mb-4 font-mono">Operations &amp; Tools</h4>
                         <ul className="space-y-2 text-sm font-semibold font-grotesk">
-                            <li><Link href="/workspace" className="text-emerald-900 font-extrabold hover:text-zinc-900 transition-colors">Live P&amp;L Workspace</Link></li>
+                            <li><Link href="/workspace" rel="nofollow" prefetch={false} className="text-emerald-900 font-extrabold hover:text-zinc-900 transition-colors">Live P&amp;L Workspace</Link></li>
                             <li><Link href="/toolkit" className="text-violet-900 font-extrabold hover:text-zinc-900 transition-colors">Operating Kit ($29)</Link></li>
                             <li><Link href="/tools" className="text-zinc-950 hover:text-zinc-900 transition-colors">Diagnostics</Link></li>
                             <li><Link href="/roi" className="text-zinc-950 hover:text-zinc-900 transition-colors">ROI Calculator</Link></li>

@@ -210,7 +210,7 @@ export default function AIIntegrationSystemPage() {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Link href="/toolkit" className="px-8 py-4 bg-white text-violet-800 font-bold rounded-lg hover:bg-violet-50 transition-colors">Get Operating Kit ($29) →</Link>
                         <BuyRedirectButton href="/api/buy/operating_kit_complete?source=ai-system" className="px-8 py-4 text-white font-bold rounded-lg border border-white/30 hover:border-white/60 transition-colors">Get Complete Bundle ($79) →</BuyRedirectButton>
-                        <Link href="/workspace" className="px-8 py-4 bg-violet-900/50 text-white font-bold rounded-lg border border-white/20 hover:bg-violet-900 transition-colors">Open Live Workspace →</Link>
+                        <Link href="/workspace" rel="nofollow" prefetch={false} className="px-8 py-4 bg-violet-900/50 text-white font-bold rounded-lg border border-white/20 hover:bg-violet-900 transition-colors">Open Live Workspace →</Link>
                     </div>
                 </div>
 

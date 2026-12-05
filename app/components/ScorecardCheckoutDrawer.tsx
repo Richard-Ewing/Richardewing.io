@@ -154,7 +154,7 @@ export default function ScorecardCheckoutDrawer({
                             The Builder, PM &amp; Operator Survival Kit
                         </h4>
                         <p className="text-xs text-zinc-700 leading-relaxed">
-                            All 5 editable P&amp;L and AI pricing stress-tester spreadsheets, the <code className="font-mono text-[11px] bg-zinc-100 px-1 rounded">SPEC.md</code> and <code className="font-mono text-[11px] bg-zinc-100 px-1 rounded">AGENTS.md</code> production templates, the Zombie Feature Kill-List Matrix, the 12-Slide CFO Board Deck, the $250K+ Career/Interview Guide, plus live <Link href="/workspace" className="underline font-semibold text-zinc-900">/workspace</Link> access.
+                            All 5 editable P&amp;L and AI pricing stress-tester spreadsheets, the <code className="font-mono text-[11px] bg-zinc-100 px-1 rounded">SPEC.md</code> and <code className="font-mono text-[11px] bg-zinc-100 px-1 rounded">AGENTS.md</code> production templates, the Zombie Feature Kill-List Matrix, the 12-Slide CFO Board Deck, the $250K+ Career/Interview Guide, plus live <Link href="/workspace" rel="nofollow" prefetch={false} className="underline font-semibold text-zinc-900">/workspace</Link> access.
                         </p>
 
                         <div className="pt-2 flex items-center gap-2">
