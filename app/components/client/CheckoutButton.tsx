@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { FileText, Key, Lock } from 'lucide-react';
 import { useUser } from '@clerk/nextjs';
 import { PRODUCTS } from '@/lib/products';
@@ -18,7 +18,10 @@ export default function CheckoutButton({ productId, label, icon = 'file', varian
     const [loading, setLoading] = useState<boolean>(false);
     const { user } = useUser();
 
-    const handleCheckout = () => {
+    const handleCheckout = (e: React.MouseEvent<HTMLButtonElement>) => {
+        if (!e.isTrusted || (typeof navigator !== 'undefined' && navigator.webdriver)) {
+            return;
+        }
         setLoading(true);
         try {
             const product = PRODUCTS[productId];
@@ -72,6 +75,7 @@ export default function CheckoutButton({ productId, label, icon = 'file', varian
 
     return (
         <button
+            type="button"
             onClick={handleCheckout}
             disabled={loading}
             className={baseClass}
