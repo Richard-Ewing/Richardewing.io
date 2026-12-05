@@ -14,7 +14,10 @@ export default function BuyRedirectButton({
   className = '',
   ...rest
 }: BuyRedirectButtonProps) {
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!e.isTrusted || (typeof navigator !== 'undefined' && navigator.webdriver)) {
+      return;
+    }
     let targetHref = href;
     if (targetHref.startsWith('/api/buy/')) {
       const separator = targetHref.includes('?') ? '&' : '?';

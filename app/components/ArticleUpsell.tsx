@@ -1,5 +1,8 @@
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Calculator } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Calculator, Calendar } from 'lucide-react';
 import CheckoutButton from '@/components/client/CheckoutButton';
 import { PRODUCTS } from '@/lib/products';
 
@@ -11,15 +14,80 @@ interface ArticleUpsellProps {
 
 export default function ArticleUpsell({ productId, headline, description }: ArticleUpsellProps) {
     const product = PRODUCTS[productId];
+    const [briefingEmail, setBriefingEmail] = useState('');
+    const [briefingStatus, setBriefingStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [briefingError, setBriefingError] = useState('');
+
+    const [scopeEmail, setScopeEmail] = useState('');
+    const [scopeStatus, setScopeStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [scopeError, setScopeError] = useState('');
+
     if (!product) return null;
 
     const displayHeadline = headline || `Run the numbers on your own P&L before your next board meeting.`;
     const displayDescription = description || `Most teams discover their AI margin leak or maintenance drag 6 months too late. Get the 5 Excel/CSV financial models and the 12-slide CFO & Board Defense Deck in the $29 Operating Kit, or book a 60-minute 1-on-1 P&L Teardown ($450).`;
 
     const isGuide = productId.includes('guide');
+    const isHighTicketSprint = product.price >= 250000;
     const label = isGuide ? `Buy Guide - $${product.price / 100}` : `Buy Track - $${product.price / 100}`;
     const icon = isGuide ? 'file' : 'lock';
-    const beehiivUrl = 'https://theaieconomist.beehiiv.com/subscribe';
+
+    const handleBriefingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (briefingStatus === 'sending') return;
+        const trimmed = briefingEmail.trim();
+        if (!trimmed) return;
+        setBriefingStatus('sending');
+        setBriefingError('');
+        try {
+            const res = await fetch('/api/beehiiv', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: trimmed,
+                    source: 'article-upsell',
+                }),
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || data?.skipped) {
+                throw new Error(data?.error || 'Could not subscribe right now. Please try again.');
+            }
+            setBriefingStatus('sent');
+            setBriefingEmail('');
+        } catch (err) {
+            setBriefingStatus('error');
+            setBriefingError(err instanceof Error ? err.message : 'Subscription failed. Please try again.');
+        }
+    };
+
+    const handleScopeSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (scopeStatus === 'sending') return;
+        const trimmed = scopeEmail.trim();
+        if (!trimmed) return;
+        setScopeStatus('sending');
+        setScopeError('');
+        try {
+            const res = await fetch('/api/lead-capture', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: trimmed,
+                    source: 'article-upsell-sprint-scope',
+                    message: `Requested 1-Page CFO/PO Sprint Scope Sheet for ${product.name} ($${product.price / 100})`,
+                }),
+            });
+            if (!res.ok) {
+                const errData = await res.json().catch(() => null);
+                throw new Error(errData?.error || 'Could not log your request. Please try again.');
+            }
+            setScopeStatus('sent');
+            setScopeEmail('');
+        } catch (err) {
+            setScopeStatus('error');
+            setScopeError(err instanceof Error ? err.message : 'Request failed. Please try again.');
+        }
+    };
 
     return (
         <div className="my-16 relative">
@@ -42,33 +110,56 @@ export default function ArticleUpsell({ productId, headline, description }: Arti
                         <div className="flex flex-wrap items-center gap-3 pt-2">
                             <Link
                                 href="/toolkit"
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 text-white font-bold hover:bg-zinc-800 transition-all text-xs uppercase tracking-wider shadow-sm"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 text-white font-bold hover:bg-zinc-800 transition-colors text-xs uppercase tracking-wider shadow-sm"
                             >
                                 Get $29 Operating Kit <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                             <Link
                                 href="/services#gut_check"
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-all text-xs uppercase tracking-wider shadow-xs"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-colors text-xs uppercase tracking-wider shadow-xs"
                             >
                                 1-on-1 P&amp;L Teardown ($450)
                             </Link>
                         </div>
 
-                        <form action={beehiivUrl} method="GET" target="_blank" className="flex flex-col sm:flex-row items-center gap-2 pt-3 border-t border-zinc-200/80">
-                            <input 
-                                type="email" 
-                                name="email" 
-                                placeholder="Join 1,366+ executives on The AI Economist..." 
-                                required
-                                className="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium text-xs text-zinc-900 placeholder:text-zinc-500"
-                            />
-                            <button 
-                                type="submit"
-                                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900 font-bold hover:bg-zinc-200 transition-all text-xs whitespace-nowrap cursor-pointer"
-                            >
-                                Free Briefings
-                            </button>
-                        </form>
+                        {briefingStatus === 'sent' ? (
+                            <div className="pt-3 border-t border-zinc-200/80 space-y-2">
+                                <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                                    Subscribed. Check your inbox for the next briefing.
+                                </p>
+                                <Link
+                                    href="/schedule?type=15min&source=article-upsell"
+                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 underline hover:text-emerald-800"
+                                >
+                                    Want to walk through your numbers live? Book a free 15-min scope check ↗
+                                </Link>
+                            </div>
+                        ) : (
+                            <form onSubmit={handleBriefingSubmit} className="pt-3 border-t border-zinc-200/80 space-y-2">
+                                <div className="flex flex-col sm:flex-row items-center gap-2">
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={briefingEmail}
+                                        onChange={(e) => setBriefingEmail(e.target.value)}
+                                        placeholder="Join 1,366+ executives on The AI Economist..."
+                                        required
+                                        disabled={briefingStatus === 'sending'}
+                                        className="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium text-xs text-zinc-900 placeholder:text-zinc-500"
+                                    />
+                                    <button
+                                        type="submit"
+                                        disabled={briefingStatus === 'sending'}
+                                        className="w-full sm:w-auto px-4 py-2 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900 font-bold hover:bg-zinc-200 transition-colors text-xs whitespace-nowrap cursor-pointer disabled:opacity-60"
+                                    >
+                                        {briefingStatus === 'sending' ? 'Joining...' : 'Free Briefings'}
+                                    </button>
+                                </div>
+                                {briefingStatus === 'error' && briefingError && (
+                                    <p className="text-xs font-medium text-red-700">{briefingError}</p>
+                                )}
+                            </form>
+                        )}
                     </div>
 
                     {/* Right: Paid Curriculum / Advisory */}
@@ -82,21 +173,67 @@ export default function ArticleUpsell({ productId, headline, description }: Arti
                         <p className="text-zinc-600 text-sm font-medium leading-relaxed mb-2">
                             Download the complete {isGuide ? 'guide' : 'track'} with working financial spreadsheets, governance checklists, and board defense templates, or retain a 2-week Turnaround Sprint ($2,500).
                         </p>
-                        
+
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <CheckoutButton
                                 productId={productId}
                                 label={label}
                                 icon={icon}
                                 variant="primary"
+                                source="article-upsell"
                             />
                             <Link
                                 href="/reality-check"
-                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 font-mono text-xs font-bold transition-all"
+                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 font-mono text-xs font-bold transition-colors whitespace-nowrap"
                             >
                                 Run Reality Check ↗
                             </Link>
                         </div>
+
+                        {isHighTicketSprint && (
+                            <div className="pt-3 border-t border-zinc-200/80 space-y-3">
+                                <Link
+                                    href="/schedule?type=15min&source=article-upsell"
+                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1f3b2c] text-white font-bold hover:bg-[#162e26] transition-colors text-xs uppercase tracking-wider shadow-xs"
+                                >
+                                    <Calendar className="w-3.5 h-3.5" /> Book Free 15-Min Scope Check ↗
+                                </Link>
+
+                                {scopeStatus === 'sent' ? (
+                                    <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                                        Sent. Richard will reply with the 1-page sprint scope and PO sheet.
+                                    </p>
+                                ) : (
+                                    <form onSubmit={handleScopeSubmit} className="space-y-1.5">
+                                        <div className="text-[11px] font-bold text-zinc-700">
+                                            Need CFO or PO approval first? Get the 1-page sprint scope sheet:
+                                        </div>
+                                        <div className="flex flex-col sm:flex-row items-center gap-2">
+                                            <input
+                                                type="email"
+                                                name="scopeEmail"
+                                                value={scopeEmail}
+                                                onChange={(e) => setScopeEmail(e.target.value)}
+                                                placeholder="Work email for 1-page PO scope..."
+                                                required
+                                                disabled={scopeStatus === 'sending'}
+                                                className="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600 font-medium text-xs text-zinc-900 placeholder:text-zinc-500"
+                                            />
+                                            <button
+                                                type="submit"
+                                                disabled={scopeStatus === 'sending'}
+                                                className="w-full sm:w-auto px-3.5 py-2 rounded-lg bg-zinc-900 text-white font-bold hover:bg-zinc-800 transition-colors text-xs whitespace-nowrap cursor-pointer disabled:opacity-60"
+                                            >
+                                                {scopeStatus === 'sending' ? 'Sending...' : 'Send Scope'}
+                                            </button>
+                                        </div>
+                                        {scopeStatus === 'error' && scopeError && (
+                                            <p className="text-xs font-medium text-red-700">{scopeError}</p>
+                                        )}
+                                    </form>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

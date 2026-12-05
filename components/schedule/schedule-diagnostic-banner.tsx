@@ -566,6 +566,11 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Research Briefing Follow-Up',
     description: 'Select a working session or complimentary scope check below. Bring your current engineering roadmap, AI inference bills, or pricing model so we can turn this analysis into immediate margin gains.',
   },
+  'article-upsell': {
+    title: 'Sprint Scope Check & P&L Turnaround Alignment',
+    badgeLabel: 'Free 15-Min Scope Check',
+    description: 'Pick a complimentary 15-minute scope slot below. Bring the architecture, pricing sheet, or engineering backlog bottleneck you were reviewing so we can confirm scope, timeline, and deliverables.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {
