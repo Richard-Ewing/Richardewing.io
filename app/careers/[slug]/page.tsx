@@ -18,6 +18,25 @@ const iconMap: Record<string, any> = {
     Cpu, Target, Blocks, LockKeyhole, Database, LayoutTemplate: Cpu
 };
 
+const CAREER_ACCENT_STYLES: Record<string, { text: string; badge: string; dot: string; iconBg: string; stepBg: string; step90: string }> = {
+    sky: { text: 'text-sky-900', badge: 'bg-sky-50 border-sky-200', dot: 'bg-sky-600', iconBg: 'bg-sky-50 border-sky-200', stepBg: 'bg-sky-100 text-sky-900 border-sky-300', step90: 'bg-sky-900 text-white border-sky-900' },
+    cyan: { text: 'text-cyan-900', badge: 'bg-cyan-50 border-cyan-200', dot: 'bg-cyan-600', iconBg: 'bg-cyan-50 border-cyan-200', stepBg: 'bg-cyan-100 text-cyan-900 border-cyan-300', step90: 'bg-cyan-900 text-white border-cyan-900' },
+    emerald: { text: 'text-emerald-900', badge: 'bg-emerald-50 border-emerald-200', dot: 'bg-emerald-600', iconBg: 'bg-emerald-50 border-emerald-200', stepBg: 'bg-emerald-100 text-emerald-900 border-emerald-300', step90: 'bg-emerald-900 text-white border-emerald-900' },
+    violet: { text: 'text-violet-900', badge: 'bg-violet-50 border-violet-200', dot: 'bg-violet-600', iconBg: 'bg-violet-50 border-violet-200', stepBg: 'bg-violet-100 text-violet-900 border-violet-300', step90: 'bg-violet-900 text-white border-violet-900' },
+    amber: { text: 'text-amber-900', badge: 'bg-amber-50 border-amber-200', dot: 'bg-amber-600', iconBg: 'bg-amber-50 border-amber-200', stepBg: 'bg-amber-100 text-amber-900 border-amber-300', step90: 'bg-amber-900 text-white border-amber-900' },
+    rose: { text: 'text-rose-900', badge: 'bg-rose-50 border-rose-200', dot: 'bg-rose-600', iconBg: 'bg-rose-50 border-rose-200', stepBg: 'bg-rose-100 text-rose-900 border-rose-300', step90: 'bg-rose-900 text-white border-rose-900' },
+    indigo: { text: 'text-indigo-900', badge: 'bg-indigo-50 border-indigo-200', dot: 'bg-indigo-600', iconBg: 'bg-indigo-50 border-indigo-200', stepBg: 'bg-indigo-100 text-indigo-900 border-indigo-300', step90: 'bg-indigo-900 text-white border-indigo-900' },
+    orange: { text: 'text-orange-900', badge: 'bg-orange-50 border-orange-200', dot: 'bg-orange-600', iconBg: 'bg-orange-50 border-orange-200', stepBg: 'bg-orange-100 text-orange-900 border-orange-300', step90: 'bg-orange-900 text-white border-orange-900' },
+    blue: { text: 'text-blue-900', badge: 'bg-blue-50 border-blue-200', dot: 'bg-blue-600', iconBg: 'bg-blue-50 border-blue-200', stepBg: 'bg-blue-100 text-blue-900 border-blue-300', step90: 'bg-blue-900 text-white border-blue-900' },
+    teal: { text: 'text-teal-900', badge: 'bg-teal-50 border-teal-200', dot: 'bg-teal-600', iconBg: 'bg-teal-50 border-teal-200', stepBg: 'bg-teal-100 text-teal-900 border-teal-300', step90: 'bg-teal-900 text-white border-teal-900' },
+    fuchsia: { text: 'text-fuchsia-900', badge: 'bg-fuchsia-50 border-fuchsia-200', dot: 'bg-fuchsia-600', iconBg: 'bg-fuchsia-50 border-fuchsia-200', stepBg: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300', step90: 'bg-fuchsia-900 text-white border-fuchsia-900' },
+    pink: { text: 'text-pink-900', badge: 'bg-pink-50 border-pink-200', dot: 'bg-pink-600', iconBg: 'bg-pink-50 border-pink-200', stepBg: 'bg-pink-100 text-pink-900 border-pink-300', step90: 'bg-pink-900 text-white border-pink-900' },
+    red: { text: 'text-red-900', badge: 'bg-red-50 border-red-200', dot: 'bg-red-600', iconBg: 'bg-red-50 border-red-200', stepBg: 'bg-red-100 text-red-900 border-red-300', step90: 'bg-red-900 text-white border-red-900' },
+    purple: { text: 'text-purple-900', badge: 'bg-purple-50 border-purple-200', dot: 'bg-purple-600', iconBg: 'bg-purple-50 border-purple-200', stepBg: 'bg-purple-100 text-purple-900 border-purple-300', step90: 'bg-purple-900 text-white border-purple-900' },
+    slate: { text: 'text-slate-900', badge: 'bg-slate-100 border-slate-300', dot: 'bg-slate-600', iconBg: 'bg-slate-100 border-slate-300', stepBg: 'bg-slate-200 text-slate-900 border-slate-400', step90: 'bg-slate-900 text-white border-slate-900' },
+    yellow: { text: 'text-yellow-900', badge: 'bg-yellow-50 border-yellow-200', dot: 'bg-yellow-600', iconBg: 'bg-yellow-50 border-yellow-200', stepBg: 'bg-yellow-100 text-yellow-900 border-yellow-300', step90: 'bg-yellow-900 text-white border-yellow-900' },
+};
+
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -71,6 +90,21 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
     if (!pathData) return permanentRedirect('/careers');
 
     const Icon = iconMap[pathData.iconName] || Cpu;
+    const accent = CAREER_ACCENT_STYLES[pathData.color] || CAREER_ACCENT_STYLES.cyan;
+    const currentIdx = CAREER_PATHS.findIndex((p) => p.slug === pathData.slug);
+    const siblingPaths = [1, 2, 3, 4]
+        .map((offset) => CAREER_PATHS[(currentIdx + offset) % CAREER_PATHS.length])
+        .filter((p) => p && p.slug !== pathData.slug);
+
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
+            { '@type': 'ListItem', position: 2, name: 'Career Roadmaps', item: 'https://www.richardewing.io/careers' },
+            { '@type': 'ListItem', position: 3, name: pathData.title, item: `https://www.richardewing.io/careers/${pathData.slug}` },
+        ],
+    };
 
     const resolvedTerms = pathData.glossaryTerms
         .map((slug: string) => glossaryTerms.find((t: any) => t.slug === slug))
@@ -99,6 +133,10 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
 
     return (
         <div className="max-w-7xl w-full relative z-10 mx-auto px-4 pb-24">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
             {jsonLdFAQ && (
                 <script
                     type="application/ld+json"
@@ -106,36 +144,33 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                 />
             )}
             
-            <div className="mb-6 flex items-center gap-2 text-xs font-bold font-medium font-mono text-zinc-950 font-bold uppercase tracking-widest pt-8">
+            <div className="mb-6 flex items-center gap-2 text-xs font-mono text-zinc-950 font-bold uppercase tracking-widest pt-8">
                 <Link href="/" className="hover:text-zinc-900 transition">Home</Link>
                 <span>/</span>
                 <Link href="/careers" className="hover:text-zinc-900 transition">2026 Pathfinder</Link>
                 <span>/</span>
-                <span className={`text-${pathData.color}-400 font-bold`}>{pathData.label}</span>
+                <span className={`${accent.text} font-bold`}>{pathData.label}</span>
             </div>
 
             <ScrollReveal>
-                <div className={`capsule-container rounded-2xl sm:rounded-[2.5rem] p-8 sm:p-14 mb-16 overflow-hidden relative border border-zinc-400 bg-gradient-to-br from-zinc-50 via-zinc-100 to-zinc-100`}>
-                    <div className={`absolute top-[-20%] right-[-10%] p-64 bg-${pathData.color}-500/10 blur-[120px] pointer-events-none rounded-full`} />
-                    <div className="absolute bottom-[-20%] left-[-10%] p-48 bg-zinc-500/5 blur-[120px] pointer-events-none rounded-full" />
-                    
+                <div className="capsule-container rounded-2xl sm:rounded-[2.5rem] p-8 sm:p-14 mb-16 overflow-hidden relative border border-zinc-400 bg-gradient-to-br from-zinc-50 via-zinc-100 to-zinc-100">
                     <div className="flex flex-wrap items-center gap-3 mb-8 relative z-10">
-                        <div className={`flex items-center gap-2 px-3 py-1 rounded-full bg-${pathData.color}-500/10 border border-${pathData.color}-500/20`}>
-                            <div className={`w-2 h-2 bg-${pathData.color}-500 rounded-full animate-pulse shadow-[0_0_10px_var(--tw-shadow-color)] shadow-${pathData.color}-500`}></div>
-                            <span className={`font-mono text-xs font-bold font-medium text-${pathData.color}-400 uppercase tracking-widest font-bold`}>{pathData.manifestoTitle}</span>
+                        <div className={`flex items-center gap-2 px-3 py-1 rounded-full border ${accent.badge}`}>
+                            <div className={`w-2 h-2 ${accent.dot} rounded-full`}></div>
+                            <span className={`font-mono text-xs ${accent.text} uppercase tracking-widest font-bold`}>{pathData.manifestoTitle}</span>
                         </div>
                     </div>
 
                     <div className="flex flex-col md:flex-row md:items-center gap-6 mb-6 relative z-10">
-                        <div className={`w-16 h-16 rounded-2xl bg-${pathData.color}-500/10 flex-shrink-0 flex items-center justify-center border border-${pathData.color}-500/30 shadow-[0_0_20px_var(--tw-shadow-color)] shadow-${pathData.color}-500/20`}>
-                            <Icon className={`text-${pathData.color}-400`} size={32} />
+                        <div className={`w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center border ${accent.iconBg}`}>
+                            <Icon className={accent.text} size={32} />
                         </div>
-                        <h1 className="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tighter leading-[0.9]">
+                        <h1 className="text-4xl sm:text-6xl font-black text-zinc-950 tracking-tighter leading-[0.95]">
                             {pathData.title}
                         </h1>
                     </div>
                     
-                    <p className="text-xl sm:text-2xl text-zinc-950 font-bold max-w-4xl leading-relaxed font-light relative z-10">
+                    <p className="text-xl sm:text-2xl text-zinc-900 font-medium max-w-4xl leading-relaxed relative z-10">
                         {pathData.description}
                     </p>
 
@@ -172,14 +207,14 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                         {pathData.primaryMetrics && (
                             <div className={`${pathData.marketEconomics ? 'md:col-span-7' : 'md:col-span-12'} bg-zinc-50 border border-zinc-400 rounded-2xl p-6 md:p-8 backdrop-blur-xl`}>
                                 <div className="flex items-center gap-3 mb-6 border-b border-zinc-400 pb-4">
-                                    <TrendingUp className={`text-${pathData.color}-400 flex-shrink-0`} size={20} />
-                                    <h3 className="text-xs font-bold sm:text-sm font-semibold font-mono uppercase tracking-widest text-zinc-950 font-bold">Primary Board KPIs</h3>
+                                    <TrendingUp className={`${accent.text} flex-shrink-0`} size={20} />
+                                    <h3 className="text-xs sm:text-sm font-mono uppercase tracking-widest text-zinc-950 font-bold">Primary Board KPIs</h3>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                     {pathData.primaryMetrics.map((metric: any, i: number) => (
-                                        <div key={i} className="border-l-2 border-zinc-400 pl-4 hover:border-white/30 transition-colors">
-                                            <div className={`text-${pathData.color}-300 font-bold mb-2 text-sm`}>{metric.name}</div>
-                                            <div className="text-xs font-bold text-zinc-900 font-bold font-light leading-relaxed">{metric.description}</div>
+                                        <div key={i} className="border-l-2 border-zinc-400 pl-4 transition-colors">
+                                            <div className={`${accent.text} font-bold mb-2 text-sm`}>{metric.name}</div>
+                                            <div className="text-xs text-zinc-800 font-medium leading-relaxed">{metric.description}</div>
                                         </div>
                                     ))}
                                 </div>
@@ -206,39 +241,39 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
 
                     {pathData.first90Days && (
                         <ScrollReveal>
-                            <h2 className={`text-3xl font-black text-zinc-950 mb-8 border-b border-zinc-400 pb-4 flex items-center gap-4`}>
-                                <CalendarDays className={`text-${pathData.color}-400`} size={28} />
+                            <h2 className="text-3xl font-black text-zinc-950 mb-8 border-b border-zinc-400 pb-4 flex items-center gap-4">
+                                <CalendarDays className={accent.text} size={28} />
                                 Execution Protocol
                             </h2>
-                            <p className="text-xs font-bold text-zinc-900 font-bold mb-8 font-mono tracking-widest uppercase">The First 90 Days on the job</p>
+                            <p className="text-xs font-bold text-zinc-900 mb-8 font-mono tracking-widest uppercase">The First 90 Days on the job</p>
                             
-                            <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+                            <div className="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-300 before:to-transparent">
                                 
                                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-4 border-black bg-${pathData.color}-500/20 text-${pathData.color}-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_var(--tw-shadow-color)] shadow-${pathData.color}-500/20`}>
+                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${accent.stepBg} shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2`}>
                                         <span className="font-mono text-xs font-bold">30</span>
                                     </div>
-                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 border border-zinc-400 p-6 rounded-2xl hover:bg-white/10 transition-colors">
+                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white border border-zinc-300 p-6 rounded-2xl shadow-xs">
                                         <h4 className="text-zinc-950 font-bold mb-3 text-lg">The Audit</h4>
-                                        <p className="text-zinc-950 font-bold text-sm font-semibold leading-relaxed">{pathData.first90Days.day30}</p>
+                                        <p className="text-zinc-800 text-sm font-medium leading-relaxed">{pathData.first90Days.day30}</p>
                                     </div>
                                 </div>
                                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-4 border-black bg-${pathData.color}-500/20 text-${pathData.color}-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2`}>
+                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${accent.stepBg} shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2`}>
                                         <span className="font-mono text-xs font-bold">60</span>
                                     </div>
-                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 border border-zinc-400 p-6 rounded-2xl hover:bg-white/10 transition-colors">
+                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white border border-zinc-300 p-6 rounded-2xl shadow-xs">
                                         <h4 className="text-zinc-950 font-bold mb-3 text-lg">The Architecture</h4>
-                                        <p className="text-zinc-950 font-bold text-sm font-semibold leading-relaxed">{pathData.first90Days.day60}</p>
+                                        <p className="text-zinc-800 text-sm font-medium leading-relaxed">{pathData.first90Days.day60}</p>
                                     </div>
                                 </div>
                                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-4 border-black bg-${pathData.color}-500 text-black shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_20px_var(--tw-shadow-color)] shadow-${pathData.color}-500/40`}>
+                                    <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${accent.step90} shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2`}>
                                         <span className="font-mono text-xs font-bold">90</span>
                                     </div>
-                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 border border-zinc-400 p-6 rounded-2xl hover:bg-white/10 transition-colors">
+                                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white border border-zinc-300 p-6 rounded-2xl shadow-xs">
                                         <h4 className="text-zinc-950 font-bold mb-3 text-lg">The Execution</h4>
-                                        <p className="text-zinc-950 font-bold text-sm font-semibold leading-relaxed">{pathData.first90Days.day90}</p>
+                                        <p className="text-zinc-800 text-sm font-medium leading-relaxed">{pathData.first90Days.day90}</p>
                                     </div>
                                 </div>
                             </div>
@@ -302,7 +337,7 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                                     <Link href={targetHref} key={term.slug} className="block group">
                                         <div className="p-4 rounded-xl bg-white/5 border border-zinc-400 hover:border-white/20 hover:bg-white/10 transition-all">
                                             <div className="flex items-center justify-between mb-1">
-                                                <span className={`text-sm font-semibold font-bold text-${pathData.color}-400`}>{term.title}</span>
+                                                <span className={`text-sm font-bold ${accent.text}`}>{term.title}</span>
                                                 <ArrowRight size={14} className="text-zinc-950 font-bold group-hover:text-zinc-900 transition-colors" />
                                             </div>
                                             <p className="text-xs font-bold text-zinc-900 font-bold line-clamp-2 mt-2 leading-relaxed">{term.definition}</p>
@@ -374,6 +409,32 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                 </ScrollReveal>
             )}
 
+            {siblingPaths.length > 0 && (
+                <section className="mb-16">
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950">Related AI &amp; Product Career Roadmaps</h2>
+                        <Link href="/careers" className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-900 hover:underline">
+                            View All {CAREER_PATHS.length} Roadmaps &rarr;
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {siblingPaths.map((sib) => (
+                            <Link
+                                key={sib.slug}
+                                href={`/careers/${sib.slug}`}
+                                className="block p-5 rounded-2xl bg-white border border-zinc-300 hover:border-zinc-500 transition-colors"
+                            >
+                                <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-600 mb-1">
+                                    {sib.domain}
+                                </div>
+                                <div className="text-base font-bold text-zinc-950 mb-2">{sib.title}</div>
+                                <p className="text-xs text-zinc-700 line-clamp-2 leading-relaxed">{sib.description}</p>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            )}
+
             <ScrollReveal>
                 <ShineBorder 
                     className="w-full bg-gradient-to-br from-zinc-50 to-zinc-100 !border-0 rounded-3xl p-10 md:p-14 shadow-2xl backdrop-blur-xl flex flex-col items-center text-center mt-12"
@@ -383,7 +444,7 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                         <LockKeyhole className="text-indigo-900 font-extrabold font-semibold" size={32} />
                     </div>
                     <h2 className="text-4xl md:text-5xl font-black text-zinc-950 mb-6 tracking-tighter">Enter The Vault</h2>
-                    <p className="text-lg text-zinc-950 font-bold max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                    <p className="text-lg text-zinc-950 font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
                         Are you ready to transition architectures? You require access to all execution playbooks, diagnostics, and ROI calculators to prove your fiduciary capabilities to the board. 
                     </p>
                     <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
@@ -391,8 +452,8 @@ export default async function CareerPathPage({ params }: { params: Promise<{ slu
                             Access Full Execution Architecture
                         </BuyRedirectButton>
                     </div>
-                    <p className="mt-6 text-xs font-bold font-medium text-zinc-950 font-bold font-mono tracking-widest uppercase border border-zinc-400 bg-zinc-50 px-4 py-2 rounded-full inline-block">
-                        Lifetime Access to 57 Curriculum Tracks
+                    <p className="mt-6 text-xs font-mono text-zinc-950 font-bold tracking-widest uppercase border border-zinc-400 bg-zinc-50 px-4 py-2 rounded-full inline-block">
+                        Lifetime Access to All 29 Curriculum Tracks
                     </p>
                 </ShineBorder>
             </ScrollReveal>

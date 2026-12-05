@@ -1309,7 +1309,7 @@ export const CANONICAL_CONCEPTS: ConceptNode[] = [
     personaRecommendations: [
       { role: 'CTO & VP Engineering', takeaway: 'Deploy proxy gates in backend services to intercept tool calls before DB writes.', recommendedNextSlug: 'agent-kill-switch' }
     ],
-    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/proving-ground', description: 'Test deterministic control gates against real-time agent payloads.', type: 'Proving Ground' },
+    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/experience', description: 'Test deterministic control gates against real-time agent payloads.', type: 'Proving Ground' },
     canonicalReadingOrder: [
       { step: 1, title: 'Architecting Security Gates for AI Agents', publisher: 'Built In', type: 'Canonical Article', url: 'https://builtin.com/articles/ai-agent-security-gates' }
     ],
@@ -1685,7 +1685,7 @@ export const CANONICAL_CONCEPTS: ConceptNode[] = [
     personaRecommendations: [
       { role: 'CTO & VP Engineering', takeaway: 'Enforce proxy admissibility gates before agents mutate production database states.', recommendedNextSlug: 'deterministic-governance' }
     ],
-    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/proving-ground', description: 'Test deterministic security gates and state integrity checks.', type: 'Proving Ground' },
+    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/experience', description: 'Test deterministic security gates and state integrity checks.', type: 'Proving Ground' },
     canonicalReadingOrder: [
       { step: 1, title: 'Architecting Security Gates for AI Agents', publisher: 'Built In', type: 'Security Gate Specification', url: 'https://builtin.com/articles/ai-agent-security-gates' }
     ],
@@ -1931,7 +1931,7 @@ export const CANONICAL_CONCEPTS: ConceptNode[] = [
     personaRecommendations: [
       { role: 'CISO & VP Security', takeaway: 'Never grant direct database write permissions to probabilistic LLM outputs without a runtime proxy.', recommendedNextSlug: 'agent-kill-switch' }
     ],
-    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/proving-ground', description: 'Test runtime interception proxies against prompt injection attempts.', type: 'Proving Ground' },
+    executableTool: { name: 'Exogram Proving Ground', url: 'https://exogram.ai/experience', description: 'Test runtime interception proxies against prompt injection attempts.', type: 'Proving Ground' },
     canonicalReadingOrder: [
       { step: 1, title: 'Why Model Alignment Cannot Solve Enterprise Compliance', publisher: 'Built In', type: 'Canonical Essay', url: 'https://builtin.com' }
     ],

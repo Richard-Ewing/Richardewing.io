@@ -11,12 +11,12 @@ import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 
 export const metadata: Metadata = {
     title: 'Executive AI Engineering Curriculum',
-    description: 'Master AI economics, R&D capital management, FinOps, and deterministic control across 25 authority curriculum tracks. Professional executive training.',
+    description: 'Master AI economics, R&D capital management, FinOps, and deterministic control across 29 authority curriculum tracks. Professional executive training.',
     keywords: ['AI economics academy', 'AI economics curriculum', 'AI economics training', 'R&D capital management', 'technical debt quantification', 'engineering leadership course', 'cloud finops', 'AI pricing strategy', 'career economics', 'CTO training', 'M&A integration', 'vendor economics', 'developer experience', 'remote team economics', 'ai agent economics', 'leadership training'],
     alternates: { canonical: 'https://www.richardewing.io/vault/curriculum/tracks' },
     openGraph: {
         title: 'The AI Economics Academy',
-        description: 'Master the business of building across eighteen authority tracks.',
+        description: 'Master AI economics, R&D capital management, and deterministic governance across 29 authority curriculum tracks.',
         url: 'https://www.richardewing.io/vault/curriculum/tracks',
         type: 'website',
         images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'The AI Economics Academy',
-        description: 'Master the business of building across eighteen authority tracks.',
+        description: 'Master AI economics, R&D capital management, and deterministic governance across 29 authority curriculum tracks.',
         images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
     },
 };
@@ -43,6 +43,7 @@ const colorMap: Record<string, string> = {
     lime: 'border-[var(--line,rgba(36,51,43,0.16))] bg-white',
     fuchsia: 'border-[var(--line,rgba(36,51,43,0.16))] bg-white',
     blue: 'border-[var(--line,rgba(36,51,43,0.16))] bg-white',
+    slate: 'border-[var(--line,rgba(36,51,43,0.16))] bg-white',
 };
 
 const textMap: Record<string, string> = {
@@ -60,10 +61,13 @@ const textMap: Record<string, string> = {
     lime: 'text-[var(--forest,#29473b)] font-semibold',
     fuchsia: 'text-[var(--gold,#b77a35)] font-semibold',
     blue: 'text-[var(--forest2,#162e26)] font-semibold',
+    slate: 'text-[var(--forest2,#162e26)] font-semibold',
 };
 
 export default function CurriculumTracksPage() {
     const completedModuleIds: string[] = [];
+    const totalTrackCount = tracks.length;
+    const totalModuleCount = tracks.reduce((sum, t) => sum + t.modules.length, 0);
 
     return (
         <main className="min-h-screen bg-[var(--paper,#f4f1e9)] pt-24 pb-24 text-[var(--ink,#1e2924)]">
@@ -80,16 +84,16 @@ export default function CurriculumTracksPage() {
                         </h1>
                         
                         <p className="text-base sm:text-lg text-[var(--muted)] font-sans max-w-3xl mx-auto mb-8 leading-relaxed">
-                            This is not a generic course catalog or certificate mill. It is the operational consumption layer of our research and proving grounds: 25 deep curriculum tracks designed to turn empirical telemetry into balance-sheet outcomes.
+                            This is not a generic course catalog or certificate mill. It is the operational consumption layer of our research and proving grounds: {totalTrackCount} deep curriculum tracks designed to turn empirical telemetry into balance-sheet outcomes.
                         </p>
                         
                         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-6">
                             <div className="text-center bg-white px-6 py-4 rounded-2xl border border-[var(--line)] shadow-sm">
-                                <div className="text-3xl font-serif font-bold text-[var(--ink)]">25</div>
+                                <div className="text-3xl font-serif font-bold text-[var(--ink)]">{totalTrackCount}</div>
                                 <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Authority Tracks</div>
                             </div>
                             <div className="text-center bg-white px-6 py-4 rounded-2xl border border-[var(--line)] shadow-sm">
-                                <div className="text-3xl font-serif font-bold text-[var(--ink)]">303</div>
+                                <div className="text-3xl font-serif font-bold text-[var(--ink)]">{totalModuleCount}</div>
                                 <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Deep Modules</div>
                             </div>
                             <div className="text-center bg-[var(--paper2)] px-6 py-4 rounded-2xl border border-[var(--line)] shadow-sm">
@@ -98,7 +102,7 @@ export default function CurriculumTracksPage() {
                             </div>
                             <div className="text-center bg-[var(--forest2)] text-white px-6 py-4 rounded-2xl border border-[var(--forest)] shadow-sm">
                                 <div className="text-3xl font-mono font-bold text-[#d8c7a8]">$999</div>
-                                <div className="text-xs font-mono uppercase tracking-widest text-emerald-300 mt-1 font-semibold">All 25 Tracks</div>
+                                <div className="text-xs font-mono uppercase tracking-widest text-emerald-300 mt-1 font-semibold">All {totalTrackCount} Tracks</div>
                             </div>
                         </div>
                     </div>
@@ -114,7 +118,7 @@ export default function CurriculumTracksPage() {
                                     Equip Your Entire Product &amp; Engineering Leadership Team ($1,500)
                                 </h2>
                                 <p className="text-sm text-zinc-200 leading-relaxed font-sans">
-                                    Provision up to 10 seats across all 25 tracks (303 modules) with team progress reporting, automatic corporate PDF tax invoice for expense/PO reimbursement, and 1 live kickoff briefing with Richard Ewing.
+                                    Provision up to 10 seats across all {totalTrackCount} tracks ({totalModuleCount} modules) with team progress reporting, automatic corporate PDF tax invoice for expense/PO reimbursement, and 1 live kickoff briefing with Richard Ewing.
                                 </p>
                             </div>
                             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
@@ -310,23 +314,22 @@ export default function CurriculumTracksPage() {
                             </div>
                         </div>
 
-                        {/* 4. Executive & Board Economics (Selected executive tracks + 16, 18, 23) */}
+                        {/* 4. Executive, Board & Sovereign Governance Economics (Tracks 16, 18, 23, 27, 28, 58) */}
                         <div>
-                            <div className="flex items-center gap-4 mb-8">
+                            <div className="flex items-center gap-4 mb-6">
                                 <div className="h-px bg-[var(--line)] flex-grow"></div>
-                                <h2 className="text-xs font-semibold font-mono text-[var(--forest2)] uppercase tracking-widest font-bold">Executive &amp; Board Economics</h2>
+                                <h2 className="text-xs font-semibold font-mono text-[var(--forest2)] uppercase tracking-widest font-bold">Executive, Board &amp; Sovereign Governance</h2>
                                 <div className="h-px bg-[var(--line)] flex-grow"></div>
                             </div>
-                            <p className="text-sm text-[var(--muted)] font-sans mb-8 text-center italic">Board reporting, EBITDA translation, M&amp;A leadership, and technical debt at the balance sheet level: curated for senior leaders, CTOs, and CFOs.</p>
+                            <p className="text-sm text-[var(--muted)] font-sans mb-4 text-center italic">Board reporting, EBITDA translation, M&amp;A integration, AI capital allocation, and agentic runtime governance for CEOs, CFOs, and CTOs.</p>
+                            <div className="flex flex-wrap items-center justify-center gap-2 mb-8 text-xs font-mono">
+                                <span className="text-zinc-600 uppercase tracking-wider">Also cross-listed above:</span>
+                                <a href="#track-04" className="px-2.5 py-1 rounded-full bg-white border border-[var(--line)] text-[var(--forest)] hover:underline">Track 4 Capstone</a>
+                                <a href="#track-09" className="px-2.5 py-1 rounded-full bg-white border border-[var(--line)] text-[var(--forest)] hover:underline">Track 9 Tech Debt</a>
+                                <a href="#track-10" className="px-2.5 py-1 rounded-full bg-white border border-[var(--line)] text-[var(--forest)] hover:underline">Track 10 AI Diligence</a>
+                                <a href="#track-13" className="px-2.5 py-1 rounded-full bg-white border border-[var(--line)] text-[var(--forest)] hover:underline">Track 13 Eng to Exec</a>
+                            </div>
                             <div className="space-y-6">
-                                {/* Track 4: Capstone & Applied Practice */}
-                                {tracks[3] && <TrackAccordion key="exec-capstone" track={tracks[3]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
-                                {/* Track 9: Tech Debt as Financial Liability */}
-                                {tracks[8] && <TrackAccordion key="exec-techdebt" track={tracks[8]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
-                                {/* Track 10: AI Due Diligence */}
-                                {tracks[9] && <TrackAccordion key="exec-dd" track={tracks[9]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
-                                {/* Track 13: Engineering-to-Executive */}
-                                {tracks[12] && <TrackAccordion key="exec-e2e" track={tracks[12]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
                                 {/* Track 16: M&A Integration */}
                                 {tracks[15] && <TrackAccordion key="exec-ma" track={tracks[15]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
                                 {/* Track 18: Vendor & Contract Economics */}
@@ -335,6 +338,10 @@ export default function CurriculumTracksPage() {
                                 {tracks[22] && <TrackAccordion key="exec-presence" track={tracks[22]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
                                 {/* Track 27: Boardroom AI Governance */}
                                 {tracks[26] && <TrackAccordion key="exec-boardroom-ai" track={tracks[26]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
+                                {/* Track 28: The AI Economist Masterclass */}
+                                {tracks[27] && <TrackAccordion key="exec-ai-economist" track={tracks[27]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
+                                {/* Track 58: Governance for Agentic AI */}
+                                {tracks[28] && <TrackAccordion key="exec-agentic-governance" track={tracks[28]} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />}
                             </div>
                         </div>
                     </CurriculumDirectoryGrid>

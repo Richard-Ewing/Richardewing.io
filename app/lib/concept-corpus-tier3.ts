@@ -19,7 +19,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
     expandedConsensus: { website: true, newsletter: true, book: false, video: true, talk: false, framework: true, calculator: true, research: true, caseStudy: true },
     citationGraph: { publicationsCount: 3, newslettersCount: 5, calculatorsCount: 1, bookChaptersCount: 0, keynoteTalksCount: 1, gitHubReposCount: 2 },
     reverseCitations: [
-      { targetType: 'Diagnostic Tool', title: 'Exogram Economic Optimizer', url: 'https://exogram.ai/optimizer', relationship: 'measures' }
+      { targetType: 'Diagnostic Tool', title: 'Exogram Economic Optimizer', url: 'https://exogram.ai/prompt-tax-calculator', relationship: 'measures' }
     ],
     canonicalDiagram: {
       title: 'Semantic Cache & Edge Filter Execution Loop',
@@ -72,7 +72,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'compound-ai-systems'
       }
     ],
-    executableTool: { name: 'Exogram Margin Calculator', url: 'https://exogram.ai/tools/margin', description: 'Calculate gross margin recovery through semantic caching.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'Exogram Margin Calculator', url: 'https://exogram.ai/prompt-tax-calculator', description: 'Calculate gross margin recovery through semantic caching.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
       { step: 1, title: 'How to Reduce LLM API Token Costs in Production', publisher: 'Beehiiv', type: 'Architecture Guide', url: 'https://theaieconomist.beehiiv.com/p/how-to-reduce-llm-api-token-costs-in-production' },
       { step: 2, title: 'How to Reduce LLM Costs in Production: The Inference Dividend Model', publisher: 'LinkedIn', type: 'Executive Essay', url: 'https://www.linkedin.com/pulse/how-reduce-llm-costs-production-inference-dividend-model-ewing-nwtgc/' },
@@ -179,7 +179,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'technical-insolvency'
       }
     ],
-    executableTool: { name: 'CapEx Categorization Engine', url: 'https://careerwin.ai/capex', description: 'Map agile metrics to financial asset classifications.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'CapEx Categorization Engine', url: 'https://careerwin.ai/tools/career-leakage-calculator', description: 'Map agile metrics to financial asset classifications.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
       { step: 1, title: 'Why Your CFO Hates Your Agile Transformation', publisher: 'CIO.com', type: 'Canonical Article', url: 'https://www.cio.com' }
     ],
@@ -224,7 +224,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
     expandedConsensus: { website: true, newsletter: true, book: true, video: false, talk: true, framework: true, calculator: true, research: true, caseStudy: true },
     citationGraph: { publicationsCount: 4, newslettersCount: 5, calculatorsCount: 1, bookChaptersCount: 1, keynoteTalksCount: 2, gitHubReposCount: 2 },
     reverseCitations: [
-      { targetType: 'Curriculum Track', title: 'CareerWin Role Evolution', url: 'https://careerwin.ai/roles', relationship: 'teaches' }
+      { targetType: 'Curriculum Track', title: 'CareerWin Role Evolution', url: 'https://careerwin.ai/role', relationship: 'teaches' }
     ],
     canonicalDiagram: {
       title: 'Evolution to Systems Governor',
@@ -524,7 +524,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
     expandedConsensus: { website: true, newsletter: true, book: false, video: false, talk: true, framework: true, calculator: false, research: true, caseStudy: false },
     citationGraph: { publicationsCount: 2, newslettersCount: 4, calculatorsCount: 0, bookChaptersCount: 0, keynoteTalksCount: 1, gitHubReposCount: 2 },
     reverseCitations: [
-      { targetType: 'Framework Module', title: 'Exogram Hash Verification', url: 'https://exogram.ai/security', relationship: 'implements' }
+      { targetType: 'Framework Module', title: 'Exogram Hash Verification', url: 'https://exogram.ai/trust', relationship: 'implements' }
     ],
     canonicalDiagram: {
       title: 'State Hashing Execution Gate',
@@ -622,7 +622,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
     citationGraph: { publicationsCount: 3, newslettersCount: 5, calculatorsCount: 1, bookChaptersCount: 0, keynoteTalksCount: 2, gitHubReposCount: 1 },
     reverseCitations: [
       { targetType: 'Diagnostic Tool', title: 'Product Debt Index (PDI)', url: '/tools/pdi', relationship: 'measures' },
-      { targetType: 'Curriculum Track', title: 'CareerWin Financial Translation', url: 'https://careerwin.ai/finance', relationship: 'teaches' }
+      { targetType: 'Curriculum Track', title: 'CareerWin Financial Translation', url: 'https://careerwin.ai/role/financial-analyst', relationship: 'teaches' }
     ],
     canonicalDiagram: {
       title: 'DORA to Finance Translation',
@@ -675,7 +675,7 @@ export const TIER3_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'aper-metric'
       }
     ],
-    executableTool: { name: 'DORA to P&L Calculator', url: 'https://careerwin.ai/dora-calculator', description: 'Translate engineering metrics into financial impact statements.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'DORA to P&L Calculator', url: 'https://careerwin.ai/tools/career-leakage-calculator', description: 'Translate engineering metrics into financial impact statements.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
       { step: 1, title: 'How to Translate DORA into Financial Debt', publisher: 'Personal Blog', type: 'Canonical Article', url: 'https://www.richardewing.io/blog' }
     ],

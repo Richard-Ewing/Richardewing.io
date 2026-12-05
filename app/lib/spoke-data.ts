@@ -2900,7 +2900,7 @@ export const SPOKE_MATRIX: SpokeTopic[] = [
                             <li><strong>2. Customer Call -> Spec + P&amp;L in 10 Minutes:</strong> Pipe call transcripts into a structured prompt that outputs a constrained 1-page <code>SPEC.md</code> and unit-cost estimate rather than a 12-page fluffy PRD.</li>
                             <li><strong>3. Never Build Board or CFO Decks from Scratch:</strong> Plug your monthly numbers into a standardized 12-slide R&amp;D and P&amp;L waterfall template in 30 minutes.</li>
                         </ul>
-                        <p><strong>Action Bridge:</strong> Get all 5 spreadsheets, the 12-slide board deck, and instant access to the live browser <a href="/workspace" class="underline font-bold">/workspace</a> inside the <a href="/toolkit" class="underline font-bold">$29 Survival Kit</a>.</p>
+                        <p><strong>Action Bridge:</strong> Get all 5 spreadsheets, the 12-slide board deck, and instant access to the live browser <a href="/workspace" rel="nofollow" class="underline font-bold">/workspace</a> inside the <a href="/toolkit" class="underline font-bold">$29 Survival Kit</a>.</p>
                     `,
                     recommendedProductId: 'premium_guide_29',
                     upsellHeadline: 'Run your department like a P&L owner with the $29 Kit + Live Workspace.'

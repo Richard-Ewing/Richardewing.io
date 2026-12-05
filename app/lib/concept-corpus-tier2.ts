@@ -196,7 +196,7 @@ export const TIER2_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'aper-metric'
       }
     ],
-    executableTool: { name: 'Organizational Friction Audit', url: '/tools/org-friction', description: 'Measure coordination tax via meeting load and dependency mapping.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'Organizational Friction Audit', url: '/tools/pdi', description: 'Measure coordination tax via meeting load and dependency mapping.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
       { step: 1, title: 'Why Hiring More Engineers Destroys Gross Margin', publisher: 'RichardEwing.io', type: 'Canonical Essay', url: 'https://www.richardewing.io/blog/b2b-saas-coordination-tax-saas-engineering-margins' }
     ],
@@ -296,7 +296,7 @@ export const TIER2_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'product-debt-index'
       }
     ],
-    executableTool: { name: 'R&D Health Scorecard', url: '/tools/rd-health', description: 'Evaluate engineering investment sustainability.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'R&D Health Scorecard', url: '/tools/pdi', description: 'Evaluate engineering investment sustainability.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
       { step: 1, title: 'The R&D Ponzi Scheme', publisher: 'LinkedIn / Beehiiv', type: 'Canonical Essay', url: 'https://theaieconomist.beehiiv.com' }
     ],
@@ -499,15 +499,15 @@ export const TIER2_CONCEPTS: ConceptNode[] = [
         recommendedNextSlug: 'eval-driven-development'
       }
     ],
-    executableTool: { name: 'AI Reliability Cost Estimator', url: '/tools/predictivity-cost', description: 'Estimate latency and cost multipliers for validation pipelines.', type: 'Diagnostic Calculator' },
+    executableTool: { name: 'AI Reliability Cost Estimator', url: '/tools/aueb', description: 'Estimate latency and cost multipliers for validation pipelines.', type: 'Diagnostic Calculator' },
     canonicalReadingOrder: [
-      { step: 1, title: 'The Cost of Predictivity in AI Systems', publisher: 'RichardEwing.io', type: 'Canonical Essay', url: 'https://www.richardewing.io/articles/cost-of-predictivity' }
+      { step: 1, title: 'The Cost of Predictivity in AI Systems', publisher: 'RichardEwing.io', type: 'Canonical Essay', url: 'https://www.richardewing.io/articles/frameworks/cost-of-predictivity' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Cost of Predictivity Outlined', publisher: 'RichardEwing.io Blog', date: 'March 2026', summary: 'Outlined the architectural tradeoffs of reliable AI.' }
     ],
     evidenceLedger: [
-      { id: 'ev-cop-1', title: 'The Cost of Predictivity', url: 'https://www.richardewing.io/articles/cost-of-predictivity', publisher: 'RichardEwing.io', type: 'Framework Specification', strength: 5, role: 'Origin', date: 'March 2026' },
+      { id: 'ev-cop-1', title: 'The Cost of Predictivity', url: 'https://www.richardewing.io/articles/frameworks/cost-of-predictivity', publisher: 'RichardEwing.io', type: 'Framework Specification', strength: 5, role: 'Origin', date: 'March 2026' },
       { id: 'ev-cop-2', title: 'I Used AI to Build My Startup. Here’s What I Learned. (Cursor vs. Google Antigravity)', url: 'https://builtin.com/articles/ai-coding-tools-practical-evaluation', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Supports', date: 'August 18, 2026' }
     ],
     relatedConceptSlugs: [

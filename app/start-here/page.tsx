@@ -46,7 +46,7 @@ const guideSteps = [
     primaryActionText: 'Explore the 5-Tier Framework ↗',
     primaryActionHref: '/framework',
     secondaryText: 'Read Architectural Doctrine',
-    secondaryHref: '/architectural-doctrine',
+    secondaryHref: '/exogram/architecture',
   },
   {
     step: 'STEP 04',

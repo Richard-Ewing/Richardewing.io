@@ -82,7 +82,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
         commonMistake: 'Assuming the system prompt will stop the agent from doing harm.'
       }
     },
-    executableTool: { name: 'Shadow AI Scanner', url: '/tools/shadow-ai-scanner', description: 'Scans for unauthorized MCP server installations.', type: 'Audit Scorecard' },
+    executableTool: { name: 'Shadow AI Scanner', url: '/tools/shadow-ai', description: 'Scans for unauthorized MCP server installations.', type: 'Audit Scorecard' },
     personaRecommendations: [
       {
         role: 'Chief Information Security Officer (CISO)',
@@ -789,7 +789,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
         commonMistake: 'Focusing entirely on web-based ChatGPT usage while ignoring VS Code extensions.'
       }
     },
-    executableTool: { name: 'Shadow AI Scanner', url: '/tools/shadow-ai-scanner', description: 'Scans for unauthorized AI installations.', type: 'Audit Scorecard' },
+    executableTool: { name: 'Shadow AI Scanner', url: '/tools/shadow-ai', description: 'Scans for unauthorized AI installations.', type: 'Audit Scorecard' },
     personaRecommendations: [
       {
         role: 'Chief Information Security Officer (CISO)',

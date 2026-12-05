@@ -163,7 +163,7 @@ export default function AIIntegrationPage() {
             in real time, or run our guided diagnostic suite to generate a custom roadmap.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link href="/workspace" className="button button-gold text-xs">
+            <Link href="/workspace" rel="nofollow" prefetch={false} className="button button-gold text-xs">
               Open Live P&amp;L Workspace ↗
             </Link>
             <Link href="/toolkit" className="button button-outline text-xs">

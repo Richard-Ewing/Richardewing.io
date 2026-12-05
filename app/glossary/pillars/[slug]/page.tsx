@@ -171,14 +171,81 @@ export default async function PillarPage({ params }: Props) {
         pillarCopy?.directAnswer ||
         `${pillar.name} establishes explicit financial formulas, architectural boundaries, and executive accountability across product and engineering budgets. Finance and technology leaders apply these concrete operational definitions to protect SaaS gross margins, isolate hidden compute waste, and govern AI delivery.`;
 
-    // Find all terms that map to this pillar
-    const pillarTerms = glossaryTerms.filter(term => {
-        const mappedPillarSlug = CATEGORY_MAP[term.category] || 'cloud-infrastructure-finops'; // fallback
+    // Find all terms that map to this pillar and deduplicate by BOTH slug and normalized title
+    const rawPillarTerms = glossaryTerms.filter(term => {
+        const mappedPillarSlug = CATEGORY_MAP[term.category] || 'cloud-infrastructure-finops';
         return mappedPillarSlug === slug;
     });
 
-    // Sort terms alphabetically
-    pillarTerms.sort((a, b) => a.title.localeCompare(b.title));
+    const keepTermsSet = new Set(KEEP_TERMS);
+    type DedupedEntry = { term: (typeof rawPillarTerms)[number]; aliasSlugs: string[] };
+    const entries: DedupedEntry[] = [];
+    const bySlug = new Map<string, DedupedEntry>();
+    const byTitle = new Map<string, DedupedEntry>();
+
+    for (const term of rawPillarTerms) {
+        const normSlug = term.slug.trim().toLowerCase();
+        const normTitle = term.title.trim().toLowerCase().replace(/\s+/g, ' ');
+        const existingBySlug = bySlug.get(normSlug);
+        const existingByTitle = byTitle.get(normTitle);
+        const existing = existingBySlug || existingByTitle;
+
+        if (!existing) {
+            const entry: DedupedEntry = { term, aliasSlugs: [] };
+            entries.push(entry);
+            bySlug.set(normSlug, entry);
+            byTitle.set(normTitle, entry);
+        } else {
+            // If slug and title pointed to two distinct entries, merge the second into the first
+            if (existingBySlug && existingByTitle && existingBySlug !== existingByTitle) {
+                const secondary = existingByTitle;
+                const secondarySlug = secondary.term.slug.trim().toLowerCase();
+                if (!existing.aliasSlugs.includes(secondary.term.slug) && secondarySlug !== existing.term.slug.trim().toLowerCase()) {
+                    existing.aliasSlugs.push(secondary.term.slug);
+                }
+                for (const a of secondary.aliasSlugs) {
+                    if (!existing.aliasSlugs.includes(a)) existing.aliasSlugs.push(a);
+                }
+                const secIdx = entries.indexOf(secondary);
+                if (secIdx >= 0) entries.splice(secIdx, 1);
+                bySlug.set(secondarySlug, existing);
+                byTitle.set(secondary.term.title.trim().toLowerCase().replace(/\s+/g, ' '), existing);
+            }
+
+            const existingIsKeep = keepTermsSet.has(existing.term.slug);
+            const currentIsKeep = keepTermsSet.has(term.slug);
+            const currentRicher =
+                (!existingIsKeep && currentIsKeep) ||
+                (existingIsKeep === currentIsKeep && term.definition.length > existing.term.definition.length);
+
+            if (currentRicher) {
+                const prevSlug = existing.term.slug;
+                existing.term = term;
+                if (prevSlug !== term.slug && !existing.aliasSlugs.includes(prevSlug)) {
+                    existing.aliasSlugs.push(prevSlug);
+                }
+                existing.aliasSlugs = existing.aliasSlugs.filter((s) => s !== term.slug);
+            } else if (term.slug !== existing.term.slug && !existing.aliasSlugs.includes(term.slug)) {
+                existing.aliasSlugs.push(term.slug);
+            }
+            bySlug.set(normSlug, existing);
+            byTitle.set(normTitle, existing);
+        }
+    }
+
+    const sortedEntries = entries.sort((a, b) => a.term.title.localeCompare(b.term.title));
+    const emittedIds = new Set<string>(sortedEntries.map((e) => e.term.slug));
+    const pillarEntries = sortedEntries.map((e) => {
+        const safeAliases: string[] = [];
+        for (const alias of e.aliasSlugs) {
+            if (!emittedIds.has(alias)) {
+                emittedIds.add(alias);
+                safeAliases.push(alias);
+            }
+        }
+        return { term: e.term, aliasSlugs: safeAliases };
+    });
+    const pillarTerms = pillarEntries.map((e) => e.term);
 
     const pillarSchema = {
         '@context': 'https://schema.org',
@@ -231,47 +298,67 @@ export default async function PillarPage({ params }: Props) {
                     </p>
                 </header>
 
-                <div className="space-y-16">
-                    {pillarTerms.map((term) => (
-                        <div key={term.slug} id={term.slug} className="scroll-mt-32 card p-8 border-cyan-500/20 bg-white">
-                            <h2 className="text-3xl font-grotesk font-bold text-zinc-950 mb-4 flex items-center gap-3">
-                                {term.title}
-                                <a href={`#${term.slug}`} className="text-zinc-400 hover:text-cyan-600 transition-colors text-xl">#</a>
-                            </h2>
-                            <div className="text-xs font-bold font-mono text-cyan-600 uppercase tracking-widest mb-6 border-b border-zinc-200 pb-4">
-                                {term.category}
-                            </div>
-                            <div className="prose prose-zinc max-w-none text-lg text-zinc-800 leading-relaxed font-semibold">
-                                {term.definition.split('\n\n').map((p, i) => (
-                                    <p key={i} className="mb-4">{p}</p>
+                <div className="space-y-10">
+                    {pillarEntries.map(({ term, aliasSlugs }) => {
+                        const isKeepTerm = keepTermsSet.has(term.slug);
+                        const firstParagraph = term.definition.split('\n\n')[0] || term.definition;
+                        return (
+                            <div key={term.slug} id={term.slug} className="relative scroll-mt-32 card p-6 sm:p-8 border-cyan-500/20 bg-white">
+                                {aliasSlugs.map((alias) => (
+                                    <span key={alias} id={alias} className="sr-only scroll-mt-32" aria-hidden="true" />
                                 ))}
-                            </div>
-                            {term.whyItMatters && (
-                                <div className="mt-8 pt-6 border-t border-zinc-200">
-                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 mb-3">Why It Matters</h3>
-                                    <p className="text-zinc-700">{term.whyItMatters}</p>
+                                <h2 className="text-2xl sm:text-3xl font-grotesk font-bold text-zinc-950 mb-3 flex items-center gap-3">
+                                    {term.title}
+                                    <a href={`#${term.slug}`} className="text-zinc-400 hover:text-cyan-600 transition-colors text-xl" aria-label={`Anchor link for ${term.title}`}>#</a>
+                                </h2>
+                                <div className="text-xs font-bold font-mono text-cyan-800 uppercase tracking-widest mb-5 border-b border-zinc-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+                                    <span>{term.category}</span>
+                                    {isKeepTerm && (
+                                        <span className="text-[10px] font-mono text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                                            Dedicated Deep Guide
+                                        </span>
+                                    )}
                                 </div>
-                            )}
-                            {term.faqs && term.faqs.length > 0 && (
-                                <div className="mt-6 pt-6 border-t border-zinc-200 space-y-4">
-                                    <h3 className="text-sm font-mono font-bold text-zinc-900 uppercase tracking-wider">Direct Q&amp;A</h3>
-                                    {term.faqs.map((f, fi) => (
-                                        <div key={fi} className="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
-                                            <div className="text-sm font-bold text-zinc-950 mb-1">{f.question}</div>
-                                            <div className="text-sm text-zinc-700 leading-relaxed">{f.answer}</div>
+                                {isKeepTerm ? (
+                                    <div className="space-y-4">
+                                        <p className="text-base sm:text-lg text-zinc-800 leading-relaxed font-medium">
+                                            {firstParagraph}
+                                        </p>
+                                        <div>
+                                            <Link href={`/glossary/${term.slug}`} className="inline-flex items-center gap-1 text-cyan-800 hover:text-cyan-950 font-bold underline underline-offset-4">
+                                                Read the full guide on {term.title} &rarr;
+                                            </Link>
                                         </div>
-                                    ))}
-                                </div>
-                            )}
-                            {KEEP_TERMS.includes(term.slug) && (
-                                <div className="mt-6">
-                                    <Link href={`/glossary/${term.slug}`} className="text-cyan-700 hover:text-cyan-900 font-bold underline underline-offset-4">
-                                        Read the full guide on {term.title} &rarr;
-                                    </Link>
-                                </div>
-                            )}
-                        </div>
-                    ))}
+                                    </div>
+                                ) : (
+                                    <>
+                                        <div className="prose prose-zinc max-w-none text-base sm:text-lg text-zinc-800 leading-relaxed font-medium">
+                                            {term.definition.split('\n\n').map((p, i) => (
+                                                <p key={i} className="mb-4">{p}</p>
+                                            ))}
+                                        </div>
+                                        {term.whyItMatters && (
+                                            <div className="mt-6 pt-5 border-t border-zinc-200">
+                                                <h3 className="text-lg font-grotesk font-bold text-zinc-950 mb-2">Why It Matters</h3>
+                                                <p className="text-zinc-700 leading-relaxed">{term.whyItMatters}</p>
+                                            </div>
+                                        )}
+                                        {term.faqs && term.faqs.length > 0 && (
+                                            <div className="mt-6 pt-5 border-t border-zinc-200 space-y-3">
+                                                <h3 className="text-sm font-mono font-bold text-zinc-900 uppercase tracking-wider">Direct Q&amp;A</h3>
+                                                {term.faqs.slice(0, 3).map((f, fi) => (
+                                                    <div key={fi} className="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+                                                        <div className="text-sm font-bold text-zinc-950 mb-1">{f.question}</div>
+                                                        <div className="text-sm text-zinc-700 leading-relaxed">{f.answer}</div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                            </div>
+                        );
+                    })}
                 </div>
 
                 <div className="my-12">

@@ -132,7 +132,7 @@ export default function ToolkitPage() {
           </p>
           <h1>The Builder, PM &amp; Operator Survival Kit ($29)</h1>
           <p className="inner-lede">
-            Unstick your AI app past the 80% trap, price your features so power users do not bankrupt you, kill zombie busywork, and walk into your next CEO review or $250K+ interview with a real P&amp;L. Includes all 5 spreadsheets, <code className="font-mono text-xs">SPEC.md</code> / <code className="font-mono text-xs">AGENTS.md</code> templates, 12-slide board deck, and instant <Link href="/workspace" className="underline font-semibold">/workspace</Link> access.
+            Unstick your AI app past the 80% trap, price your features so power users do not bankrupt you, kill zombie busywork, and walk into your next CEO review or $250K+ interview with a real P&amp;L. Includes all 5 spreadsheets, <code className="font-mono text-xs">SPEC.md</code> / <code className="font-mono text-xs">AGENTS.md</code> templates, 12-slide board deck, and instant <Link href="/workspace" rel="nofollow" prefetch={false} className="underline font-semibold">/workspace</Link> access.
           </p>
           <div className="actions">
             <a href="#buy" className="button button-gold">

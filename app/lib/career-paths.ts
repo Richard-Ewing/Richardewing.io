@@ -821,39 +821,43 @@ export const CAREER_PATHS: CareerPath[] = [
         iconName: 'Database',
         color: 'sky',
         domain: 'Data & AI Foundations',
-        description: 'Prompt engineering is dead. The RAG Systems Architect defines high-dimensional semantic search, deterministic retrieval pipelines, and context-injection routing.',
+        description: 'A RAG Systems Architect builds and governs the hybrid retrieval, permission-filtered chunking, and citation verification layer that keeps enterprise AI answers grounded in live company records while bounding token spend and p95 latency.',
         manifesto: [
-            "Models do not hallucinate; they simply execute outside of your supplied contextual truth. The RAG Architect enforces truth.",
-            "Vector mathematics is the new relational algebra. A model is only as intelligent as the data retrieval pipeline feeding its immediate context window."
+            "Every time I audit an enterprise search assistant that users abandoned after week three, the failure is never the model weights. It is an unmaintained ingestion pipeline serving six-month-old PDFs, orphaned Slack threads, and unranked 512-token slices with zero access-control filtering.",
+            "Teams assume stuffing a 1M-token context window eliminates retrieval architecture. In production, raw context stuffing multiplies per-query input spend 8x to 15x, drives p95 latency past four seconds, and still lets stale policy paragraphs override newer signed amendments.",
+            "The RAG Systems Architect owns retrieval quality as a measurable P&L and security boundary: hybrid BM25 plus dense vector recall, tenant ACL enforcement before embedding lookup, cross-encoder reranking budgets, and explicit refusal paths when evidence scores drop below threshold."
         ],
-        glossaryTerms: ['retrieval-augmented-generation-rag', 'semantic-chunking', 'vector-database-vdb', 'hallucination-entropy'],
+        glossaryTerms: ['rag', 'vector-database', 'context-engineering', 'hallucination-entropy'],
         curriculumKeywords: ['RAG', 'Vector', 'Prompt', 'Search', 'Embedding', 'Data'],
-        seoMeta: 'Become a Retrieval-Augmented Generation (RAG) Systems Architect. Master vector databases, semantic chunking, and deterministic knowledge injection.',
-        seoKeywords: ['RAG Engineer', 'Retrieval-Augmented Architect', 'Vector Database Engineer', 'LLM Search Engineer', 'AI Data Pipeline'],
+        seoMeta: 'RAG Systems Architect career roadmap: hybrid retrieval design, chunking unit economics, ACL permission filtering, 90-day playbook, and compensation bands.',
+        seoKeywords: ['RAG Systems Architect', 'RAG Engineer', 'Retrieval-Augmented Architect', 'Vector Database Engineer', 'Hybrid Search Engineer', 'Enterprise AI Data Pipeline'],
         primaryMetrics: [
-            { name: 'Recall Precision Tolerance', description: 'Percentage of retrieved chunks that carry absolute deterministic relevancy to the specific query intent.' },
-            { name: 'Chunk Density Ratio', description: 'Balancing token count per semantic vector to maximize hitting the context limit while minimizing latency.' },
-            { name: 'Retrieval Latency (ms)', description: 'Hard algorithmic measurement of the database roundtrip before the LLM inference step begins.' }
+            { name: 'Grounded Recall @ Top-5', description: 'Share of production queries where the exact authoritative source paragraph lands inside the top 5 reranked chunks before generation.' },
+            { name: 'Context Token Waste Ratio', description: 'Percentage of injected prompt tokens that contribute zero evidence to the final cited answer, tracked weekly against CFO inference budgets.' },
+            { name: 'End-to-End Retrieval Latency (p95)', description: 'Measured milliseconds across query expansion, ACL metadata filter, hybrid search, and reranking prior to first LLM token.' }
         ],
         first90Days: {
-            day30: "Audit existing token limits and pipeline latency. Migrate legacy keyword search functions into foundational dense-vector retrieval.",
-            day60: "Introduce advanced Re-ranking and semantic chunking. Force the pipeline to algorithmically isolate specific enterprise truths.",
-            day90: "Finalize a zero-trust grounding boundary. Ensure the LLM fundamentally refuses execution if the vector pipeline returns a null semantic threshold."
+            day30: "Instrument live query logs and build a 200-question golden evaluation set directly from failed customer support and internal analyst tickets. Measure baseline recall@5, stale-document rate, and average context tokens per answer before touching prompts.",
+            day60: "Replace naive fixed-character splitting with structure-aware semantic chunking that preserves table headers, effective dates, and document-level ACL permissions. Deploy hybrid lexical (BM25) plus dense vector search with Reciprocal Rank Fusion and a bounded reranker.",
+            day90: "Ship automated incremental re-indexing with hard tombstones for deleted or superseded records, plus a deterministic confidence gate that forces the assistant to abstain rather than guess when verified retrieval evidence falls below policy thresholds."
         },
         interviewAntiPatterns: [
-            "Believing 'changing the prompt' is the solution to systemic model inaccuracies.",
-            "Applying naive fixed-length chunking to dense financial or technical enterprise documents.",
-            "Inability to explain the difference between Cosine Similarity and Dot Product in embedding evaluation."
+            "Trying to fix missing facts or stale pricing citations by adding louder ALL-CAPS rules to the system prompt instead of auditing top-k retrieved chunks.",
+            "Using fixed 500-character overlap splits on financial tables, legal clauses, or API schemas, which severs column headers from numbers and guarantees wrong answers.",
+            "Filtering user permissions after LLM generation instead of enforcing tenant and role ACLs inside the vector and lexical index query itself.",
+            "Ignoring incremental deletion and supersession syncs, leaving retired policies inside the vector store to contradict live updates."
         ],
         marketEconomics: {
             salary: '$185,000 - $285,000',
             growth: '+320% YoY',
-            gap: "Anyone can call the OpenAI API. Very few can architect a deterministic sub-50ms retrieval pipeline that strictly bounds a model to corporate IP."
+            gap: "Hundreds of engineers can wire up a demo vector store in an afternoon. Very few can run sub-50ms ACL-filtered hybrid retrieval with zero stale-document leaks and predictable per-query gross margins."
         },
         faqs: [
-            { question: "What does a RAG Engineer actually do?", answer: "They build the pipeline that intercepts a user query, instantly searches massive internal corporate databases for the correct answer, and heavily feeds that correct data into the AI so the AI doesn't guess." },
-            { question: "Why is RAG replacing prompt engineering?", answer: "Prompt engineering relies on the model's internal, static training data (which gets outdated and hallucinates). RAG overrides the model with live, dynamically injected facts." },
-            { question: "Is RAG a long-term career?", answer: "Yes. As context windows expand, the problem shifts from 'fitting data' to 'retrieving exactly the right data efficiently' without incurring insane compute costs." }
+            { question: "What does a RAG Systems Architect own day to day?", answer: "They design and operate the full knowledge pipeline feeding production AI: document ingestion, structure-aware chunking, metadata and ACL filtering, hybrid BM25 plus vector search, reranking latency budgets, freshness tombstones, and offline retrieval evals." },
+            { question: "Did 1M-token context windows kill the RAG Systems Architect role?", answer: "No. Passing raw multi-document dumps into every prompt inflates inference COGS by an order of magnitude, increases time-to-first-token, and suffers from lost-in-the-middle degradation when outdated and current clauses sit in the same window." },
+            { question: "How do CFOs and Engineering Managers measure a RAG Architect's ROI?", answer: "By three concrete numbers: drop in unsupported or stale answers on golden eval sets, reduction in wasted input tokens per resolved ticket, and cut in support escalations caused by outdated retrieved records." },
+            { question: "Which technical skills separate senior RAG Architects from junior LLM developers?", answer: "Information retrieval fundamentals (BM25, RRF, cross-encoder reranking), document-level security ACLs, incremental CDC/deletion sync pipelines, and empirical eval harnesses that isolate retrieval failure from generation failure." },
+            { question: "What is the biggest hidden failure mode in enterprise RAG deployments?", answer: "Zombie embeddings: teams append updated contracts or product docs into their vector database without deleting or superseding the old versions, causing the model to retrieve conflicting clauses on identical queries." }
         ]
     }
 ];

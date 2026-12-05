@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
+import { KEEP_TERMS } from '@/app/glossary/pillarsMapping';
 import progressStyles from '../styles/progress.module.css';
+
+const KEEP_TERMS_SET = new Set(KEEP_TERMS);
 
 interface TrackAccordionProps {
     track: any;
@@ -191,7 +194,7 @@ export default function TrackAccordion({ track, colorMap, textMap, serverComplet
                             <div>
                                 <h3 className="text-xs font-bold font-medium font-mono text-zinc-950 font-bold uppercase tracking-widest mb-3">Related Glossary</h3>
                                     {track.glossaryTerms.map((t: string) => {
-                                        const isKeep = ['ic-vs-management-track', 'engineering-levels', 'career-levels', 'ai-cost-attribution', 'ai-unit-economics', 'ai-cogs', 'calculating-roai', 'hallucination-debt', 'model-right-sizing', 'orchestration-debt'].includes(t);
+                                        const isKeep = KEEP_TERMS_SET.has(t);
                                         const href = isKeep ? `/glossary/${t}` : `/glossary#${t}`;
                                         return (
                                             <Link key={t} href={href} className="px-2 py-1 rounded-md bg-white text-xs font-bold text-zinc-900 font-bold hover:text-zinc-900 transition-colors border border-zinc-400 hover:border-zinc-500">
