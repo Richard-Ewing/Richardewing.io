@@ -1,33 +1,33 @@
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const https = require('https');
 const path = require('path');
 
 // ============================================================================
-// SEO PING — One command to notify both Google and Bing
+// SEO PING: One command to notify both Google and Bing
 // Usage: node assets/skills/seo-metadata-audit/tools/seo-ping.js
 // ============================================================================
 
 const rootDir = path.resolve(__dirname, '..', '..', '..', '..');
 
 console.log('═'.repeat(60));
-console.log('  SEO PING — Google Indexing API + Bing IndexNow');
+console.log('  SEO PING: Google Indexing API + Bing IndexNow');
 console.log('═'.repeat(60));
 
-// ─── STEP 1: Bing IndexNow (bulk — all sitemap URLs) ───────────────────────
-console.log('\n📡 STEP 1: Bing IndexNow (bulk sitemap submission)...\n');
+// --- STEP 1: Bing IndexNow (diff-only streaming mode) ---
+console.log('\nSTEP 1: Bing IndexNow (diff-only streaming mode)...\n');
 
 try {
-    const output = execSync(`node ping-all.js`, {
+    const output = execFileSync(process.execPath, [path.join(rootDir, 'ping-indexnow.js'), '--git-diff'], {
         encoding: 'utf-8',
         cwd: rootDir,
-        timeout: 30000,
+        timeout: 60000,
     });
     console.log(output);
 } catch (e) {
     console.error('Bing IndexNow error:', e.message);
 }
 
-// ─── STEP 2: Google Indexing API (priority pages) ───────────────────────────
+// --- STEP 2: Google Indexing API (priority pages) ---
 console.log('\n📡 STEP 2: Google Indexing API (priority crawl queue)...\n');
 
 // Fetch sitemap to get all URLs
@@ -67,8 +67,11 @@ https.get(sitemapUrl, (res) => {
             '/legal', '/system', '/benchmarks',
         ];
 
+        // Filter to strict canonical https://www.richardewing.io URLs before invoking child process
+        const canonicalUrls = allUrls.filter(url => /^https:\/\/www\.richardewing\.io(\/[A-Za-z0-9/_-]*)?$/.test(url));
+
         // Include URLs that start with any priority path
-        const priorityUrls = allUrls.filter(url => {
+        const priorityUrls = canonicalUrls.filter(url => {
             const urlPath = url.replace('https://www.richardewing.io', '');
             // Include root
             if (urlPath === '' || urlPath === '/') return true;
@@ -94,8 +97,9 @@ https.get(sitemapUrl, (res) => {
             const totalChunks = Math.ceil(urlsToSubmit.length / chunkSize);
 
             try {
-                const output = execSync(
-                    `node ping-google.js ${chunk.join(' ')}`,
+                const output = execFileSync(
+                    process.execPath,
+                    [path.join(rootDir, 'ping-google.js'), ...chunk],
                     { encoding: 'utf-8', cwd: rootDir, timeout: 30000 }
                 );
                 const s = (output.match(/SUCCESS/g) || []).length;
@@ -119,7 +123,7 @@ https.get(sitemapUrl, (res) => {
         console.log('\n' + '═'.repeat(60));
         console.log('  RESULTS SUMMARY');
         console.log('═'.repeat(60));
-        console.log(`  Bing IndexNow:  ✅ All sitemap URLs submitted`);
+        console.log(`  Bing IndexNow:  Changed URLs streamed individually`);
         console.log(`  Google API:     ✅ ${success} accepted, ❌ ${errors} errors`);
         console.log('═'.repeat(60) + '\n');
     });
