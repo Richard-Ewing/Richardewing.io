@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import VsSvpgClient from './VsSvpgClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+SVPG+Coaching&category=Product+Leadership+Comparison&readingTime=Updated+Dec+2026&ml=Turnaround&mv=14+Days+Fixed';
+
 export const metadata: Metadata = {
   title: 'Richard Ewing vs. SVPG Coaching',
   description:
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'When your company needs long-term product culture coaching vs. a blunt 14-day P&L and backlog turnaround.',
     url: 'https://www.richardewing.io/compare/advisory-vs-svpg',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. SVPG Coaching' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Richard Ewing vs. SVPG Coaching | Richard Ewing',
     description:
       'When your company needs long-term product culture coaching vs. a blunt 14-day P&L and backlog turnaround.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function AdvisoryVsSvpgPage() {
     description:
       'SVPG excels at multi-quarter product culture coaching for healthy organizations. Richard Ewing focuses on blunt P&L turnarounds, portfolio cuts, and AI pricing discipline inside 14 days for CEOs and CFOs under immediate board pressure.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

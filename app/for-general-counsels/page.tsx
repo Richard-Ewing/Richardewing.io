@@ -162,6 +162,58 @@ export default function ForGeneralCounselsPage() {
                         </div>
                     </div>
 
+                    {/* Legal, Bias Audit & Governance Vendor Comparisons */}
+                    <div className="mb-16">
+                        <span className="text-xs font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">
+                            AI Audit, Compliance &amp; Contract Guardrails
+                        </span>
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-6">
+                            Governance Platform &amp; Legal Risk Comparisons
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <Link href="/compare/advisory-vs-holistic-ai" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">Compliance Platform vs. Fixed Sprint</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Holistic AI</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Compare annual enterprise model registry software against fixed 14-day customer spend caps and refund shields.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Compare Software vs. Operator &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-babl-ai" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">Bias Audits vs. Commercial Caps</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. BABL AI Audits</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Separate statutory NYC Local Law 144 bias certifications from commercial customer contract and usage caps.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Run Dual Exposure Check &rarr;</span>
+                            </Link>
+                            <Link href="/advisory/ai-red-teaming-ma-dealbreakers" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">M&amp;A Liability Triage</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">AI Red-Teaming &amp; M&amp;A Dealbreakers</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Catch unapproved refund commitments, privacy leaks, and runaway vendor clauses before acquisition close.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Run 5-Point Dealbreaker Test &rarr;</span>
+                            </Link>
+                            <Link href="/compare/fractional-cpo-ai-governance-alternatives" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">Governance Alternatives Hub</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Fractional CPO &amp; AI Audit Options</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Compare eight leadership, upskilling, and compliance audit options by bottleneck and commitment horizon.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Open Full Options Hub &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-big4" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">Hourly Meter vs. Fixed Cap</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Big-4 Tech Audits</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Model open-ended time-and-materials audit overruns against a capped $15,000 14-day operator verdict.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Model Overrun Cone &rarr;</span>
+                            </Link>
+                        </div>
+                    </div>
+
                     {/* Legal Research Corpus */}
                     <div className="mb-16">
                         <div className="flex items-center justify-between mb-6 flex-wrap gap-2">

@@ -6,7 +6,7 @@ import { allSeoLinks, SeoLink } from '@/lib/seo-links';
 
 interface RelatedContentProps {
     currentSlug: string;
-    type: 'guide' | 'comparison' | 'blog' | 'glossary';
+    type: 'advisory' | 'guide' | 'comparison' | 'blog' | 'glossary';
     count?: number;
 }
 
@@ -48,6 +48,7 @@ export default function RelatedContent({ currentSlug, type, count = 3 }: Related
                     <Link 
                         key={item.slug} 
                         href={
+                            item.type === 'advisory' ? `/advisory/${item.slug}` :
                             item.type === 'comparison' ? `/compare/${item.slug}` :
                             item.type === 'blog' ? `/blog/${item.slug}` :
                             item.type === 'glossary' ? `/glossary/${item.slug}` :

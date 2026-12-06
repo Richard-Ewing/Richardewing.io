@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import SellSideDdClient from './SellSideDdClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Sell-Side+Software+Due+Diligence&category=Exit+Readiness&readingTime=Updated+Dec+2026&ml=Dry+Run&mv=14+Days+Fixed';
+
 export const metadata: Metadata = {
-  title: 'Sell-Side Tech Due Diligence Guide',
+  title: 'Sell-Side Software Due Diligence',
   description:
-    'Prepare your software company for buyer scrutiny thirty days before diligence opens. Stop valuation haircuts from messy vendor bills and dead backlog.',
+    'Fix margin leaks, dead backlog, and key-person risk 60 days before buyer diligence opens. Free exit haircut check + $15K audit.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/sell-side-technical-due-diligence',
   },
   openGraph: {
-    title: 'Sell-Side Tech Due Diligence Guide | Richard Ewing',
+    title: 'Sell-Side Software Due Diligence | Richard Ewing',
     description:
-      'Prepare your software company for buyer scrutiny thirty days before diligence opens and protect your final sale price.',
+      'Fix margin leaks, dead backlog, and key-person risk 60 days before buyer diligence opens. Free exit haircut check + $15K audit.',
     url: 'https://www.richardewing.io/advisory/sell-side-technical-due-diligence',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Sell-Side Software Due Diligence' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sell-Side Tech Due Diligence Guide | Richard Ewing',
+    title: 'Sell-Side Software Due Diligence | Richard Ewing',
     description:
-      'Prepare your software company for buyer scrutiny thirty days before diligence opens and protect your final sale price.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+      'Fix margin leaks, dead backlog, and key-person risk 60 days before buyer diligence opens. Free exit haircut check + $15K audit.',
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function SellSideTechnicalDueDiligencePage() {
     description:
       'Sell-side technical due diligence prepares a software company for buyer scrutiny sixty days before a sale opens. Fixing hidden customer margin leaks, overgrown roadmaps, and key-person dependencies upfront prevents late-stage price cuts and escrow holdbacks.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

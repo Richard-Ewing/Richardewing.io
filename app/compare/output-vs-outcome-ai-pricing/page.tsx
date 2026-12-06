@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import OutputVsOutcomeClient from './OutputVsOutcomeClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Output+vs.+Outcome+AI+Pricing&category=AI+Pricing+Guide&readingTime=Updated+Dec+2026&ml=Scorer&mv=60-Second+Check';
+
 export const metadata: Metadata = {
   title: 'Output vs. Outcome AI Pricing Guide',
   description:
-    'Plain-English advice on output versus outcome AI pricing. See when charging per finished result wins renewals and when flat fees protect your business.',
+    'Plain-English advice on output versus outcome AI pricing. Score when result billing wins renewals and when flat tiers win.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/output-vs-outcome-ai-pricing',
   },
   openGraph: {
     title: 'Output vs. Outcome AI Pricing Guide | Richard Ewing',
     description:
-      'Plain-English advice on output versus outcome AI pricing. See when charging per finished result wins renewals and when flat fees protect your business.',
+      'Plain-English advice on output versus outcome AI pricing. Score when result billing wins renewals and when flat tiers win.',
     url: 'https://www.richardewing.io/compare/output-vs-outcome-ai-pricing',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Output vs. Outcome AI Pricing Guide' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Output vs. Outcome AI Pricing Guide | Richard Ewing',
     description:
-      'Plain-English advice on output versus outcome AI pricing. See when charging per finished result wins renewals and when flat fees protect your business.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+      'Plain-English advice on output versus outcome AI pricing. Score when result billing wins renewals and when flat tiers win.',
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function OutputVsOutcomeAiPricingPage() {
     description:
       'Output pricing bills customers for raw AI activity like generated drafts, messages, or hours saved. Outcome pricing bills only when a verified business result ships, such as a resolved support ticket, recovered invoice, or booked appointment.',
     datePublished: '2026-11-24',
-    dateModified: '2026-11-24',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

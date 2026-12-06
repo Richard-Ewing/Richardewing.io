@@ -95,14 +95,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Truthful, deterministic release/update dates so Google trusts <lastmod> instead of ignoring uniform build timestamps.
     const DATES = {
+        dec05Tuned: new Date('2026-12-05T00:00:00Z'),
         wave5Golden: new Date('2026-11-29T00:00:00Z'),
         nov28Leadership: new Date('2026-11-28T00:00:00Z'),
         nov27Leadership: new Date('2026-11-27T00:00:00Z'),
-        wave34: new Date('2026-11-25T00:00:00Z'),
-        nov24Release: new Date('2026-11-24T00:00:00Z'),
-        newGoldenSample: new Date('2026-11-23T00:00:00Z'),
+        wave34: new Date('2026-12-05T00:00:00Z'),
+        nov24Release: new Date('2026-12-05T00:00:00Z'),
+        newGoldenSample: new Date('2026-12-05T00:00:00Z'),
         homepageFrozen: new Date('2026-10-06T00:00:00Z'),
-        hubsRefreshed: new Date('2026-11-29T00:00:00Z'),
+        hubsRefreshed: new Date('2026-12-05T00:00:00Z'),
         coreAdvisory: new Date('2026-10-28T00:00:00Z'),
         toolsSuite: new Date('2026-11-29T00:00:00Z'),
         combatSeo: new Date('2026-11-29T00:00:00Z'),
@@ -250,10 +251,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // === AUDIENCE FUNNEL ===
     add(`${baseUrl}/for-investors`, 'monthly', 0.9, DATES.hubsRefreshed);
     add(`${baseUrl}/for-boards`, 'monthly', 0.9, DATES.hubsRefreshed);
-    add(`${baseUrl}/for-ctos`, 'monthly', 0.9, DATES.coreAdvisory);
+    add(`${baseUrl}/for-ctos`, 'monthly', 0.9, DATES.hubsRefreshed);
     add(`${baseUrl}/for-cfos`, 'monthly', 0.9, DATES.hubsRefreshed);
-    add(`${baseUrl}/for-coos`, 'monthly', 0.9, DATES.coreAdvisory);
-    add(`${baseUrl}/for-general-counsels`, 'monthly', 0.9, DATES.coreAdvisory);
+    add(`${baseUrl}/for-coos`, 'monthly', 0.9, DATES.hubsRefreshed);
+    add(`${baseUrl}/for-general-counsels`, 'monthly', 0.9, DATES.hubsRefreshed);
 
     // === DECISIONS & BENCHMARKS ===
     add(`${baseUrl}/decisions/choosing-ai-development-platforms`, 'monthly', 0.85, DATES.reportsBenchmarks);
@@ -388,12 +389,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/compare/ai-pricing-newsletters-vs-sprint`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-mckinsey`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-bain`, 'weekly', 0.95, DATES.wave5Golden);
-    add(`${baseUrl}/compare/advisory-vs-big4`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/advisory-vs-big4`, 'weekly', 0.95, DATES.dec05Tuned);
     add(`${baseUrl}/compare/advisory-vs-gartner`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/advisory-vs-traditional-fractional-cto`, 'weekly', 0.95, DATES.wave5Golden);
-    add(`${baseUrl}/compare/ai-due-diligence-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/ai-due-diligence-alternatives`, 'weekly', 0.95, DATES.dec05Tuned);
     add(`${baseUrl}/compare/ai-pricing-consulting-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
     add(`${baseUrl}/compare/fractional-cpo-ai-governance-alternatives`, 'weekly', 0.95, DATES.wave5Golden);
+    add(`${baseUrl}/compare/ai-guardrails-platforms`, 'weekly', 0.9, DATES.dec05Tuned);
+    add(`${baseUrl}/compare/why-ai-feature-margins-turn-negative`, 'weekly', 0.9, DATES.dec05Tuned);
+    add(`${baseUrl}/compare/why-cfos-are-shutting-down-ai-pilots`, 'weekly', 0.9, DATES.dec05Tuned);
 
     // === DYNAMICALLY GENERATED PAGES ===
 

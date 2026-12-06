@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import VsSimonKucherClient from './VsSimonKucherClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Simon-Kucher&category=AI+Pricing+Comparison&readingTime=Updated+Dec+2026&ml=Fixed+Sprint&mv=%242%2C500+14-Day';
+
 export const metadata: Metadata = {
   title: 'Richard Ewing vs. Simon-Kucher',
   description:
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Compare fixed-fee 14-day operator sprints ($2,500) against multi-month global enterprise pricing engagements.',
     url: 'https://www.richardewing.io/compare/advisory-vs-simon-kucher',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. Simon-Kucher' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Richard Ewing vs. Simon-Kucher | Richard Ewing',
     description:
       'Compare fixed-fee 14-day operator sprints ($2,500) against multi-month global enterprise pricing engagements.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function AdvisoryVsSimonKucherPage() {
     description:
       'Simon-Kucher leads global multi-month pricing programs for large enterprises, typically requiring six-figure budgets. Richard Ewing delivers fixed-scope 14-day AI pricing and margin sprints for $2,500, built for mid-market CEOs and CFOs who need answers in two weeks.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

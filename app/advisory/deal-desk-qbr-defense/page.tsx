@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import DealDeskQbrClient from './DealDeskQbrClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Deal+Desk+%26+QBR+Margin+Defense&category=CFO+Playbook&readingTime=Updated+Dec+2026&ml=Sprint&mv=%242%2C500+Fixed';
+
 export const metadata: Metadata = {
   title: 'Deal Desk & Executive QBR Defense',
   description:
-    'Stop losing renewals and board reviews over vague AI slides. Defend custom enterprise pricing, discount approvals, and quarterly profit math with your CFO.',
+    'Stop losing renewals and board reviews over vague AI slides. Lock custom pricing, discount floors, and quarterly profit math.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/deal-desk-qbr-defense',
   },
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Replace vague AI adoption slides with unit profit proof before custom contracts get signed or budgets get cut at renewal.',
     url: 'https://www.richardewing.io/advisory/deal-desk-qbr-defense',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Deal Desk & Executive QBR Defense' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Deal Desk & Executive QBR Defense | Richard Ewing',
     description:
       'Replace vague AI adoption slides with unit profit proof before custom contracts get signed or budgets get cut at renewal.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function DealDeskQbrDefensePage() {
     description:
       'Deal desk and QBR defense replace vague AI adoption slides with unit profit proof before contracts get signed or budgets get cut. It connects custom sales discounts, vendor bills, and renewal cash into numbers finance leaders approve.',
     datePublished: '2026-11-24',
-    dateModified: '2026-11-24',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

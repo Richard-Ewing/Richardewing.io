@@ -98,6 +98,26 @@ export default function WhyCFOsShuttingDownPilotsPage() {
                     </div>
                 </div>
 
+                <div className="bg-white rounded-2xl border border-[rgba(0,0,0,0.08)] p-6 mb-8 shadow-sm">
+                    <h2 className="text-sm font-mono font-bold text-zinc-700 uppercase tracking-widest mb-4">
+                        CFO QBR Defense &amp; Advisory Comparisons
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Link href="/advisory/deal-desk-qbr-defense" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-amber-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Deal Desk &amp; QBR Margin Defense ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Install discount floors, written usage ceilings, and clean quarterly board margin proof.</p>
+                        </Link>
+                        <Link href="/compare/advisory-vs-rsm" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-amber-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Richard Ewing vs. RSM US ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Add internal executive meeting hours to national consulting quotes before signing an advisory letter.</p>
+                        </Link>
+                        <Link href="/compare/advisory-vs-gartner" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-amber-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Richard Ewing vs. Gartner ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Compare annual analyst seat renewals per shipped decision against pay-per-decision working sprints.</p>
+                        </Link>
+                    </div>
+                </div>
+
                 <AdvisoryCTA variant="compare" />
             </div>
         </main>

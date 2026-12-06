@@ -262,6 +262,126 @@ export default function ForCFOsPage() {
                                     Run 5-Point Dealbreaker Test &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/compare/ai-pricing-consulting-alternatives"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Pricing Alternatives Hub
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        AI Pricing Consulting Alternatives
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Compare Simon-Kucher, Monetizely, Pricing I/O, Gartner, and DIY newsletters against fixed 14-day and 21-day sprints.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Model Waiting-Week Cash Drag &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-simon-kucher"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Enterprise Pricing Comparison
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Richard Ewing vs. Simon-Kucher
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Match a $2,500 14-day operator pricing sprint against multi-quarter global pricing studies by company stage.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Compare Fit by Revenue &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-rsm"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Middle-Market Advisory
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Richard Ewing vs. RSM US AI Advisory
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Add internal executive meeting hours to national CPA consulting quotes before signing an advisory letter.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Check Loaded Cost Waterfall &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/pass-through-vs-credit-ai-pricing"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Margin Floor Model
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Pass-Through vs. Credit AI Pricing
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Test flat subscriptions, prepaid credit packs, and usage ceilings against your top heavy accounts in 60 seconds.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Run Margin Stress Check &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/pricing-when-ai-agents-buy"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Seat Shrinkage Defense
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Pricing When AI Agents Buy Software
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Protect recurring revenue when customer automation replaces fifty paid logins with a handful of automated workers.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Check Seat Shrinkage Risk &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/ai-pricing-newsletters-vs-sprint"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Read It vs. Ship It
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        AI Pricing Newsletters vs. 14-Day Fix
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Calculate the real weekly margin drain of debating benchmark articles instead of shipping a live price sheet.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Run Delay Burn Clock &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 

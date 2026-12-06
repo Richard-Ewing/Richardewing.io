@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import PeFirst100DaysClient from './PeFirst100DaysClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=PE+First+100+Days+IT+%26+AI+Plan&category=PE+Value+Creation&readingTime=Updated+Dec+2026&ml=Audit+Scope&mv=%2415%2C000+Fixed';
+
 export const metadata: Metadata = {
-  title: 'First 100 Days of PE AI Value Creation',
+  title: 'PE First 100 Days IT & AI Plan',
   description:
-    'Plain-English 100-day AI playbook for Private Equity Operating Partners and Board Directors. Separate real profit gains from expensive software shelfware.',
+    'Private equity 100-day IT and AI value creation plan: cut shelfware first, fix losing price tiers second, and verify 90-day cash.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/pe-first-100-days-ai',
   },
   openGraph: {
-    title: 'First 100 Days of AI Value Creation for PE Portfolios | Richard Ewing',
+    title: 'PE First 100 Days IT & AI Plan | Richard Ewing',
     description:
-      'Separate real profit gains from demo theater across your portfolio in the first 100 days after close.',
+      'Private equity 100-day IT and AI value creation plan: cut shelfware first, fix losing price tiers second, and verify 90-day cash.',
     url: 'https://www.richardewing.io/advisory/pe-first-100-days-ai',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'PE First 100 Days IT & AI Plan' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'First 100 Days of AI Value Creation for PE Portfolios | Richard Ewing',
+    title: 'PE First 100 Days IT & AI Plan | Richard Ewing',
     description:
-      'Separate real profit gains from demo theater across your portfolio in the first 100 days after close.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+      'Private equity 100-day IT and AI value creation plan: cut shelfware first, fix losing price tiers second, and verify 90-day cash.',
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function PeFirst100DaysAiPage() {
     description:
       'In the first 100 days after acquisition, Private Equity Operating Partners create real AI value by canceling unused software seats first, fixing unprofitable customer pricing second, and funding only workflows tied to hard 90-day cash returns.',
     datePublished: '2026-11-23',
-    dateModified: '2026-11-23',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

@@ -51,7 +51,7 @@ const VARIANTS = {
   },
   'industry': {
     headline: 'Need a sector-specific Product & AI P&L turnaround?',
-    body: "I run 7-day Product Economics Turnaround Sprints and PE M&A Due Diligence tailored to your industry's gross margin and scaling realities.",
+    body: "I run 14-day Product Economics Turnaround Sprints and PE M&A Due Diligence tailored to your industry's gross margin and scaling realities.",
     primaryLabel: 'View Advisory & Sprints',
     primaryHref: '/services',
     primaryPrice: '',
@@ -172,11 +172,11 @@ export default function AdvisoryCTA({ variant, termTitle, primaryHrefOverride, p
             <div className="p-4 rounded-xl bg-white border border-amber-200 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <h3 className="font-bold text-zinc-950 text-sm">7-Day Product P&amp;L Turnaround Sprint</h3>
+                  <h3 className="font-bold text-zinc-950 text-sm">14-Day Product P&amp;L Turnaround Sprint</h3>
                   <span className="text-xs font-mono font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">$2,500</span>
                 </div>
                 <p className="text-xs text-zinc-600 leading-relaxed mb-3">
-                  Hands-on 7-day forensic audit of your feature profitability, Zombie Feature carry cost, and AI unit economics.
+                  Hands-on 14-day forensic audit of your feature profitability, Zombie Feature carry cost, and AI unit economics.
                 </p>
               </div>
               <BuyRedirectButton href="/api/buy/insolvency_diagnostic?source=advisory-cta-compare" className="text-xs font-bold text-amber-900 hover:text-amber-950 uppercase tracking-wider inline-flex items-center gap-1 self-start text-left">
@@ -216,6 +216,32 @@ export default function AdvisoryCTA({ variant, termTitle, primaryHrefOverride, p
           </div>
         </div>
       )}
+
+      <div className="mt-6 pt-5 border-t border-zinc-200/80">
+        <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-700 mb-2.5">
+          Comparing Advisory Firms? Open Our Buyer Alternatives Hubs
+        </span>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            href="/compare/ai-due-diligence-alternatives"
+            className="text-xs font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 hover:border-zinc-900 transition-colors"
+          >
+            PE &amp; M&amp;A Diligence Alternatives ↗
+          </Link>
+          <Link
+            href="/compare/ai-pricing-consulting-alternatives"
+            className="text-xs font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 hover:border-zinc-900 transition-colors"
+          >
+            AI Pricing Consulting Alternatives ↗
+          </Link>
+          <Link
+            href="/compare/fractional-cpo-ai-governance-alternatives"
+            className="text-xs font-semibold text-zinc-900 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 hover:border-zinc-900 transition-colors"
+          >
+            Fractional CPO &amp; AI Audit Options ↗
+          </Link>
+        </div>
+      </div>
 
       <p className="mt-4 text-xs font-mono text-zinc-500 uppercase tracking-widest">
         Richard Ewing • Product &amp; AI Economist ($0 to $25M ARR • CS + Finance MBA)

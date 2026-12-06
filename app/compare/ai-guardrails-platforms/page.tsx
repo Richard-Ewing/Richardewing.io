@@ -5,19 +5,24 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 import FrameworkDiagnosticBridge, { ExecutiveDefinitionBlock } from '@/components/seo/FrameworkDiagnosticBridge';
 import { Shield, AlertTriangle, DollarSign, ArrowRight, Lock, Check, X } from 'lucide-react';
 
+const OG_IMAGE = 'https://www.richardewing.io/api/og?title=Top+AI+Guardrails+Platforms+%26+Tools&category=AI+Governance+2026';
+
 export const metadata: Metadata = {
-    title: 'Best AI Guardrails Tools Compared (2026)',
-    description: 'Compare top AI guardrails tools (Lakera, Guardrails AI, NeMo, Galileo, Exogram) on pricing, latency, and runtime controls before buying.',
+    title: 'Top AI Guardrails Platforms & Tools',
+    description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
     keywords: ['AI guardrails comparison', 'Lakera Guard review', 'Galileo AI pricing', 'Invariant Labs review', 'AI governance platform', 'best AI guardrails 2026', 'Lakera vs Galileo', 'AI agent security platform', 'AI guardrails pricing', 'NeMo Guardrails alternative', 'Zenity AI review', 'Endor Labs AI review', 'AI coding governance', 'runtime governance vs guardrails'],
     openGraph: {
-        title: 'Best AI Guardrails Tools Compared (2026) | Richard Ewing',
-        description: 'Compare top AI guardrails tools (Lakera, Guardrails AI, NeMo, Galileo, Exogram) on pricing, latency, and runtime controls before buying.',
+        title: 'Top AI Guardrails Platforms & Tools | Richard Ewing',
+        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+        url: 'https://www.richardewing.io/compare/ai-guardrails-platforms',
+        type: 'article',
+        images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Top AI Guardrails Platforms & Tools' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Best AI Guardrails Tools Compared (2026) | Richard Ewing',
-        description: 'Compare top AI guardrails tools (Lakera, Guardrails AI, NeMo, Galileo, Exogram) on pricing, latency, and runtime controls before buying.',
-        images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+        title: 'Top AI Guardrails Platforms & Tools | Richard Ewing',
+        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+        images: [OG_IMAGE],
     },
     alternates: { canonical: 'https://www.richardewing.io/compare/ai-guardrails-platforms' },
 };
@@ -90,8 +95,10 @@ export default function AIGuardrailsPlatformsPage() {
     const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: 'Enterprise AI Guardrails Comparison 2026',
-        description: 'Compare Lakera, Guardrails AI, NeMo, and Exogram platforms. Evaluate deterministic runtime execution controls against probabilistic prompt wrappers.',
+        headline: 'Top AI Guardrails Platforms & Tools (2026)',
+        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+        image: OG_IMAGE,
+        dateModified: '2026-12-05',
         url: 'https://www.richardewing.io/compare/ai-guardrails-platforms',
         author: {
             '@type': 'Person',
@@ -314,6 +321,27 @@ export default function AIGuardrailsPlatformsPage() {
                             description: "Calculate your Technical Insolvency Date or evaluate your AI Unit Economics Benchmark before deploying autonomous agentic workflows."
                         }}
                     />
+                </div>
+
+                {/* Commercial Governance & Audit Comparisons */}
+                <div className="bg-white rounded-2xl border border-[rgba(0,0,0,0.08)] p-6 mb-8 shadow-sm">
+                    <h2 className="text-sm font-mono font-bold text-zinc-700 uppercase tracking-widest mb-4">
+                        Comparing Governance Software Against Fixed-Fee Legal &amp; Spend Controls?
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Link href="/compare/advisory-vs-holistic-ai" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-violet-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Richard Ewing vs. Holistic AI ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Compare annual compliance registries against fixed 14-day customer spend caps and contract guardrails.</p>
+                        </Link>
+                        <Link href="/compare/advisory-vs-babl-ai" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-violet-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Richard Ewing vs. BABL AI ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Separate statutory hiring bias audits from immediate commercial AI refund and billing ceilings.</p>
+                        </Link>
+                        <Link href="/compare/fractional-cpo-ai-governance-alternatives" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-violet-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">All 8 Governance &amp; Audit Options ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Filter eight leadership, upskilling, and AI compliance options by bottleneck with a live spend curve.</p>
+                        </Link>
+                    </div>
                 </div>
 
                 {/* Hub Links */}

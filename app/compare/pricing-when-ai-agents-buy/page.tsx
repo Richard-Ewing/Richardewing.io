@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import AgentBuyersClient from './AgentBuyersClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Pricing+When+AI+Agents+Buy+Software&category=SaaS+Pricing+Check&readingTime=Updated+Dec+2026&ml=Sprint&mv=%242%2C500+Fixed';
+
 export const metadata: Metadata = {
   title: 'Pricing When AI Agents Buy Software',
   description:
-    'What happens to per-seat software revenue when one automated buyer replaces fifty human logins? Plain-English pricing rules to stop seat shrinkage.',
+    'Stop per-seat revenue drops when customers replace 50 logins with automated workflows. Run the 60-second seat shrinkage check.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/pricing-when-ai-agents-buy',
   },
   openGraph: {
     title: 'Pricing When AI Agents Buy Software | Richard Ewing',
     description:
-      'Protect recurring software revenue when customers consolidate fifty paid logins down to a handful of automated workers.',
+      'Stop per-seat revenue drops when customers replace 50 logins with automated workflows. Run the 60-second seat shrinkage check.',
     url: 'https://www.richardewing.io/compare/pricing-when-ai-agents-buy',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Pricing When AI Agents Buy Software' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Pricing When AI Agents Buy Software | Richard Ewing',
     description:
-      'Protect recurring software revenue when customers consolidate fifty paid logins down to a handful of automated workers.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+      'Stop per-seat revenue drops when customers replace 50 logins with automated workflows. Run the 60-second seat shrinkage check.',
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function PricingWhenAiAgentsBuyPage() {
     description:
       'When automated software replaces human logins, per-seat pricing shrinks vendor revenue even as delivery bills surge. Pairing a predictable platform fee with clear automated volume bands protects recurring profit during seat consolidation.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',
