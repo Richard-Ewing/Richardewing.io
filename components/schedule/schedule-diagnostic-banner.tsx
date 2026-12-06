@@ -571,6 +571,21 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Free 15-Min Scope Check',
     description: 'Pick a complimentary 15-minute scope slot below. Bring the architecture, pricing sheet, or engineering backlog bottleneck you were reviewing so we can confirm scope, timeline, and deliverables.',
   },
+  'pe-carve-out-tsa': {
+    title: 'PE Carve-Out & IT TSA Exit Clock Review',
+    badgeLabel: 'Carve-Out Separation Scope',
+    description: 'Pick a working session below. Bring your draft seller TSA monthly fee, exit deadline, and shared parent software list so we can eliminate extension penalty markups before closing.',
+  },
+  'fractional-vs-interim-cpo': {
+    title: 'Fractional CPO vs. Interim CPO & 14-Day Reset Fit',
+    badgeLabel: 'Executive Leadership Fit',
+    description: 'Pick a working session below. Bring your weekly leadership hours needed and any outside retainer quotes so we can separate true empty-seat coverage from a fixed $2,500 margin reset.',
+  },
+  'freemium-vs-trial-ai': {
+    title: 'Free-Trial AI Cost Bleed & Sales Discount Guardrail Review',
+    badgeLabel: 'Funnel Margin Defense',
+    description: 'Pick a working session below. Bring your monthly free signup volume, conversion rate, and sales rep discount averages so we can tighten trial ceilings and volume tiers in 14 days.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {

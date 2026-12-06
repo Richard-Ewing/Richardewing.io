@@ -219,6 +219,14 @@ export default function ForCOOsPage() {
                                 </div>
                                 <span className="text-xs font-mono font-bold text-blue-700">Compare Pricing Scope &rarr;</span>
                             </Link>
+                            <Link href="/compare/fractional-cpo-vs-interim-cpo" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Part-Time vs. Full-Time Bridge</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Fractional CPO vs. Interim CPO</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Compare part-time guidance, full-time crisis bridges, and fixed $2,500 resets with a live 3-lane cash check.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Compare All 3 Paths &rarr;</span>
+                            </Link>
                         </div>
                     </div>
 

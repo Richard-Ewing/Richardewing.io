@@ -293,6 +293,9 @@ Plain-English CFO, CEO, Board, and Private Equity decision guides paired with in
 - [AI Due Diligence Alternatives (2026)](https://www.richardewing.io/compare/ai-due-diligence-alternatives): Pillar alternatives hub comparing McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against fixed $15,000 14-day PE AI margin audits.
 - [AI Pricing Consulting Alternatives](https://www.richardewing.io/compare/ai-pricing-consulting-alternatives): Pillar alternatives hub comparing Simon-Kucher, Monetizely, Pricing I/O, Gartner, and pricing newsletters plus waiting-week margin leak cash drag.
 - [Fractional CPO & AI Audit Options](https://www.richardewing.io/compare/fractional-cpo-ai-governance-alternatives): Pillar alternatives hub filtering SVPG, Product Institute, Chameleon Collective, Fortium Partners, fractional CTOs, fractional PMs, Holistic AI, and BABL AI against fixed-cap sprints.
+- [PE Carve-Out & IT TSA Exit Plan](https://www.richardewing.io/advisory/pe-carve-out-tsa-exit-plan): Private equity carve-out playbook and live TSA extension penalty step-up calculator showing how shared directories and parent AI contracts trap exit timelines.
+- [Fractional CPO vs. Interim CPO (2026)](https://www.richardewing.io/compare/fractional-cpo-vs-interim-cpo): Side-by-side 3-lane cash and weekly hours comparison across part-time fractional CPO retainers, full-time interim CPO bridges, and fixed $2,500 14-day resets.
+- [Freemium vs. Free Trial AI Pricing](https://www.richardewing.io/compare/freemium-vs-free-trial-ai-pricing): Live monthly profit bridge modeling unpaid AI delivery bills and discretionary sales rep discounts against paid list revenue.
 
 ## Industry Specializations
 

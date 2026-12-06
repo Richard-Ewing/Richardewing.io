@@ -781,6 +781,27 @@ export default function AdvisoryPage() {
                 Price Freeze Risk ↗
               </span>
             </Link>
+
+            <Link
+              href="/advisory/pe-carve-out-tsa-exit-plan"
+              className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-6 hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--gold)] block mb-2">
+                  PILLAR 04 · CARVE-OUT TSA EXIT
+                </span>
+                <h3 className="font-serif text-xl text-[var(--ink)] mb-2">
+                  PE Carve-Out &amp; IT TSA Exit Plan
+                </h3>
+                <p className="text-[13px] text-[var(--muted)] leading-relaxed mb-4">
+                  Untangle parent directories and shared AI contracts before seller TSA extension
+                  markups drain post-close cash.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[var(--forest)]">
+                Model TSA Slip Cost ↗
+              </span>
+            </Link>
         </div>
 
         <div className="mt-6 bg-[var(--paper2)] border border-[var(--line)] rounded-xl p-6 space-y-4">
@@ -836,6 +857,8 @@ export default function AdvisoryPage() {
             <Link href="/compare/advisory-vs-traditional-fractional-cto" className="hover:underline">vs. Fractional CTOs ↗</Link>
             <Link href="/compare/pricing-when-ai-agents-buy" className="hover:underline">Agent Buyers Pricing ↗</Link>
             <Link href="/compare/fractional-cpo-vs-vp-product" className="hover:underline">Fractional CPO vs. VP ↗</Link>
+            <Link href="/compare/fractional-cpo-vs-interim-cpo" className="hover:underline">Fractional vs. Interim CPO ↗</Link>
+            <Link href="/compare/freemium-vs-free-trial-ai-pricing" className="hover:underline">Freemium vs. Trial AI ↗</Link>
           </div>
         </div>
       </section>

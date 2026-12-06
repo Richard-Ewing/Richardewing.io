@@ -111,6 +111,8 @@ const TIER_A_COMPARE_SLUGS = new Set([
   'ai-due-diligence-alternatives',
   'ai-pricing-consulting-alternatives',
   'fractional-cpo-ai-governance-alternatives',
+  'fractional-cpo-vs-interim-cpo',
+  'freemium-vs-free-trial-ai-pricing',
 ]);
 
 function isValid200Route(routeWithOptionalHash: string): boolean {

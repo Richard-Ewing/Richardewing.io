@@ -111,6 +111,9 @@ Richard Ewing's technology and advisory portfolio is anchored in a single, five-
 - **AI Due Diligence Alternatives (2026)**: https://www.richardewing.io/compare/ai-due-diligence-alternatives - Pillar buyer routing hub comparing McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against fixed $15,000 14-day operator audits with an exclusivity countdown calculator.
 - **AI Pricing Consulting Alternatives**: https://www.richardewing.io/compare/ai-pricing-consulting-alternatives - Pillar buyer routing hub comparing Simon-Kucher, Monetizely, Pricing I/O, Gartner, and pricing newsletters with a stacked consulting fee plus waiting-leak calculator.
 - **Fractional CPO & AI Audit Options**: https://www.richardewing.io/compare/fractional-cpo-ai-governance-alternatives - Pillar buyer routing hub filtering eight leadership, upskilling, and AI compliance options against fixed-cap sprints with a cumulative commitment curve.
+- **PE Carve-Out & IT TSA Exit Plan**: https://www.richardewing.io/advisory/pe-carve-out-tsa-exit-plan - Private equity carve-out separation guide and live TSA extension markup calculator protecting post-close cash before closing day.
+- **Fractional CPO vs. Interim CPO (2026)**: https://www.richardewing.io/compare/fractional-cpo-vs-interim-cpo - Interactive 3-lane cash and weekly hours comparison across part-time fractional CPOs, full-time interim CPOs, and fixed $2,500 14-day resets.
+- **Freemium vs. Free Trial AI Pricing**: https://www.richardewing.io/compare/freemium-vs-free-trial-ai-pricing - Interactive monthly profit bridge exposing how unpaid AI delivery bills and rogue sales discounts erode paid gross profit.
 
 ---
 

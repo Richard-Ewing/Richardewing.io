@@ -432,6 +432,9 @@ export default function AiPricingAlternativesClient({ faqs }: { faqs: FaqEntry[]
               <Link href="/compare/pricing-when-ai-agents-buy" className="hover:underline">
                 When Automated Buyers Shrink Seats ↗
               </Link>
+              <Link href="/compare/freemium-vs-free-trial-ai-pricing" className="hover:underline">
+                Freemium vs. Free Trial AI Bleed ↗
+              </Link>
             </div>
           </div>
         </section>

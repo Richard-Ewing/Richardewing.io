@@ -434,6 +434,9 @@ export default function PeDiligenceAlternativesClient({ faqs }: { faqs: FaqEntry
               <Link href="/advisory/ai-red-teaming-ma-dealbreakers" className="hover:underline">
                 M&amp;A Dealbreakers Check ↗
               </Link>
+              <Link href="/advisory/pe-carve-out-tsa-exit-plan" className="hover:underline">
+                PE Carve-Out &amp; TSA Exit Plan ↗
+              </Link>
             </div>
           </div>
         </section>

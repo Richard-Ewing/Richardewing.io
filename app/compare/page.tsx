@@ -38,6 +38,20 @@ const curattedComparisons = [
         color: 'amber'
     },
     {
+        title: 'Fractional CPO vs. Interim CPO (Live 3-Lane Cash Check)',
+        subtitle: 'Part-Time Retainer vs. Full-Time Chair vs. 14-Day Sprint',
+        description: 'Compare weekly executive hours needed and multi-month retainer quotes against a fixed $2,500 14-day backlog and pricing reset.',
+        href: '/compare/fractional-cpo-vs-interim-cpo',
+        color: 'amber'
+    },
+    {
+        title: 'Freemium vs. Free Trial AI Pricing (Funnel Bleed Check)',
+        subtitle: 'Unpaid AI Delivery Bills & Discretionary Sales Discounts',
+        description: 'Plug in monthly free signups, conversion rate, per-user AI bills, and rep discounts to see your true net monthly profit.',
+        href: '/compare/freemium-vs-free-trial-ai-pricing',
+        color: 'emerald'
+    },
+    {
         title: 'Pass-Through vs. Credit AI Pricing (Interactive Profit Check)',
         subtitle: 'AI Monetization & Heavy-User Margin Defense',
         description: 'Plain-English CFO advice comparing flat seats, prepaid credits, and pass-through billing with a live 60-second margin check.',

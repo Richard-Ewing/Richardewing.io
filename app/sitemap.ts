@@ -95,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Truthful, deterministic release/update dates so Google trusts <lastmod> instead of ignoring uniform build timestamps.
     const DATES = {
+        dec06Wave6: new Date('2026-12-06T00:00:00Z'),
         dec05Tuned: new Date('2026-12-05T00:00:00Z'),
         wave5Golden: new Date('2026-11-29T00:00:00Z'),
         nov28Leadership: new Date('2026-11-28T00:00:00Z'),
@@ -398,6 +399,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/compare/ai-guardrails-platforms`, 'weekly', 0.9, DATES.dec05Tuned);
     add(`${baseUrl}/compare/why-ai-feature-margins-turn-negative`, 'weekly', 0.9, DATES.dec05Tuned);
     add(`${baseUrl}/compare/why-cfos-are-shutting-down-ai-pilots`, 'weekly', 0.9, DATES.dec05Tuned);
+    add(`${baseUrl}/advisory/pe-carve-out-tsa-exit-plan`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/compare/fractional-cpo-vs-interim-cpo`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/compare/freemium-vs-free-trial-ai-pricing`, 'weekly', 0.95, DATES.dec06Wave6);
 
     // === DYNAMICALLY GENERATED PAGES ===
 
