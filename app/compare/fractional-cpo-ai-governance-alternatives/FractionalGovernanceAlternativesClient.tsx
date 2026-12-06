@@ -477,6 +477,9 @@ export default function FractionalGovernanceAlternativesClient({ faqs }: { faqs:
               <Link href="/compare/fractional-cpo-vs-vp-product" className="hover:underline">
                 Fractional CPO vs. VP of Product ↗
               </Link>
+              <Link href="/compare/fractional-cpo-vs-interim-cpo" className="hover:underline">
+                Fractional CPO vs. Interim CPO ↗
+              </Link>
               <Link href="/advisory/platform-migration-without-freezing-roadmap" className="hover:underline">
                 Platform Migration Without Freeze ↗
               </Link>

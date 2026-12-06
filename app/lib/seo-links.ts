@@ -83,6 +83,8 @@ export const allSeoLinks: SeoLink[] = [
     { slug: "ai-due-diligence-alternatives", title: "PE and AI Due Diligence Alternatives", type: "comparison" },
     { slug: "ai-pricing-consulting-alternatives", title: "AI Pricing Consulting Alternatives", type: "comparison" },
     { slug: "fractional-cpo-ai-governance-alternatives", title: "Fractional CPO and AI Audit Options", type: "comparison" },
+    { slug: "fractional-cpo-vs-interim-cpo", title: "Fractional CPO vs. Interim CPO", type: "comparison" },
+    { slug: "freemium-vs-free-trial-ai-pricing", title: "Freemium vs. Free Trial AI Pricing", type: "comparison" },
 
     // === WAVE 1-5 ADVISORY FIELD PLAYBOOKS ===
     { slug: "pe-first-100-days-ai", title: "PE First 100 Days IT and AI Plan", type: "advisory" },
@@ -90,6 +92,7 @@ export const allSeoLinks: SeoLink[] = [
     { slug: "deal-desk-qbr-defense", title: "Deal Desk and Executive QBR Defense", type: "advisory" },
     { slug: "sell-side-technical-due-diligence", title: "Sell-Side Software Due Diligence", type: "advisory" },
     { slug: "platform-migration-without-freezing-roadmap", title: "Platform Migration Without Freezing Roadmap", type: "advisory" },
+    { slug: "pe-carve-out-tsa-exit-plan", title: "PE Carve-Out and IT TSA Exit Plan", type: "advisory" },
 
     // === REMEDIATED ORPHANED BLOG POSTS ===
     { slug: "microservices-cost-truth", title: "Microservices Cost Truth", type: "blog" },

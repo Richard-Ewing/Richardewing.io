@@ -193,6 +193,26 @@ export default function ForInvestorsPage() {
                             </Link>
 
                             <Link
+                                href="/advisory/pe-carve-out-tsa-exit-plan"
+                                className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-cyan-900 uppercase tracking-widest block mb-2">
+                                        Carve-Out Separation
+                                    </span>
+                                    <h3 className="text-lg font-grotesk font-bold text-zinc-950 group-hover:text-cyan-900 mb-2">
+                                        PE Carve-Out &amp; IT TSA Exit Plan
+                                    </h3>
+                                    <p className="text-sm text-zinc-900 leading-relaxed mb-4">
+                                        Model seller TSA extension markups and decouple parent software and AI contracts before Day One locks.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-cyan-900 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Calculate TSA Slip Bleed &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
                                 href="/compare/advisory-vs-crosslake"
                                 className="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 hover:border-cyan-500/40 hover:bg-cyan-500/10 transition-colors p-6 flex flex-col justify-between group"
                             >

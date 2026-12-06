@@ -382,6 +382,26 @@ export default function ForCFOsPage() {
                                     Run Delay Burn Clock &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/compare/freemium-vs-free-trial-ai-pricing"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Free-Tier &amp; Discount Bleed
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Freemium vs. Free Trial AI Pricing
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Calculate how unpaid AI usage bills and rogue sales rep discounts squeeze monthly paid gross profit.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Run Funnel Bleed Check &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 
