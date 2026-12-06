@@ -437,6 +437,9 @@ export default function PeDiligenceAlternativesClient({ faqs }: { faqs: FaqEntry
               <Link href="/advisory/pe-carve-out-tsa-exit-plan" className="hover:underline">
                 PE Carve-Out &amp; TSA Exit Plan ↗
               </Link>
+              <Link href="/advisory/technical-due-diligence-checklist" className="hover:underline">
+                Pre-LOI Technical Diligence Checklist ↗
+              </Link>
             </div>
           </div>
         </section>

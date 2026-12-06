@@ -802,6 +802,69 @@ export default function AdvisoryPage() {
                 Model TSA Slip Cost ↗
               </span>
             </Link>
+
+            <Link
+              href="/advisory/technical-due-diligence-checklist"
+              className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-6 hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--gold)] block mb-2">
+                  PILLAR 04 · PRE-LOI TRIAGE
+                </span>
+                <h3 className="font-serif text-xl text-[var(--ink)] mb-2">
+                  PE Technical Due Diligence Checklist
+                </h3>
+                <p className="text-[13px] text-[var(--muted)] leading-relaxed mb-4">
+                  Skip 85-box IT trivia before exclusivity locks and score the 6 software red flags
+                  that actually move buyout price.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[var(--forest)]">
+                Score 6 Deal Red Flags ↗
+              </span>
+            </Link>
+
+            <Link
+              href="/advisory/product-operating-model-diagnostic"
+              className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-6 hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--gold)] block mb-2">
+                  PILLAR 02 · OPERATING MODEL
+                </span>
+                <h3 className="font-serif text-xl text-[var(--ink)] mb-2">
+                  Product Operating Model Diagnostic
+                </h3>
+                <p className="text-[13px] text-[var(--muted)] leading-relaxed mb-4">
+                  See how much quarterly R&amp;D payroll disappears into bug rework and unpriced AI
+                  prototypes before hiring coaches.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[var(--forest)]">
+                Audit Payroll Split ↗
+              </span>
+            </Link>
+
+            <Link
+              href="/advisory/ai-hiring-bias-eu-ai-act-readiness"
+              className="bg-[#faf8f2] border border-[var(--line)] rounded-xl p-6 hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--gold)] block mb-2">
+                  PILLAR 03 · HUMAN STOP-BUTTONS
+                </span>
+                <h3 className="font-serif text-xl text-[var(--ink)] mb-2">
+                  AI Hiring &amp; EU AI Act Readiness Check
+                </h3>
+                <p className="text-[13px] text-[var(--muted)] leading-relaxed mb-4">
+                  Cut shadow department tools and wire mandatory human sign-off gates before paying
+                  statutory bias certifiers.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[var(--forest)]">
+                Check Ungated Workflows ↗
+              </span>
+            </Link>
         </div>
 
         <div className="mt-6 bg-[var(--paper2)] border border-[var(--line)] rounded-xl p-6 space-y-4">
@@ -859,6 +922,8 @@ export default function AdvisoryPage() {
             <Link href="/compare/fractional-cpo-vs-vp-product" className="hover:underline">Fractional CPO vs. VP ↗</Link>
             <Link href="/compare/fractional-cpo-vs-interim-cpo" className="hover:underline">Fractional vs. Interim CPO ↗</Link>
             <Link href="/compare/freemium-vs-free-trial-ai-pricing" className="hover:underline">Freemium vs. Trial AI ↗</Link>
+            <Link href="/compare/seat-expansion-vs-usage-tier-expansion" className="hover:underline">Seat vs. Usage Expansion ↗</Link>
+            <Link href="/compare/ai-company-pricing-teardowns" className="hover:underline">AI Pricing Teardowns ↗</Link>
           </div>
         </div>
       </section>

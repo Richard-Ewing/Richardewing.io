@@ -227,6 +227,14 @@ export default function ForCOOsPage() {
                                 </div>
                                 <span className="text-xs font-mono font-bold text-blue-700">Compare All 3 Paths &rarr;</span>
                             </Link>
+                            <Link href="/advisory/product-operating-model-diagnostic" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">R&amp;D Payroll Split</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Product Operating Model Diagnostic</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Measure how much quarterly product payroll disappears into bug rework and unpriced AI prototypes.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Audit Payroll Split &rarr;</span>
+                            </Link>
                         </div>
                     </div>
 

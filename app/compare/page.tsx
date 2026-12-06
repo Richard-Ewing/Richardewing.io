@@ -52,6 +52,20 @@ const curattedComparisons = [
         color: 'emerald'
     },
     {
+        title: 'Seat vs. Usage Tier Expansion (Year-2 Renewal Check)',
+        subtitle: 'Per-Seat Contraction vs. Hybrid Platform & Volume Bands',
+        description: 'Model how AI-driven customer seat reductions shrink pure seat renewals while hybrid usage tiers protect annual gross profit.',
+        href: '/compare/seat-expansion-vs-usage-tier-expansion',
+        color: 'emerald'
+    },
+    {
+        title: 'AI Company Pricing Teardowns (4-Archetype Stress Test)',
+        subtitle: 'Typical Accounts vs. Top-10% Heavy-User Profit Split',
+        description: 'Stress-test flat add-ons, hybrid bands, credit pools, and pay-per-job pricing using your own median and heavy-user AI bills.',
+        href: '/compare/ai-company-pricing-teardowns',
+        color: 'emerald'
+    },
+    {
         title: 'Pass-Through vs. Credit AI Pricing (Interactive Profit Check)',
         subtitle: 'AI Monetization & Heavy-User Margin Defense',
         description: 'Plain-English CFO advice comparing flat seats, prepaid credits, and pass-through billing with a live 60-second margin check.',

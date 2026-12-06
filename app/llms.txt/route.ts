@@ -296,6 +296,11 @@ Plain-English CFO, CEO, Board, and Private Equity decision guides paired with in
 - [PE Carve-Out & IT TSA Exit Plan](https://www.richardewing.io/advisory/pe-carve-out-tsa-exit-plan): Private equity carve-out playbook and live TSA extension penalty step-up calculator showing how shared directories and parent AI contracts trap exit timelines.
 - [Fractional CPO vs. Interim CPO (2026)](https://www.richardewing.io/compare/fractional-cpo-vs-interim-cpo): Side-by-side 3-lane cash and weekly hours comparison across part-time fractional CPO retainers, full-time interim CPO bridges, and fixed $2,500 14-day resets.
 - [Freemium vs. Free Trial AI Pricing](https://www.richardewing.io/compare/freemium-vs-free-trial-ai-pricing): Live monthly profit bridge modeling unpaid AI delivery bills and discretionary sales rep discounts against paid list revenue.
+- [PE Technical Due Diligence Checklist](https://www.richardewing.io/advisory/technical-due-diligence-checklist): Interactive 6-gate pre-LOI dealbreaker scorer showing private equity deal teams which AI margin, custom-branch, and key-person traps change buyout price before exclusivity locks.
+- [Product Operating Model Diagnostic](https://www.richardewing.io/advisory/product-operating-model-diagnostic): Live quarterly R&D payroll allocation calculator exposing how maintenance drag and unpriced AI prototypes crowd out revenue work.
+- [AI Hiring & EU AI Act Readiness Check](https://www.richardewing.io/advisory/ai-hiring-bias-eu-ai-act-readiness): Operational pre-audit scope check separating statutory legal certifications from shadow-tool cleanup and mandatory human stop-buttons across hiring and EU workflows.
+- [Seat vs. Usage Tier Expansion (2026)](https://www.richardewing.io/compare/seat-expansion-vs-usage-tier-expansion): Live Year-2 renewal gross profit comparator modeling pure per-seat contraction against hybrid platform-plus-usage tier growth.
+- [AI Company Pricing Teardowns (2026)](https://www.richardewing.io/compare/ai-company-pricing-teardowns): Live 4-archetype heavy-user profit stress test exposing why copying public AI pricing pages without heavy-user ceilings breaks software gross margin.
 
 ## Industry Specializations
 

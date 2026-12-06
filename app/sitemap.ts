@@ -402,6 +402,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`${baseUrl}/advisory/pe-carve-out-tsa-exit-plan`, 'weekly', 0.95, DATES.dec06Wave6);
     add(`${baseUrl}/compare/fractional-cpo-vs-interim-cpo`, 'weekly', 0.95, DATES.dec06Wave6);
     add(`${baseUrl}/compare/freemium-vs-free-trial-ai-pricing`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/advisory/technical-due-diligence-checklist`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/advisory/product-operating-model-diagnostic`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/advisory/ai-hiring-bias-eu-ai-act-readiness`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/compare/seat-expansion-vs-usage-tier-expansion`, 'weekly', 0.95, DATES.dec06Wave6);
+    add(`${baseUrl}/compare/ai-company-pricing-teardowns`, 'weekly', 0.95, DATES.dec06Wave6);
 
     // === DYNAMICALLY GENERATED PAGES ===
 

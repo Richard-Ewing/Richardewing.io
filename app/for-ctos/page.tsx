@@ -182,6 +182,14 @@ export default function ForCTOsPage() {
                                 </div>
                                 <span className="text-xs font-mono font-bold text-rose-700">Check Year-1 Hiring Cost &rarr;</span>
                             </Link>
+                            <Link href="/advisory/product-operating-model-diagnostic" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Prototype vs. Production</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Product Operating Model Diagnostic</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Quantify engineering hours trapped in rework and unpriced AI demos before adding headcount or coaches.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Run Payroll Split Check &rarr;</span>
+                            </Link>
                         </div>
                     </div>
 

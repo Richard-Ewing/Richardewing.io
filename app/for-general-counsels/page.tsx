@@ -211,6 +211,14 @@ export default function ForGeneralCounselsPage() {
                                 </div>
                                 <span className="text-xs font-mono font-bold text-slate-800">Model Overrun Cone &rarr;</span>
                             </Link>
+                            <Link href="/advisory/ai-hiring-bias-eu-ai-act-readiness" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-slate-700 uppercase tracking-widest block mb-1">Hiring &amp; EU AI Act Scope</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">AI Hiring &amp; EU AI Act Readiness Check</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Separate statutory bias certifications from cutting shadow tools and installing human stop-buttons first.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-slate-800">Check Ungated Workflows &rarr;</span>
+                            </Link>
                         </div>
                     </div>
 

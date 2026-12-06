@@ -114,6 +114,11 @@ Richard Ewing's technology and advisory portfolio is anchored in a single, five-
 - **PE Carve-Out & IT TSA Exit Plan**: https://www.richardewing.io/advisory/pe-carve-out-tsa-exit-plan - Private equity carve-out separation guide and live TSA extension markup calculator protecting post-close cash before closing day.
 - **Fractional CPO vs. Interim CPO (2026)**: https://www.richardewing.io/compare/fractional-cpo-vs-interim-cpo - Interactive 3-lane cash and weekly hours comparison across part-time fractional CPOs, full-time interim CPOs, and fixed $2,500 14-day resets.
 - **Freemium vs. Free Trial AI Pricing**: https://www.richardewing.io/compare/freemium-vs-free-trial-ai-pricing - Interactive monthly profit bridge exposing how unpaid AI delivery bills and rogue sales discounts erode paid gross profit.
+- **PE Technical Due Diligence Checklist**: https://www.richardewing.io/advisory/technical-due-diligence-checklist - Interactive 6-gate pre-LOI dealbreaker scorer quantifying purchase-price risk from uncapped AI contracts, key-person locks, and custom customer branches.
+- **Product Operating Model Diagnostic**: https://www.richardewing.io/advisory/product-operating-model-diagnostic - Live quarterly R&D payroll split calculator exposing maintenance drag and unpriced AI prototype waste before hiring multi-quarter coaches.
+- **AI Hiring & EU AI Act Readiness Check**: https://www.richardewing.io/advisory/ai-hiring-bias-eu-ai-act-readiness - Operational pre-audit workflow check separating statutory legal certification from cutting shadow tools and installing human sign-off gates.
+- **Seat vs. Usage Tier Expansion (2026)**: https://www.richardewing.io/compare/seat-expansion-vs-usage-tier-expansion - Live 3-column Year-2 renewal comparator showing why pure per-seat billing shrinks when AI reduces customer seats and how hybrid usage bands restore expansion.
+- **AI Company Pricing Teardowns (2026)**: https://www.richardewing.io/compare/ai-company-pricing-teardowns - Live 4-archetype median vs. top-10% heavy-user stress test showing why copying public vendor price stickers without overage protection puts power accounts underwater.
 
 ---
 
