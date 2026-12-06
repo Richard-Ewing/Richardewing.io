@@ -130,6 +130,126 @@ export default function ForBoardsPage() {
                                     Run 5-Point Dealbreaker Test &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/compare/ai-due-diligence-alternatives"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Six-Firm Diligence Hub
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        PE &amp; AI Due Diligence Alternatives
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Compare McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against a $15,000 fixed 14-day audit.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Compare All Six Firms &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/advisory/pe-first-100-days-ai"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Post-Close Execution
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        PE First 100 Days IT &amp; AI Plan
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Cut unused software seats first, repair losing pricing tiers second, and demand 90-day cash returns.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Open 100-Day Plan &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-mckinsey"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Strategy Firm Comparison
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        Richard Ewing vs. McKinsey Diligence
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Compare global strategy timelines and capital outlays against direct 14-day operator margin audits.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Compare Speed &amp; Capital &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-bain"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Commercial DD Bridge
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        Richard Ewing vs. Bain Tech Advisory
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Pair market-share studies with a live gross profit waterfall catching unpriced AI and custom build drag.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Inspect Gross Profit Bridge &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-crosslake"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Buyout Data Rooms
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        Richard Ewing vs. Crosslake PE Audit
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Separate fast pre-LOI operator margin checks from multi-specialist post-LOI confirmation sweeps.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Match Scope to Deal Size &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/advisory-vs-ringstone"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        85-Area Sweep vs. Margin Check
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        Richard Ewing vs. RingStone PE Audit
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Know when an 85-area IT checklist is required and when to verify AI unit profit first in 14 days.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Compare RingStone Fit &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 

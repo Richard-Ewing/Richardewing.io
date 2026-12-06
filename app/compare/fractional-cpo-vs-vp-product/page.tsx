@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import FractionalVsVpClient from './FractionalVsVpClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Fractional+CPO+vs.+Full-Time+VP&category=Executive+Hiring+Math&readingTime=Updated+Dec+2026&ml=Year-1+Cash&mv=Live+Estimator';
+
 export const metadata: Metadata = {
   title: 'Fractional CPO vs. Full-Time VP',
   description:
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Compare true first-year cash outlay, recruiting fees, and months lost before making your next senior product hire.',
     url: 'https://www.richardewing.io/compare/fractional-cpo-vs-vp-product',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Fractional CPO vs. Full-Time VP' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fractional CPO vs. Full-Time VP | Richard Ewing',
     description:
       'Compare true first-year cash outlay, recruiting fees, and months lost before making your next senior product hire.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function FractionalCpoVsVpProductPage() {
     description:
       'A full-time VP of Product costs over $350,000 in Year 1 and takes five months to recruit. A fractional CPO steps in within days at $10,000 per month to fix product operations and prepare the seat before you commit permanent payroll.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

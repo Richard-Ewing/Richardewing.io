@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import VsCrosslakeClient from './VsCrosslakeClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Crosslake&category=PE+Diligence+Comparison&readingTime=Updated+Dec+2026&ml=Fixed+Audit&mv=%2415%2C000+14-Day';
+
 export const metadata: Metadata = {
   title: 'Richard Ewing vs. Crosslake PE Audit',
   description:
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Compare fast 14-day $15,000 fixed PE diligence against institutional multi-squad diligence engagements.',
     url: 'https://www.richardewing.io/compare/advisory-vs-crosslake',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Richard Ewing vs. Crosslake PE Audit' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Richard Ewing vs. Crosslake PE Audit | Richard Ewing',
     description:
       'Compare fast 14-day $15,000 fixed PE diligence against institutional multi-squad diligence engagements.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function AdvisoryVsCrosslakePage() {
     description:
       'Crosslake serves large institutional buyouts with multi-specialist diligence teams and six-figure scopes. Richard Ewing delivers $15,000 fixed-fee 14-day PE diligence focused on software profit margins, AI spend traps, and 100-day product execution.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

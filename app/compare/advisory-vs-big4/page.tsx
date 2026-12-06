@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import VsBig4Client from './VsBig4Client';
 
 const OG_IMAGE =
-  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Big-4+Audits&category=Audit+Scope+Comparison&readingTime=Updated+Nov+2026&ml=Price+Ceiling&mv=%240+Hourly+Overrun';
+  'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Big-4+Audits&category=Audit+Scope+Comparison&readingTime=Updated+Dec+2026&ml=Price+Ceiling&mv=%240+Hourly+Overrun';
 
 export const metadata: Metadata = {
   title: 'Richard Ewing vs. Big-4 Tech Audits',
   description:
-    'Updated November 2026 comparison between Big-4 time-and-materials tech audits and Richard Ewing fixed-fee 14-to-21-day product profit and diligence audits.',
+    'Compare open-ended hourly Big-4 IT and PE diligence audits against a capped $15,000 14-day operator audit. Live overrun check.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-big4',
   },
@@ -55,7 +55,7 @@ export default function AdvisoryVsBig4Page() {
     description:
       'Big-4 firms handle statutory audits, tax opinions, SOC 2 attestation, and global ERP rollouts. Richard Ewing delivers zero-overrun fixed-fee 14-to-21-day product margin and backlog audits ($7,500 to $15,000).',
     datePublished: '2026-07-15',
-    dateModified: '2026-11-29',
+    dateModified: '2026-12-05',
     image: OG_IMAGE,
     author: {
       '@type': 'Person',

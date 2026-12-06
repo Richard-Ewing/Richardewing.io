@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import MigrationRoadmapClient from './MigrationRoadmapClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Platform+Migration+Without+Freeze&category=CTO+Playbook&readingTime=Updated+Dec+2026&ml=Sprint&mv=14+Days+Fixed';
+
 export const metadata: Metadata = {
   title: 'Platform Migration Without Freeze',
   description:
-    'How to replace aging software systems in quarters without halting customer releases, losing enterprise renewals, or burning a full year of payroll.',
+    'Replace aging software systems in quarterly slices without halting customer releases, losing renewals, or burning a year of payroll.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/platform-migration-without-freezing-roadmap',
   },
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Keep shipping customer features while swapping out old back-office software in safe parallel slices.',
     url: 'https://www.richardewing.io/advisory/platform-migration-without-freezing-roadmap',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Platform Migration Without Freeze' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Platform Migration Without Freeze | Richard Ewing',
     description:
       'Keep shipping customer features while swapping out old back-office software in safe parallel slices.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function PlatformMigrationWithoutFreezingRoadmapPage() {
     description:
       'Replacing an aging software platform without freezing your roadmap moves one workflow slice at a time while new customer features keep shipping. Parallel cutover avoids nine-month sales droughts and risky single-weekend launches.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

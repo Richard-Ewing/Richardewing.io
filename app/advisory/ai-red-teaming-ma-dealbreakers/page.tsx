@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import MaRedTeamingClient from './MaRedTeamingClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=AI+Red-Team+%26+M%26A+Dealbreakers&category=PE+%26+Legal+Triage&readingTime=Updated+Dec+2026&ml=Audit&mv=%2415%2C000+Fixed';
+
 export const metadata: Metadata = {
   title: 'AI Red-Team Tests & M&A Dealbreakers',
   description:
-    'Pre-close AI stress-testing for buyers and General Counsel. Catch hidden data leaks, unapproved refund authority, and runaway vendor bills before closing.',
+    'Pre-close AI stress-testing for deal teams and General Counsel. Catch hidden data leaks, refund exposure, and vendor spikes early.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/ai-red-teaming-ma-dealbreakers',
   },
   openGraph: {
     title: 'AI Red-Team Tests & M&A Dealbreakers | Richard Ewing',
     description:
-      'Pre-close AI stress-testing for buyers and General Counsel. Catch hidden data leaks, unapproved refund authority, and runaway vendor bills before closing.',
+      'Pre-close AI stress-testing for deal teams and General Counsel. Catch hidden data leaks, refund exposure, and vendor spikes early.',
     url: 'https://www.richardewing.io/advisory/ai-red-teaming-ma-dealbreakers',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'AI Red-Team Tests & M&A Dealbreakers' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Red-Team Tests & M&A Dealbreakers | Richard Ewing',
     description:
-      'Pre-close AI stress-testing for buyers and General Counsel. Catch hidden data leaks, unapproved refund authority, and runaway vendor bills before closing.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+      'Pre-close AI stress-testing for deal teams and General Counsel. Catch hidden data leaks, refund exposure, and vendor spikes early.',
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function MaRedTeamingPage() {
     description:
       "Pre-close AI stress-testing (red-teaming) tries to break a target company's automated software before an acquisition closes. It uncovers unapproved data sharing, missing human approval gates, and runaway vendor bills that lower purchase price or kill deals.",
     datePublished: '2026-11-24',
-    dateModified: '2026-11-24',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

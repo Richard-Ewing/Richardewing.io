@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import FractionalVsSprintClient from './FractionalVsSprintClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Fractional+CPO+vs.+14-Day+Sprint&category=Executive+Hiring+Fit&readingTime=Updated+Dec+2026&ml=Fixed+Cap&mv=%242%2C500+Sprint';
+
 export const metadata: Metadata = {
   title: 'Fractional CPO vs. Fixed Advisory Sprint',
   description:
-    'Should you hire a full-time VP of Product, a fractional CPO retainer, or a 14-day fixed advisory sprint? Plain-English advice on cost, speed, and fit.',
+    'Compare a full-time VP of Product, fractional CPO retainer, and $2,500 14-day fixed sprint on cost, speed, and hiring fit.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/fractional-cpo-vs-advisory-sprint',
   },
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Compare real 12-week cash outlay and decisions shipped across a full-time VP search, a fractional retainer, and a 14-day fixed sprint.',
     url: 'https://www.richardewing.io/compare/fractional-cpo-vs-advisory-sprint',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Fractional CPO vs. Fixed Advisory Sprint' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fractional CPO vs. Fixed Advisory Sprint | Richard Ewing',
     description:
       'Compare real 12-week cash outlay and decisions shipped across a full-time VP search, a fractional retainer, and a 14-day fixed sprint.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function FractionalCpoVsAdvisorySprintPage() {
     description:
       'A fractional CPO fits companies needing ongoing weekly team leadership for 6 to 12 months at $10,000 to $18,000 per month. A fixed-scope 14-day advisory sprint fits CEOs who need broken pricing, bloated backlogs, or board math fixed in two weeks for $2,500.',
     datePublished: '2026-11-23',
-    dateModified: '2026-11-23',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

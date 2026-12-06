@@ -79,6 +79,26 @@ export default function WhyAIFeatureMarginsTurnNegativePage() {
                     </p>
                 </div>
 
+                <div className="bg-white rounded-2xl border border-[rgba(0,0,0,0.08)] p-6 mb-8 shadow-sm">
+                    <h2 className="text-sm font-mono font-bold text-zinc-700 uppercase tracking-widest mb-4">
+                        Interactive AI Pricing Calculators &amp; Consulting Comparisons
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Link href="/compare/pass-through-vs-credit-ai-pricing" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-rose-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Pass-Through vs. Credit Pricing ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Stress-test flat subscriptions, credit bundles, and usage ceilings against your top heavy accounts.</p>
+                        </Link>
+                        <Link href="/compare/output-vs-outcome-ai-pricing" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-rose-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">Output vs. Outcome Pricing ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Score whether your product can safely bill per verified result without renewal invoice disputes.</p>
+                        </Link>
+                        <Link href="/compare/ai-pricing-consulting-alternatives" className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-rose-400 transition-colors">
+                            <div className="text-sm font-bold text-[#1A1A1A] mb-1">AI Pricing Consulting Alternatives ↗</div>
+                            <p className="text-xs text-[#4A4A4A]">Compare Simon-Kucher, Monetizely, Pricing I/O, and Gartner against a fixed $2,500 14-day sprint.</p>
+                        </Link>
+                    </div>
+                </div>
+
                 <AdvisoryCTA variant="compare" />
             </div>
         </main>

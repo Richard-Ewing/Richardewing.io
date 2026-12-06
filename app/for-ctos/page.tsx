@@ -125,6 +125,66 @@ export default function ForCTOsPage() {
                         ))}
                     </div>
 
+                    {/* Engineering Turnaround & Advisory Comparisons */}
+                    <div className="mb-16">
+                        <span className="text-xs font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">
+                            Executive Turnaround &amp; Firm Comparisons
+                        </span>
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-6">
+                            Migration, Diligence &amp; Fractional Leadership Comparisons
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <Link href="/advisory/platform-migration-without-freezing-roadmap" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Zero-Freeze Architecture</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Platform Migration Without Freezing Roadmap</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Replace aging systems one quarterly slice at a time while sales keeps shipping new customer features.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Price Rewrite Freeze Risk &rarr;</span>
+                            </Link>
+                            <Link href="/advisory/sell-side-technical-due-diligence" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Exit Readiness</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Sell-Side Software Due Diligence</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Fix key-person dependencies, margin leaks, and dead backlog 60 days before buyer auditors open the data room.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Estimate Exit Haircut &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-traditional-fractional-cto" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Capped vs. Hourly</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Fractional CTOs</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Plot metered hourly engineering retainers against fixed 14-day sprints and capped monthly executive counsel.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Compare Hourly Curves &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-fortium-partners" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Interim Leadership</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Fortium Partners</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Separate multi-month interim CIO/CTO seat coverage from a fixed 14-day $15,000 margin and backlog reset.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Model Outflow Staircase &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-svpg" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Coaching vs. Turnaround</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. SVPG Coaching</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Know when to hire multi-quarter product craft coaches and when direct backlog surgery must come first.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Run Coaching Fit Check &rarr;</span>
+                            </Link>
+                            <Link href="/compare/fractional-cpo-vs-vp-product" className="rounded-2xl border border-zinc-300 bg-white p-5 hover:border-rose-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-rose-700 uppercase tracking-widest block mb-1">Executive Hiring Math</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Fractional CPO vs. Full-Time VP Product</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Compare Year-1 recruiting delay and total cash outlay before launching a six-month executive search.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-rose-700">Check Year-1 Hiring Cost &rarr;</span>
+                            </Link>
+                        </div>
+                    </div>
+
                     {/* Engineering Economics & Systems Research */}
                     <div className="mb-16">
                         <div className="flex items-center justify-between mb-6 flex-wrap gap-2">

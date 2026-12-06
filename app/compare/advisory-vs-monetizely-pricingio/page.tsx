@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import VsMonetizelyClient from './VsMonetizelyClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=vs.+Monetizely+%26+Pricing+I%2FO&category=AI+Pricing+Comparison&readingTime=Updated+Dec+2026&ml=Fixed+Sprint&mv=%242%2C500+14-Day';
+
 export const metadata: Metadata = {
   title: 'vs. Monetizely & Pricing I/O Guide',
   description:
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'See where pricing-only boutiques stop and why full product P&L sprints cover engineering cost floors alongside packaging.',
     url: 'https://www.richardewing.io/compare/advisory-vs-monetizely-pricingio',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'vs. Monetizely & Pricing I/O Guide' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'vs. Monetizely & Pricing I/O Guide | Richard Ewing',
     description:
       'See where pricing-only boutiques stop and why full product P&L sprints cover engineering cost floors alongside packaging.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function AdvisoryVsMonetizelyPricingIoPage() {
     description:
       'Boutique pricing consultancies such as Monetizely and Pricing I/O focus on packaging and buyer willingness-to-pay research. Richard Ewing pairs repricing with actual AI cost floors, backlog cuts, and CFO profit defense in a $2,500 14-day sprint.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

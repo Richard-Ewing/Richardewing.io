@@ -2,28 +2,28 @@ import type { Metadata } from 'next';
 import PeDiligenceAlternativesClient from './PeDiligenceAlternativesClient';
 
 const OG_IMAGE =
-  'https://www.richardewing.io/api/og?title=AI+Due+Diligence+Alternatives&category=PE+Diligence+Hub&readingTime=Updated+Nov+2026&ml=Turnaround&mv=14+Days+Fixed';
+  'https://www.richardewing.io/api/og?title=PE+%26+AI+Due+Diligence+Alternatives&category=PE+Diligence+Hub&readingTime=Updated+Dec+2026&ml=Turnaround&mv=14+Days+Fixed';
 
 export const metadata: Metadata = {
-  title: 'AI Due Diligence Alternatives (2026)',
+  title: 'PE & AI Due Diligence Alternatives',
   description:
-    'Compare McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US against a $15,000 fixed 14-day PE technical and AI margin audit.',
+    'Alternatives to McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US for PE due diligence vs. a fixed $15K 14-day audit.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/ai-due-diligence-alternatives',
   },
   openGraph: {
-    title: 'AI Due Diligence Alternatives (2026) | Richard Ewing',
+    title: 'PE & AI Due Diligence Alternatives | Richard Ewing',
     description:
-      'Honest buyer routing across six private equity diligence firms and a fixed $15,000 14-day operator audit for AI gross margins and backlog waste.',
+      'Alternatives to McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US for PE due diligence vs. a fixed $15K 14-day audit.',
     url: 'https://www.richardewing.io/compare/ai-due-diligence-alternatives',
     type: 'article',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'AI Due Diligence Alternatives (2026)' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'PE & AI Due Diligence Alternatives' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Due Diligence Alternatives (2026) | Richard Ewing',
+    title: 'PE & AI Due Diligence Alternatives | Richard Ewing',
     description:
-      'Honest buyer routing across six private equity diligence firms and a fixed $15,000 14-day operator audit for AI gross margins and backlog waste.',
+      'Alternatives to McKinsey, Bain, Big-4, Crosslake, RingStone, and RSM US for PE due diligence vs. a fixed $15K 14-day audit.',
     images: [OG_IMAGE],
   },
 };
@@ -64,7 +64,7 @@ export default function AiDueDiligenceAlternativesPage() {
     description:
       'Private equity deal teams hire McKinsey, Bain, Big-4, Crosslake, RingStone, or RSM US for broad market, audit, or buyout sweeps. Richard Ewing delivers a fixed $15,000 14-day operator audit targeting AI margin leaks, pricing risk, and dead backlog.',
     datePublished: '2026-11-29',
-    dateModified: '2026-11-29',
+    dateModified: '2026-12-05',
     image: OG_IMAGE,
     author: {
       '@type': 'Person',
@@ -92,7 +92,7 @@ export default function AiDueDiligenceAlternativesPage() {
       {
         '@type': 'ListItem',
         position: 3,
-        name: 'AI Due Diligence Alternatives (2026)',
+        name: 'PE & AI Due Diligence Alternatives',
         item: 'https://www.richardewing.io/compare/ai-due-diligence-alternatives',
       },
     ],

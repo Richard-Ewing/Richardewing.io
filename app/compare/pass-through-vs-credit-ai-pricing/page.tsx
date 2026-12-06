@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import PricingModelsClient from './PricingModelsClient';
 
+const OG_IMAGE =
+  'https://www.richardewing.io/api/og?title=Pass-Through+vs.+Credit+AI+Pricing&category=AI+Pricing+Guide&readingTime=Updated+Dec+2026&ml=Check&mv=60-Second+Math';
+
 export const metadata: Metadata = {
   title: 'Pass-Through vs. Credit AI Pricing Guide',
   description:
-    'Plain-English advice on flat-seat, credit-pack, and pass-through AI pricing. See which pricing model protects your profit when heavy users show up.',
+    'Plain-English advice on flat-seat, credit-pack, and pass-through AI pricing. Test which model protects profit from heavy users.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/pass-through-vs-credit-ai-pricing',
   },
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
       'Plain-English advice on flat-seat, credit-pack, and pass-through AI pricing so heavy usage never turns your best customers into cash leaks.',
     url: 'https://www.richardewing.io/compare/pass-through-vs-credit-ai-pricing',
     type: 'article',
-    images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Pass-Through vs. Credit AI Pricing Guide' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Pass-Through vs. Credit AI Pricing | Richard Ewing',
     description:
       'Plain-English advice on flat-seat, credit-pack, and pass-through AI pricing so heavy usage never turns your best customers into cash leaks.',
-    images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -52,8 +55,8 @@ export default function PassThroughVsCreditAiPricingPage() {
     description:
       'Pass-through pricing bills customers for actual AI usage above a flat software fee, while credit pricing sells prepaid bundles. Protected hybrid pricing keeps invoices predictable for buyers and defends profit margins from heavy users.',
     datePublished: '2026-11-23',
-    dateModified: '2026-11-23',
-    image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
+    dateModified: '2026-12-05',
+    image: OG_IMAGE,
     author: {
       '@type': 'Person',
       name: 'Richard Ewing',

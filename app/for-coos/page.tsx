@@ -162,6 +162,66 @@ export default function ForCOOsPage() {
                         </div>
                     </div>
 
+                    {/* Operational Leadership & Firm Comparisons */}
+                    <div className="mb-16">
+                        <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-widest block mb-1">
+                            Leadership, Training &amp; Advisory Options
+                        </span>
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-6">
+                            Operational Leadership &amp; Consulting Comparisons
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <Link href="/compare/fractional-cpo-ai-governance-alternatives" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Eight-Option Hub</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Fractional CPO &amp; AI Audit Options</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Filter eight interim leadership, upskilling, and compliance options against fixed-cap operator sprints.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Compare All 8 Options &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-chameleon-collective" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Agency Retainer vs. Margin Fix</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Chameleon Collective</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Plug product margin leaks in 14 days before paying monthly agency retainers to scale losing tiers.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Plot Net Cash Breakeven &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-product-institute" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Training vs. Turnaround</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Product Institute</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Calculate payroll time away in multi-quarter product courses against cutting dead work on Day 14.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Run Payroll Lag Check &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-fractional-product-manager" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Ticket Backlog vs. Portfolio Cuts</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Richard Ewing vs. Fractional PM</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Separate ongoing weekly ticket management from killing unprofitable products before next quarter starts.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Inspect Portfolio Block Map &rarr;</span>
+                            </Link>
+                            <Link href="/compare/fractional-cpo-vs-advisory-sprint" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">12-Week Speed Race</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">Fractional CPO vs. 14-Day Sprint</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">Compare monthly fractional retainers against shipping pricing and roadmap fixes in 14 calendar days.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Run Hiring Fit Check &rarr;</span>
+                            </Link>
+                            <Link href="/compare/advisory-vs-monetizely-pricingio" className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm hover:border-blue-400 transition-colors flex flex-col justify-between">
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-widest block mb-1">Packaging vs. Full P&amp;L</span>
+                                    <h3 className="text-base font-bold text-zinc-950 mb-1.5">vs. Monetizely &amp; Pricing I/O</h3>
+                                    <p className="text-xs text-zinc-700 leading-relaxed mb-3">See when packaging tiers alone work and when heavy AI bills require cost ceilings and scope cuts too.</p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-blue-700">Compare Pricing Scope &rarr;</span>
+                            </Link>
+                        </div>
+                    </div>
+
                     {/* Operational Research Corpus */}
                     <div className="mb-16">
                         <div className="flex items-center justify-between mb-6 flex-wrap gap-2">
