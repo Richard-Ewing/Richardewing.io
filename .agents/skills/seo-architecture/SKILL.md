@@ -129,7 +129,8 @@ description: Enforces strict formulas for Meta Titles (<60 chars), Meta Descript
 
 ## 20. Public HTML `X-Robots-Tag` Hygiene & Native Bing Ownership
 - **Public Route Header Rule**: NEVER emit `X-Robots-Tag: noai, noimageai` on indexable public `200 OK` HTML routes or `/sitemap.xml` across any owned domain when Bing Copilot, ChatGPT Search, or Perplexity citations are desired. Enforce AI training restrictions via `Content-Signal: ai-train=no, search=yes, ai-input=yes` plus deterministic `403` blocking of foundation-model training UAs (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`, `Bytespider`).
-- **Single IndexNow Key Invariant**: Keep exactly one active IndexNow `.txt` verification file in `public/` matching the deployment ping script.
+- **Single IndexNow Key Invariant**: Keep exactly one active IndexNow `.txt` verification file in `public/` matching the deployment ping script, and exempt that exact `.txt` path in Cloudflare WAF `Smart Bot Fight` so verifier IPs never hit a managed challenge.
+- **IndexNow Streaming Mode Only (No Batch Sitemap Dumps)**: NEVER submit the full `sitemap.xml` via bulk `POST /indexnow` `urlList` payloads on deploys or crons (triggers Bing Webmaster Tools `ruleId=120: IndexNow is in batch mode` and wastes Worker crawl CPU). Always stream ONLY newly added or modified canonical `https://www.richardewing.io/*` routes individually via single-URL `GET` pings (`node ping-indexnow.js --git-diff`, max 25 URLs/push, 350ms pacing).
 - **Native Verification Redundancy**: Every domain MUST carry `<meta name="msvalidate.01">` directly in root layout metadata alongside a verified DNS `sc-domain:` property in GSC (never rely solely on URL-prefix GSC imports).
 
 ## 21. OpenAI ChatGPT Business Hub 9-Field Product Feed Parity

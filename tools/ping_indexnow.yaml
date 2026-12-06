@@ -1,5 +1,5 @@
 name: ping_indexnow
-description: Execute mass telemetry ping to IndexNow/Bing after SEO mutations.
+description: Stream changed canonical public URLs individually to IndexNow/Bing via single-URL GET after SEO mutations.
 
 permissions:
   - execute_node_script
@@ -8,7 +8,7 @@ permissions:
 requires_verification: false
 
 input_schema:
-  script_path: string (default: ping-all.js)
+  script_path: "string (default: ping-indexnow.js --git-diff)"
 
 output_schema:
   status_code: number

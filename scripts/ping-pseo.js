@@ -19,6 +19,10 @@ async function pushSeoMatrix() {
     }
 
     const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+    if (!Array.isArray(data) || data.length === 0) {
+        console.log("Found 0 Programmatic SEO entries. Skipping Google Indexing API and IndexNow pings.");
+        return;
+    }
     console.log(`Found ${data.length} Programmatic SEO entries.`);
 
     // We will ping a maximum of 200 URLs at a time to stay within limits.
@@ -72,40 +76,27 @@ async function pushSeoMatrix() {
         });
 
         p.then(() => {
-            console.log(`\n✅ Completed indexing ping for ${successCount} permutations. Run tomorrow for the next batch.`);
-            
-            // --- INDEX NOW (BING/YANDEX) INTEGRATION ---
-            const https = require('https');
-            const indexNowKey = "3340d267ae86446787754f0e60a3edc5";
-            const indexNowPayload = JSON.stringify({
-              host: "www.richardewing.io",
-              key: indexNowKey,
-              keyLocation: "https://www.richardewing.io/" + indexNowKey + ".txt",
-              urlList: batch.map(entry => `https://www.richardewing.io/compare/${entry.slug}`)
-            });
+            console.log(`\nCompleted Google indexing ping for ${successCount} permutations.`);
 
-            const indexNowOptions = {
-              hostname: 'api.indexnow.org',
-              port: 443,
-              path: '/indexnow',
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json; charset=utf-8',
-                'Content-Length': Buffer.byteLength(indexNowPayload)
-              }
-            };
-
-            console.log(`\n📡 Submitting ${batch.length} URLs to IndexNow (Bing/Yandex) simultaneously...`);
-            const req = https.request(indexNowOptions, (res) => {
-              if (res.statusCode === 200 || res.statusCode === 202) {
-                  console.log("✅ Success! IndexNow accepted the ping.");
-              } else {
-                  console.log("⚠️ IndexNow responded with status: " + res.statusCode);
-              }
-            });
-            req.on('error', (e) => console.error(`❌ IndexNow Error: ${e.message}`));
-            req.write(indexNowPayload);
-            req.end();
+            // --- INDEX NOW (STREAMING MODE VIA ping-indexnow.js) ---
+            const { execFileSync } = require('child_process');
+            const streamUrls = batch
+                .slice(0, 25)
+                .map(entry => (typeof entry?.slug === 'string' ? entry.slug.trim() : ''))
+                .filter(slug => /^[a-z0-9-]+$/i.test(slug))
+                .map(slug => `https://www.richardewing.io/compare/${slug}`);
+            if (streamUrls.length > 0) {
+                console.log(`\nStreaming ${streamUrls.length} URL(s) individually to IndexNow via ping-indexnow.js...`);
+                try {
+                    execFileSync(
+                        process.execPath,
+                        [path.join(__dirname, '../ping-indexnow.js'), '--', ...streamUrls],
+                        { stdio: 'inherit', cwd: path.join(__dirname, '..') }
+                    );
+                } catch (err) {
+                    console.error(`IndexNow streaming error: ${err.message}`);
+                }
+            }
         });
     });
 }
