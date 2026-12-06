@@ -113,6 +113,8 @@ const TIER_A_COMPARE_SLUGS = new Set([
   'fractional-cpo-ai-governance-alternatives',
   'fractional-cpo-vs-interim-cpo',
   'freemium-vs-free-trial-ai-pricing',
+  'seat-expansion-vs-usage-tier-expansion',
+  'ai-company-pricing-teardowns',
 ]);
 
 function isValid200Route(routeWithOptionalHash: string): boolean {

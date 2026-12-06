@@ -586,6 +586,31 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Funnel Margin Defense',
     description: 'Pick a working session below. Bring your monthly free signup volume, conversion rate, and sales rep discount averages so we can tighten trial ceilings and volume tiers in 14 days.',
   },
+  'tech-dd-checklist': {
+    title: 'Pre-LOI Technical Due Diligence Red-Flag Triage',
+    badgeLabel: 'PE Pre-LOI Triage',
+    description: 'Pick a working session below. Bring your target enterprise value, top customer AI contracts, and open data room items so we can score buyout red flags in 14 days before exclusivity locks.',
+  },
+  'product-model-diagnostic': {
+    title: 'Product Operating Model & Trapped Payroll Reset',
+    badgeLabel: 'Operating Model Reset',
+    description: 'Pick a working session below. Bring your engineering headcount, bug backlog share, and unpriced AI demo list so we can install commercial release gates in 14 days.',
+  },
+  'ai-hiring-eu-act': {
+    title: 'Operational AI Human-Gate Cleanup Before External Audits',
+    badgeLabel: 'Pre-Audit Gate Cleanup',
+    description: 'Pick a working session below. Bring your active hiring, EU, or customer-facing automated workflows so we can cut shadow tools and install human stop-buttons before paying external certifiers.',
+  },
+  'seat-vs-usage-expansion': {
+    title: 'Hybrid Platform & Usage-Tier Renewal Pricing Redesign',
+    badgeLabel: 'Renewal Expansion Defense',
+    description: 'Pick a working session below. Bring your seat renewal book, automated workload growth, and monthly AI delivery cost share so we can ship hybrid usage tiers before next quarter.',
+  },
+  'ai-pricing-teardowns': {
+    title: 'Heavy-User AI Price Card Stress Test & Packaging Sprint',
+    badgeLabel: 'Price Card Stress Test',
+    description: 'Pick a working session below. Bring the public AI pricing model you are considering plus your median and top-10% customer usage bills so we can lock in profitable ceilings in 14 days.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {

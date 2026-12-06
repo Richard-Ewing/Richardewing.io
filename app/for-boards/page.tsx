@@ -250,6 +250,26 @@ export default function ForBoardsPage() {
                                     Compare RingStone Fit &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/advisory/technical-due-diligence-checklist"
+                                className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-widest block mb-2">
+                                        Pre-LOI Red-Flag Scorer
+                                    </span>
+                                    <h3 className="text-lg font-bold text-zinc-950 group-hover:text-amber-900 mb-2">
+                                        PE Technical Due Diligence Checklist
+                                    </h3>
+                                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-medium">
+                                        Score the six commercial, AI contract, and engineering red flags that actually change buyout valuation.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-bold font-mono text-amber-700 hover:text-amber-900 uppercase tracking-widest inline-flex items-center gap-1">
+                                    Score 6 Pre-LOI Gates &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 

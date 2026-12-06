@@ -435,6 +435,12 @@ export default function AiPricingAlternativesClient({ faqs }: { faqs: FaqEntry[]
               <Link href="/compare/freemium-vs-free-trial-ai-pricing" className="hover:underline">
                 Freemium vs. Free Trial AI Bleed ↗
               </Link>
+              <Link href="/compare/seat-expansion-vs-usage-tier-expansion" className="hover:underline">
+                Seat vs. Usage Tier Expansion ↗
+              </Link>
+              <Link href="/compare/ai-company-pricing-teardowns" className="hover:underline">
+                AI Company Pricing Teardowns ↗
+              </Link>
             </div>
           </div>
         </section>

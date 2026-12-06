@@ -483,6 +483,12 @@ export default function FractionalGovernanceAlternativesClient({ faqs }: { faqs:
               <Link href="/advisory/platform-migration-without-freezing-roadmap" className="hover:underline">
                 Platform Migration Without Freeze ↗
               </Link>
+              <Link href="/advisory/product-operating-model-diagnostic" className="hover:underline">
+                Product Operating Model Diagnostic ↗
+              </Link>
+              <Link href="/advisory/ai-hiring-bias-eu-ai-act-readiness" className="hover:underline">
+                AI Hiring &amp; EU AI Act Readiness ↗
+              </Link>
             </div>
           </div>
         </section>

@@ -402,6 +402,46 @@ export default function ForCFOsPage() {
                                     Run Funnel Bleed Check &rarr;
                                 </span>
                             </Link>
+
+                            <Link
+                                href="/compare/seat-expansion-vs-usage-tier-expansion"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Net Retention Defense
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        Seat vs. Usage Tier Expansion
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Model Year-2 renewal gross profit when AI trims customer seats and switch cleanly to hybrid volume bands.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Compare Renewal Profit &rarr;
+                                </span>
+                            </Link>
+
+                            <Link
+                                href="/compare/ai-company-pricing-teardowns"
+                                className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm hover:border-emerald-400 transition-colors flex flex-col justify-between group"
+                            >
+                                <div>
+                                    <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase tracking-widest block mb-2">
+                                        Heavy-User Stress Test
+                                    </span>
+                                    <h3 className="text-lg font-bold font-grotesk text-zinc-950 group-hover:text-emerald-800 mb-2">
+                                        AI Company Pricing Teardowns
+                                    </h3>
+                                    <p className="text-sm text-zinc-600 leading-relaxed mb-4">
+                                        Stress-test all four public AI pricing archetypes across normal users versus your heaviest ten percent.
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider inline-flex items-center gap-1">
+                                    Test Price Card Margin &rarr;
+                                </span>
+                            </Link>
                         </div>
                     </div>
 

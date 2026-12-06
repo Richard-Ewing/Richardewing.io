@@ -85,6 +85,8 @@ export const allSeoLinks: SeoLink[] = [
     { slug: "fractional-cpo-ai-governance-alternatives", title: "Fractional CPO and AI Audit Options", type: "comparison" },
     { slug: "fractional-cpo-vs-interim-cpo", title: "Fractional CPO vs. Interim CPO", type: "comparison" },
     { slug: "freemium-vs-free-trial-ai-pricing", title: "Freemium vs. Free Trial AI Pricing", type: "comparison" },
+    { slug: "seat-expansion-vs-usage-tier-expansion", title: "Seat vs. Usage Tier Expansion", type: "comparison" },
+    { slug: "ai-company-pricing-teardowns", title: "AI Company Pricing Teardowns", type: "comparison" },
 
     // === WAVE 1-5 ADVISORY FIELD PLAYBOOKS ===
     { slug: "pe-first-100-days-ai", title: "PE First 100 Days IT and AI Plan", type: "advisory" },
@@ -93,6 +95,9 @@ export const allSeoLinks: SeoLink[] = [
     { slug: "sell-side-technical-due-diligence", title: "Sell-Side Software Due Diligence", type: "advisory" },
     { slug: "platform-migration-without-freezing-roadmap", title: "Platform Migration Without Freezing Roadmap", type: "advisory" },
     { slug: "pe-carve-out-tsa-exit-plan", title: "PE Carve-Out and IT TSA Exit Plan", type: "advisory" },
+    { slug: "technical-due-diligence-checklist", title: "PE Technical Due Diligence Checklist", type: "advisory" },
+    { slug: "product-operating-model-diagnostic", title: "Product Operating Model Diagnostic", type: "advisory" },
+    { slug: "ai-hiring-bias-eu-ai-act-readiness", title: "AI Hiring and EU AI Act Readiness Check", type: "advisory" },
 
     // === REMEDIATED ORPHANED BLOG POSTS ===
     { slug: "microservices-cost-truth", title: "Microservices Cost Truth", type: "blog" },
