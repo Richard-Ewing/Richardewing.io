@@ -52,7 +52,14 @@ function collectAuditUnits() {
         let surface = 'api-route';
         if (rel.includes('/admin/')) surface = 'admin-api';
         else if (rel.includes('/webhooks/')) surface = 'webhook-ingestion';
-        else if (rel.includes('/ai-advisor/') || rel.includes('/voice/') || rel.includes('/expand')) surface = 'llm-compute';
+        else if (
+          rel.includes('/ai-advisor/') ||
+          rel.includes('/voice/') ||
+          rel.includes('/expand') ||
+          rel === 'app/api/audit/route.ts' ||
+          rel === 'app/api/audit/session/route.ts' ||
+          rel === 'app/api/scoring/route.ts'
+        ) surface = 'llm-compute';
         else if (rel.includes('/buy/') || rel.includes('/checkout')) surface = 'commerce';
         units.push({ relPath: rel, fullPath: full, surface });
       }
@@ -219,17 +226,29 @@ function runDeterministicHunters(unit, content) {
     }
   }
 
-  // Class 5B: Anonymous LLM / TTS compute routes must enforce Cloudflare IP rate limiting
-  if (unit.relPath === 'app/api/expand/route.ts' || unit.relPath.startsWith('app/api/voice/')) {
-    if (!/cf-connecting-ip/.test(content) || !/status:\s*429/.test(content)) {
+  // Class 5B: Anonymous LLM / TTS compute routes must enforce Cloudflare IP rate limiting & payload caps
+  if (
+    unit.relPath === 'app/api/expand/route.ts' ||
+    unit.relPath.startsWith('app/api/voice/') ||
+    unit.relPath === 'app/api/audit/route.ts' ||
+    unit.relPath === 'app/api/audit/session/route.ts' ||
+    unit.relPath === 'app/api/scoring/route.ts'
+  ) {
+    const needsPayloadCap =
+      unit.relPath === 'app/api/expand/route.ts' ||
+      unit.relPath === 'app/api/audit/route.ts' ||
+      unit.relPath === 'app/api/audit/session/route.ts' ||
+      unit.relPath === 'app/api/scoring/route.ts';
+    const hasPayloadCap = !needsPayloadCap || /MAX_PAYLOAD_BYTES/.test(content);
+    if (!/cf-connecting-ip/.test(content) || !/status:\s*429/.test(content) || !hasPayloadCap) {
       candidates.push({
         id: `SEC-LLM-RATELIMIT-${unit.relPath}`,
         unit: unit.relPath,
         attackClass: 'CLASS_5_LLM_COMPUTE_EXHAUSTION',
         severity: 'MEDIUM',
         verdict: 'confirmed',
-        summary: 'Anonymous Gemini text/audio generation route lacks `cf-connecting-ip` rate limiting.',
-        remediation: 'Enforce bounded sliding-window rate limiting keyed by `cf-connecting-ip` returning HTTP 429.'
+        summary: 'Anonymous Gemini text/audio generation route lacks `cf-connecting-ip` HTTP 429 rate limiting or `MAX_PAYLOAD_BYTES` cap.',
+        remediation: 'Enforce bounded sliding-window rate limiting keyed by `cf-connecting-ip` returning HTTP 429 and a `MAX_PAYLOAD_BYTES` guard.'
       });
     }
   }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { GEMINI_MODEL, GEMINI_TTS_MODEL } from '@/app/lib/gemini';
 import { PAID_RESOURCES, REWS_VOICE_SYSTEM_PROMPT } from '@/app/lib/voice-knowledge';
 
 export const dynamic = 'force-dynamic';
@@ -52,43 +53,48 @@ function addWavHeader(pcmBuffer: Buffer, sampleRate = 24000, numChannels = 1, bi
   return Buffer.concat([header, pcmBuffer]);
 }
 
-// Generate authentic Gemini neural voice audio (voice: Puck)
+// Generate authentic Gemini neural voice audio (voice: Puck) via Interactions TTS API
 async function generateNeuralAudio(text: string, apiKey: string): Promise<string | null> {
-  const models = ['gemini-3.8-flash'];
-  for (const ttsModel of models) {
+  const ttsModels = [GEMINI_TTS_MODEL, 'gemini-3.8-flash-tts'];
+  const ttsClient = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } });
+
+  for (const ttsModel of ttsModels) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: {
-                  voiceName: "Puck"
-                }
-              }
-            }
-          }
-        })
+      const interaction = await (ttsClient.interactions.create as any)({
+        model: ttsModel,
+        input: [
+          {
+            type: 'user_input',
+            content: [
+              {
+                type: 'text',
+                text,
+                annotations: [
+                  {
+                    type: 'speech_metadata',
+                    style: 'direct, grounded executive tone',
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [{ voice: 'Puck' }],
+        },
       });
-
-      if (!response.ok) {
-        continue;
+      const audioBase64 = interaction?.output_audio?.data;
+      if (typeof audioBase64 === 'string' && audioBase64.length > 0) {
+        const buf = Buffer.from(audioBase64, 'base64');
+        if (buf.length >= 4 && buf.subarray(0, 4).toString('ascii') === 'RIFF') {
+          return `data:audio/wav;base64,${audioBase64}`;
+        }
+        const wavBuffer = addWavHeader(buf);
+        return `data:audio/wav;base64,${wavBuffer.toString('base64')}`;
       }
-
-      const data = await response.json();
-      const rawPcmBase64 = data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (!rawPcmBase64) continue;
-
-      const pcmBuffer = Buffer.from(rawPcmBase64, 'base64');
-      const wavBuffer = addWavHeader(pcmBuffer);
-      return `data:audio/wav;base64,${wavBuffer.toString('base64')}`;
     } catch {
-      // Try next model fallback
+      // Try next TTS model fallback
     }
   }
   return null;
@@ -171,28 +177,29 @@ Respond ONLY with a valid JSON object matching this exact schema:
 }
 `;
 
-    const candidateModels = ['gemini-3.8-flash'];
+    const candidateModels = [GEMINI_MODEL];
     let text = '';
     let usedAudio = Boolean(audioBase64);
 
     if (audioBase64) {
       const audioParts: any[] = [
         {
-          inlineData: {
-            mimeType: mimeType || 'audio/wav',
-            data: audioBase64
-          }
+          type: 'audio',
+          mime_type: mimeType || 'audio/wav',
+          data: audioBase64,
         },
         {
-          text: `Listen to this user audio recording. Transcribe it into "transcription", then diagnose and reply as Richard.\n\n${promptInstructions}`
-        }
+          type: 'text',
+          text: `Listen to this user audio recording. Transcribe it into "transcription", then diagnose and reply as Richard.\n\n${promptInstructions}`,
+        },
       ];
 
       for (const modelName of candidateModels) {
         try {
           const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: audioParts
+            model: modelName,
+            input: audioParts,
+            generation_config: { thinking_level: 'low' },
           });
           const candidateText = interaction.output_text || '';
           if (candidateText) {
@@ -213,8 +220,9 @@ Respond ONLY with a valid JSON object matching this exact schema:
 Acknowledge as Richard Ewing that you couldn't hear their microphone clearly, ask them to say it again or type it below, and tie back to where the conversation was.
 Keep it conversational, punchy, human, and no em-dashes.\n\n${promptInstructions}`;
           const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: recoveryPrompt
+            model: GEMINI_MODEL,
+            input: recoveryPrompt,
+            generation_config: { thinking_level: 'low' },
           });
           text = interaction.output_text || '';
         } catch {
@@ -230,8 +238,9 @@ Keep it conversational, punchy, human, and no em-dashes.\n\n${promptInstructions
       for (const modelName of candidateModels) {
         try {
           const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: promptInstructions
+            model: modelName,
+            input: promptInstructions,
+            generation_config: { thinking_level: 'low' },
           });
           const candidateText = interaction.output_text || '';
           if (candidateText) {

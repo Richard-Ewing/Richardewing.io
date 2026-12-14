@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { currentUser } from '@clerk/nextjs/server';
-import { client } from '@/app/lib/gemini';
+import { client, GEMINI_MODEL, GEMINI_ROADMAP_MODEL, hasGeminiApiKey } from '@/app/lib/gemini';
 import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
 
         // 2. GENERATE AI ROADMAP VIA GEMINI
         let qpep_roadmap = null;
-        if (process.env.GOOGLE_API_KEY) {
+        if (hasGeminiApiKey()) {
             const promptContext = `
 Here are the user's current AI Unit Economics metrics:
 Gross Margin: ${output_metrics.grossMargin.toFixed(1)}%
@@ -84,7 +84,12 @@ Caching Enabled: ${run_data.cachingEnabled}
 Generate the 3-month optimization plan to fix these margins.
 `;
 
-            const interaction = await client.interactions.create({ model: 'gemini-3.8-flash', input: promptContext, system_instruction: SYSTEM_PROMPT });
+            const interaction = await client.interactions.create({
+                model: hasPremium ? GEMINI_ROADMAP_MODEL : GEMINI_MODEL,
+                input: promptContext,
+                system_instruction: SYSTEM_PROMPT,
+                generation_config: { thinking_level: 'medium' },
+            });
             const rawResponse = interaction.output_text || '';
             const cleanJson = rawResponse.replace(/\`\`\`json/gi, '').replace(/\`\`\`/gi, '').trim();
             const parsed = JSON.parse(cleanJson);

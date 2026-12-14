@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "methodology": "Cloudflare 6-Phase Coverage Ledger + Hunter/Disprover Separation (ADR-0018)",
-  "generatedAt": "2026-12-06T20:11:13.561Z",
+  "generatedAt": "2026-12-14T02:50:53.013Z",
   "totalUnits": 51,
-  "unchangedVerifiedUnits": 51,
-  "scannedOrUpdatedUnits": 0,
+  "unchangedVerifiedUnits": 40,
+  "scannedOrUpdatedUnits": 11,
   "confirmedFindingsCount": 0,
   "units": {
     "middleware.ts": {
@@ -12,357 +12,357 @@
       "sha256": "606032d48c00e83a485225e6de140d838d68b016a79cbc462fce1918f218a898",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.729Z"
+      "lastAuditedAt": "2026-12-14T02:49:30.409Z"
     },
     "wrangler.jsonc": {
       "surface": "edge-boundary",
       "sha256": "040cd0e4d69368a4d8b5121260880dc8d430526a5528147b1b802d6ba0496683",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.732Z"
+      "lastAuditedAt": "2026-12-14T02:49:30.730Z"
     },
     "next.config.ts": {
       "surface": "edge-boundary",
       "sha256": "19aec231766a7463955609c282780db9416cdb28ce5799d8c6023f261499815d",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.734Z"
+      "lastAuditedAt": "2026-12-14T02:49:31.656Z"
     },
     "app/api/admin/agent-status/route.ts": {
       "surface": "admin-api",
       "sha256": "6ecdebc06272cc3db78492df3be1eedf0fe51d097b7da119433c8ca8ebff6226",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.735Z"
+      "lastAuditedAt": "2026-12-14T02:49:31.797Z"
     },
     "app/api/admin/intelligence/route.ts": {
       "surface": "admin-api",
       "sha256": "05574f8b40f13a040a446cc2037e4e0d30fd8b29a45680ba2e36458476f64900",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.736Z"
+      "lastAuditedAt": "2026-12-14T02:49:31.945Z"
     },
     "app/api/admin/revenue/route.ts": {
       "surface": "admin-api",
       "sha256": "c15a27a97729e71d60ab33927299e7f3330f702c81db45e9ed1dd1a652e48c62",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.737Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.099Z"
     },
     "app/api/ai-advisor/chat/route.ts": {
       "surface": "llm-compute",
-      "sha256": "649fe5c016c7becf45a03c7e1eea5552259a7b0ca074b9e6785e700462480b48",
+      "sha256": "d70c2faf7d468458e7307ca92d1a77f07d9aedb57b0b8558360cd8781efe3d5b",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.850Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.102Z"
     },
     "app/api/ai-advisor/generate-plan/route.ts": {
       "surface": "llm-compute",
-      "sha256": "bc1e230250d034ab1201319ab27678096760a50310028615251601a5fd76dcf8",
+      "sha256": "d56d5bba61f708b155aad2931c19074ee50429ebc7d1b456f9d8f61b992b64ee",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.851Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.103Z"
     },
     "app/api/ai-advisor/history/route.ts": {
       "surface": "llm-compute",
       "sha256": "e2fbdcc5ab3abed7c05a545a0475a39d3c79195c17837f829eeb009847549c0f",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.851Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.125Z"
     },
     "app/api/ai-advisor/save/route.ts": {
       "surface": "llm-compute",
       "sha256": "3cfe301b50698c35b2959afd39e8b7403742f11cd60ed3721d1530a56bde5c4b",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.852Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.212Z"
     },
     "app/api/assets/download/route.ts": {
       "surface": "api-route",
       "sha256": "84a9ac4e64b85b5bfbceb3e68427156931f9d8ca1c276dbdfe2e3d65ea7ea6f8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.852Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.374Z"
     },
     "app/api/audit/route.ts": {
-      "surface": "api-route",
-      "sha256": "125aee4bf634d7ae1bb87dc63926152c4c87186aba74dda5f973665e5339ea83",
+      "surface": "llm-compute",
+      "sha256": "68a5d3af66d068dc54686cb2c99d2efb186417ad3e1032984a6a8fd663c96e90",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.853Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.375Z"
     },
     "app/api/audit/session/route.ts": {
-      "surface": "api-route",
-      "sha256": "e11c48dcdf0f8165b103c5b658cc89241f3fdf44686ad28645ddbe1cf0fffd0f",
+      "surface": "llm-compute",
+      "sha256": "59b541ac9a6dff437f569532f102eb2fb2d4536a63d1a7fc39d23832ee308df8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.854Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.376Z"
     },
     "app/api/beehiiv/route.ts": {
       "surface": "api-route",
       "sha256": "74a652a7088323cc9da750b078ff3561f6ce249299d781393c617e21c0fda18d",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.854Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.421Z"
     },
     "app/api/brand/download/route.ts": {
       "surface": "api-route",
       "sha256": "8f5b00de37af67884c0c81a788202238b8d5cd853e06c417d688d7814c96db91",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.855Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.492Z"
     },
     "app/api/buy/enterprise/[productId]/route.ts": {
       "surface": "commerce",
-      "sha256": "3f2716a50896fa4bda963ebe219b11f7ff8e1413f8083a18fd6a80a33cd7cd22",
+      "sha256": "2646a6b840c5c2078eb7b5ac8b9b42594db45b1c278b879cbbb246a7c43575da",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.855Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.493Z"
     },
     "app/api/buy/[productId]/route.ts": {
       "surface": "commerce",
-      "sha256": "75f147877272234bd1ceea55a88452292222cdea3064e18e80952f2e0b5b59e9",
+      "sha256": "695e4c64ab9c60c245ce0bedce4423521cb61a46b2f93d3627f00aa158816d1a",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.855Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.494Z"
     },
     "app/api/checkout/route.ts": {
       "surface": "commerce",
       "sha256": "b13894fab034d2a6f9cbf80b03fab4682bd6efec0b3d5a47f4e8fb32d6009681",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:02.856Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.653Z"
     },
     "app/api/csp/v1/entity/[slug]/route.ts": {
       "surface": "api-route",
       "sha256": "1cd73f3cc3bdb6286894090256a2a7bc978fcbeb79b3d293f48dc9d1ca1b7e61",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.018Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.871Z"
     },
     "app/api/csp/v1/export/route.ts": {
       "surface": "api-route",
       "sha256": "266dea9531f1ad3884fb83368d876199e9527ac4b104a173e41560e0c00f65df",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.019Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.968Z"
     },
     "app/api/expand/route.ts": {
       "surface": "llm-compute",
-      "sha256": "ffba0811f6fc63977e4a0ac8a443e66a7c9264d899955b069e247d292f71c86f",
+      "sha256": "6bf8320925700ec09d4cba88eb2fd18e5642f4ecc3e14fe1d12be55730f7a6d9",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.019Z"
+      "lastAuditedAt": "2026-12-14T02:49:32.969Z"
     },
     "app/api/gsc/performance/route.ts": {
       "surface": "api-route",
       "sha256": "89dd440b48588c626b30a6a434a6804cb9f6bc5405ad9add16583678ee2ac657",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.020Z"
+      "lastAuditedAt": "2026-12-14T02:49:33.180Z"
     },
     "app/api/intelligence/digest/route.ts": {
       "surface": "api-route",
       "sha256": "29b41a6c68b5f0f784266dedaec149ca966029d871578d867b2211743dcadad4",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.021Z"
+      "lastAuditedAt": "2026-12-14T02:49:33.670Z"
     },
     "app/api/intelligence/ingest/route.ts": {
       "surface": "api-route",
       "sha256": "c29ec768480ceee15db44dd4192a5eaa935ddafcc44757b81f0539246afe2407",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.021Z"
+      "lastAuditedAt": "2026-12-14T02:49:33.924Z"
     },
     "app/api/intelligence/query/route.ts": {
       "surface": "api-route",
       "sha256": "a98c139249aa9534870570ce7917771759abd384a990dd01e507b25c5ae09ef6",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.022Z"
+      "lastAuditedAt": "2026-12-14T02:49:33.948Z"
     },
     "app/api/lead-capture/route.ts": {
       "surface": "api-route",
       "sha256": "9a658d884d523dc84327c1e0a36c7db04f5e403ad394df04187e3af99dfc83be",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.022Z"
+      "lastAuditedAt": "2026-12-14T02:49:34.089Z"
     },
     "app/api/leads/route.ts": {
       "surface": "api-route",
       "sha256": "f6ef7c9979090a0d9d53586537cdf42055cbafdc0712415cd6491178bc58388d",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.022Z"
+      "lastAuditedAt": "2026-12-14T02:49:34.269Z"
     },
     "app/api/og/route.tsx": {
       "surface": "api-route",
       "sha256": "991dd3a12fb27434e9767c2621fc8fb9c7a2f88d5907c2d41484d94ea86bbe86",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.023Z"
+      "lastAuditedAt": "2026-12-14T02:49:34.563Z"
     },
     "app/api/progress/route.ts": {
       "surface": "api-route",
       "sha256": "a97be5f94572059a4af2791db51ca6dfd2319dc1624a0131009914f3ef7ebe66",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.023Z"
+      "lastAuditedAt": "2026-12-14T02:49:34.716Z"
     },
     "app/api/progress/sync/route.ts": {
       "surface": "api-route",
       "sha256": "d25ce6d16a9b49668e7f1dcc7966cdf6a92e81c89ada2afdd9be04a283fca3b5",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.112Z"
+      "lastAuditedAt": "2026-12-14T02:49:34.932Z"
     },
     "app/api/reports/generate/route.ts": {
       "surface": "api-route",
       "sha256": "60ae8c326ef836f8128aeee86ba3237a079a253f9c98afff2eecf3894c7d72a0",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.112Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.076Z"
     },
     "app/api/scoring/route.ts": {
-      "surface": "api-route",
-      "sha256": "37ecae9f2d9300fb56088b9ca231411aed6a93ff4c15f668bba11ee4e639d845",
+      "surface": "llm-compute",
+      "sha256": "66d26cb2aa4e2a0f256aa9d063cbc0eff8abe672ddc96dfb6cd8c8eac76efc7c",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.113Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.077Z"
     },
     "app/api/team/join/route.ts": {
       "surface": "api-route",
       "sha256": "ee73bbebda17f38071639ddccf6443deb19549f0e081aa7d5c73633d6b6af0fd",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.113Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.179Z"
     },
     "app/api/tools/aper/save/route.ts": {
       "surface": "api-route",
       "sha256": "520854982f2b0746afb81b4cd1f9d246238932a12a5aea51e8b9324cc520ece6",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.114Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.240Z"
     },
     "app/api/tools/aueb/save/route.ts": {
       "surface": "api-route",
-      "sha256": "a1d58acc451b5d469aaa677064f0d86657faaeafae3bb42bd685501eb829691f",
+      "sha256": "3a19269edd9d9a4cb0d23a0271ed185faa09f52cce443438ef95b79a3aedf83f",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.217Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.241Z"
     },
     "app/api/tools/copilot-roi/save/route.ts": {
       "surface": "api-route",
       "sha256": "168fb940ac87c4702be67a75418b3df6666636987a169755d1fc9a3f3dcb74eb",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.217Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.438Z"
     },
     "app/api/tools/ev-se/save/route.ts": {
       "surface": "api-route",
       "sha256": "1cfd7cca70e5ae3cb4f0e7064e2e7945d7d528dfb97980eb602f2e1956bc3a09",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.218Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.506Z"
     },
     "app/api/tools/open-run/route.ts": {
       "surface": "api-route",
       "sha256": "a5c37db0abf789cc9f61afc180fc16988eaa07268581dcb1cff926a53a0a422d",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.218Z"
+      "lastAuditedAt": "2026-12-14T02:49:35.765Z"
     },
     "app/api/tools/pay-checkout/route.ts": {
       "surface": "api-route",
       "sha256": "b199da2cccc8e8422a72062176cee1f6c6a7b8fba808c7772d67d9a6a6d7545c",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.219Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.017Z"
     },
     "app/api/tools/pdi/save/route.ts": {
       "surface": "api-route",
       "sha256": "6dac092f4af0650aa81c3aba4d92bd2d9f059e662d08983e3c31b84c71ae2a23",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.219Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.087Z"
     },
     "app/api/tools/playbook-compile/route.ts": {
       "surface": "api-route",
       "sha256": "33d0e54f7fade2e5a23fadb242b828056aff280c67527db721ddbd086ed93dd8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.220Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.219Z"
     },
     "app/api/tools/runs/route.ts": {
       "surface": "api-route",
       "sha256": "048b3c9305b25668ef063fae2c65b4dd3210eb692f7d4cedff6487188ce99c53",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.220Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.319Z"
     },
     "app/api/tools/shadow-ai/save/route.ts": {
       "surface": "api-route",
       "sha256": "9b0c56d91798c986a4802b453531fa15c4608d32010253d8cf27ddda0af89561",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.220Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.457Z"
     },
     "app/api/tools/verify-badge/route.ts": {
       "surface": "api-route",
       "sha256": "1900582fb2bcf66a5438a87e4885357f499810a35642bcbaa5e9114eabd1b63e",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.221Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.621Z"
     },
     "app/api/tools/vibe-scan/route.ts": {
       "surface": "api-route",
       "sha256": "aabd96c3c9e7ade3ae335fff00a93526367a39b1c65207818edac7b168704450",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.221Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.938Z"
     },
     "app/api/validate-email/route.ts": {
       "surface": "api-route",
       "sha256": "c1535682cac98d0627510a8605046addf09bcd40d37c83a9047784aa124135c8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.374Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.986Z"
     },
     "app/api/voice/chat/route.ts": {
       "surface": "llm-compute",
-      "sha256": "387bdd96ae26b8ce3e07d5f3f16feae13a01f0816444fa55dd6dbdebd635566c",
+      "sha256": "5517f0ebc4f56f6f6298785dab37d6528bc70888b918284ab76f85c495868966",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.555Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.987Z"
     },
     "app/api/voice/session/route.ts": {
       "surface": "llm-compute",
-      "sha256": "09d1d1d0b61e5f9cb13eb9a1c251b5bfe8814f7fb7ed6ef1849b838cf1b332d4",
+      "sha256": "7e54793b73aa22b6f72bb09d6dee749eb91f1fa4944f337cfc3cdedd30cfa6c6",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.624Z"
+      "lastAuditedAt": "2026-12-14T02:49:36.989Z"
     },
     "app/api/webhooks/ingest/route.ts": {
       "surface": "webhook-ingestion",
       "sha256": "7f75304714f1d4b4aba40147bf3190c3bff9fc3c21fbfb8b573f43a798232c0e",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.625Z"
+      "lastAuditedAt": "2026-12-14T02:49:37.121Z"
     },
     "app/api/webhooks/stripe/route.ts": {
       "surface": "webhook-ingestion",
       "sha256": "e633477c79446a82dea86dbd46492e6b0b5d3f769e121f941b713ec81b2e44d8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.626Z"
+      "lastAuditedAt": "2026-12-14T02:49:37.241Z"
     },
     "app/api/webhooks/telemetry/route.ts": {
       "surface": "webhook-ingestion",
       "sha256": "7e45d0869bd730230068dc4fac2a1e1fb0d0fef5150e1dfec64dcdcad5e17fa8",
       "status": "verified_clean",
       "openFindingCount": 0,
-      "lastAuditedAt": "2026-12-06T20:11:03.627Z"
+      "lastAuditedAt": "2026-12-14T02:49:37.728Z"
     }
   }
 }

@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     'Compare Claude, OpenAI, Gemini, and self-hosted LLM token rates against $29, $49, and $99 SaaS seat gross margins at P50, P90, and P99 heavy usage.',
   keywords: [
     'LLM API cost comparison 2026',
+    'Gemini 4 Hydrogen vs Neon pricing',
     'Claude vs OpenAI vs Gemini token pricing',
     'AI SaaS gross margin benchmark',
     'prompt caching savings benchmark',
@@ -241,7 +242,7 @@ export default function LlmCostAndMarginIndexPage() {
             value={P90_49_ROUTER_FLOOR_STR}
             trend="@ $49 Seat P90"
             trendDirection="up"
-            subtext="Routing 80% of triage to Gemini 3.8 Flash + 20% frontier preserves SaaS-grade margins."
+            subtext="Routing 80% of triage to Gemini 3.5 Flash-Lite and Gemini 4 Hydrogen preserves SaaS-grade margins."
           />
           <MetricPanel
             variant="paper"
@@ -285,7 +286,7 @@ export default function LlmCostAndMarginIndexPage() {
                       ${row.inputPer1M.toFixed(2)}
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono text-emerald-800 font-semibold">
-                      ${row.cachedInputPer1M.toFixed(2)}
+                      ${Number(row.cachedInputPer1M.toFixed(2)) === row.cachedInputPer1M ? row.cachedInputPer1M.toFixed(2) : row.cachedInputPer1M.toFixed(3)}
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono font-bold text-[#162e26]">
                       ${row.outputPer1M.toFixed(2)}

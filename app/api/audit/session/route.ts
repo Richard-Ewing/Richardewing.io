@@ -1,9 +1,34 @@
 import { NextResponse } from 'next/server';
 import { HiringStore } from '../../../lib/hiring-store';
 import { QUESTION_BANK, SCENARIOS, Role, Question, selectRandomQuestions } from '../../../lib/question-bank';
-import { client } from '@/app/lib/gemini';
+import { client, GEMINI_MODEL } from '@/app/lib/gemini';
 
 export const dynamic = 'force-dynamic';
+
+const MAX_PAYLOAD_BYTES = 24_576;
+const ipAuditSessionTracker = new Map<string, { count: number; expiresAt: number }>();
+
+function isGradeRateLimited(ip: string): boolean {
+    const now = Date.now();
+    const record = ipAuditSessionTracker.get(ip);
+
+    if (!record || now > record.expiresAt) {
+        if (record) ipAuditSessionTracker.delete(ip);
+        if (ipAuditSessionTracker.size >= 2000) {
+            const oldestKey = ipAuditSessionTracker.keys().next().value;
+            if (oldestKey) ipAuditSessionTracker.delete(oldestKey);
+        }
+        ipAuditSessionTracker.set(ip, { count: 1, expiresAt: now + 60 * 60 * 1000 });
+        return false;
+    }
+
+    if (record.count >= 30) {
+        return true;
+    }
+
+    record.count += 1;
+    return false;
+}
 
 const evaluateAnswer = async (question: Question, answer: string, role: string) => {
     if (!question.grading) return { score: 4, feedback: "No rubric available. Neutral score assigned." };
@@ -61,9 +86,14 @@ Return valid JSON only:
 }
         `;
 
-        const interaction = await client.interactions.create({ model: 'gemini-3.8-flash', input: prompt });
+        const interaction = await client.interactions.create({
+            model: GEMINI_MODEL,
+            input: prompt,
+            generation_config: { thinking_level: 'medium' },
+        });
         const text = interaction.output_text || '';
-        const json = JSON.parse(text);
+        const cleanJson = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const json = JSON.parse(cleanJson);
 
         // Clamp score to valid L3-L8 range
         const score = Math.max(3, Math.min(8, json.score));
@@ -88,8 +118,26 @@ Return valid JSON only:
 
 export async function POST(request: Request) {
     try {
-        const body = await request.json();
+        const rawBody = await request.text();
+        if (Buffer.byteLength(rawBody, 'utf8') > MAX_PAYLOAD_BYTES) {
+            return NextResponse.json({ error: 'Payload too large' }, { status: 413 });
+        }
+
+        let body: any;
+        try {
+            body = JSON.parse(rawBody);
+        } catch {
+            return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+        }
+        if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            return NextResponse.json({ error: 'Invalid JSON object request body' }, { status: 400 });
+        }
         const { action } = body;
+
+        const ip =
+            request.headers.get('cf-connecting-ip')?.trim() ||
+            request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+            '127.0.0.1';
 
         console.log(`[AUDIT] Action: ${action} | Session: ${body.sessionId}`);
 
@@ -123,7 +171,15 @@ export async function POST(request: Request) {
 
         // --- GRADE ANSWER (STATELESS) ---
         if (action === 'GRADE_ANSWER') {
+            if (isGradeRateLimited(ip)) {
+                return NextResponse.json(
+                    { error: 'Hourly grading limit reached. Please try again shortly.' },
+                    { status: 429 }
+                );
+            }
+
             const { role, phase, answer, questionId } = body;
+            const safeAnswer = String(answer || '').slice(0, 6000);
 
             // Lookup by question ID (preferred) or fallback to phase title match
             const roleBank = QUESTION_BANK[role as Role];
@@ -145,7 +201,7 @@ export async function POST(request: Request) {
             }
 
             // LLM Eval
-            const { score, feedback } = await evaluateAnswer(question, answer, role);
+            const { score, feedback } = await evaluateAnswer(question, safeAnswer, role);
 
             return NextResponse.json({ success: true, evaluation: feedback, score });
         }

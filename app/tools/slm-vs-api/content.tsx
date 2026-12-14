@@ -45,6 +45,8 @@ export default function SLMTool() {
 
     // Providers Pricing Math
     const API_PRICING: Record<string, { in: number, out: number, name: string }> = {
+        'gemini-4-hydrogen': { in: 1.5, out: 7.5, name: 'Google Gemini 4 Hydrogen' },
+        'gemini-4-neon': { in: 3.0, out: 15.0, name: 'Google Gemini 4 Neon' },
         'gpt-4o': { in: 5.0, out: 15.0, name: 'OpenAI GPT-4o' }, // per 1M tokens
         'gpt-4o-mini': { in: 0.150, out: 0.600, name: 'OpenAI GPT-4o-mini' },
         'claude-3.5-sonnet': { in: 3.0, out: 15.0, name: 'Anthropic Claude 3.5 Sonnet' },

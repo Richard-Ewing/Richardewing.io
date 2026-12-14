@@ -24,6 +24,8 @@ interface SelfHostedGPU {
 }
 
 const FRONTIER_MODELS: FrontierModel[] = [
+    { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', inputCostPerM: 1.50, outputCostPerM: 7.50 },
+    { id: 'gemini-4-neon', name: 'Gemini 4 Neon', inputCostPerM: 3.00, outputCostPerM: 15.00 },
     { id: 'claude-3-7-sonnet', name: 'Claude 3.7 Sonnet', inputCostPerM: 3.00, outputCostPerM: 15.00 },
     { id: 'claude-3-7-opus', name: 'Claude 3.7 Opus', inputCostPerM: 15.00, outputCostPerM: 75.00 },
     { id: 'gpt-5-omni', name: 'GPT-5 Omni', inputCostPerM: 5.00, outputCostPerM: 15.00 },
