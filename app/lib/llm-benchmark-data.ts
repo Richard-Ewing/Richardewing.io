@@ -21,8 +21,8 @@ export interface SaasSeatMarginRow {
   marginAt99SeatPct: { p50: number; p90: number; p99: number };
 }
 
-export const BENCHMARK_LAST_UPDATED = '2026-10-28';
-export const BENCHMARK_EDITION = 'October 2026 Living Edition';
+export const BENCHMARK_LAST_UPDATED = '2026-12-13';
+export const BENCHMARK_EDITION = 'December 2026 Living Edition';
 
 export const LLM_PRICING_INDEX: ModelPricingEntry[] = [
   {
@@ -70,26 +70,48 @@ export const LLM_PRICING_INDEX: ModelPricingEntry[] = [
     bestFitWorkload: 'Multi-step root-cause verification, SQL reconciliation, underwriting checks',
   },
   {
-    id: 'gemini-3-pro',
+    id: 'gemini-4-carbon',
     provider: 'Google',
-    model: 'Gemini 3 Pro',
+    model: 'Gemini 4 Carbon',
     tier: 'Frontier Reasoning',
-    inputPer1M: 1.25,
-    cachedInputPer1M: 0.31,
-    outputPer1M: 10.0,
-    typicalTtfbMs: 620,
-    bestFitWorkload: 'Long-context repository audits, multimodal PDF/video ingestion, enterprise search',
+    inputPer1M: 4.0,
+    cachedInputPer1M: 0.2,
+    outputPer1M: 20.0,
+    typicalTtfbMs: 980,
+    bestFitWorkload: 'Deep repository verification, formal architecture proofs, multi-step security audits',
   },
   {
-    id: 'gemini-3-8-flash',
+    id: 'gemini-4-neon',
     provider: 'Google',
-    model: 'Gemini 3.8 Flash',
+    model: 'Gemini 4 Neon',
+    tier: 'Frontier Reasoning',
+    inputPer1M: 3.0,
+    cachedInputPer1M: 0.15,
+    outputPer1M: 15.0,
+    typicalTtfbMs: 710,
+    bestFitWorkload: 'Executive AI roadmaps, complex software synthesis, multi-document financial analysis',
+  },
+  {
+    id: 'gemini-4-hydrogen',
+    provider: 'Google',
+    model: 'Gemini 4 Hydrogen',
+    tier: 'Production Workhorse',
+    inputPer1M: 1.5,
+    cachedInputPer1M: 0.075,
+    outputPer1M: 7.5,
+    typicalTtfbMs: 390,
+    bestFitWorkload: 'Interactive SaaS streaming UI, parallel agent workers, multimodal document workflows',
+  },
+  {
+    id: 'gemini-3-5-flash-lite',
+    provider: 'Google',
+    model: 'Gemini 3.5 Flash-Lite',
     tier: 'High-Throughput Flash',
-    inputPer1M: 0.15,
-    cachedInputPer1M: 0.04,
-    outputPer1M: 0.6,
-    typicalTtfbMs: 240,
-    bestFitWorkload: 'High-frequency classification, intent routing, sub-second UI autocomplete',
+    inputPer1M: 0.3,
+    cachedInputPer1M: 0.03,
+    outputPer1M: 2.5,
+    typicalTtfbMs: 210,
+    bestFitWorkload: 'High-frequency intent classification, 80/20 request routing, sub-second UI micro-copy',
   },
   {
     id: 'llama-3-3-70b-h100',
@@ -157,16 +179,23 @@ export const SAAS_MARGIN_STRESS_MATRIX: SaasSeatMarginRow[] = [
   buildMarginRow('Claude Sonnet 4.5 (75% Prompt Cache Hit)', true, 1.82, 23.9, 138.6),
   buildMarginRow('OpenAI GPT-5 (Uncached Loop)', false, 2.38, 35.4, 219.8),
   buildMarginRow('OpenAI GPT-5 (75% Prompt Cache Hit)', true, 1.31, 17.6, 102.4),
-  buildMarginRow('Google Gemini 3 Pro (Uncached Loop)', false, 1.69, 22.8, 136.5),
-  buildMarginRow('Google Gemini 3.8 Flash (Tier-Routed 80/20)', true, 0.48, 4.9, 26.2),
+  buildMarginRow('Google Gemini 4 Hydrogen (60% Implicit Cache, Med Thinking)', true, 1.35, 19.34, 144.02),
+  buildMarginRow('Google Gemini 3.5 Flash-Lite + 4 Hydrogen (80/20 Routed)', true, 0.54, 5.4, 28.6),
   buildMarginRow('Claude Opus 4.5 (Un-Gated Agent Retry)', false, 15.9, 234.0, 1447.0),
   buildMarginRow('Llama 3.3 70B Reserved H100 (70% Util)', true, 0.36, 4.1, 21.8),
+  buildMarginRow('Google Gemini 4 Neon (Default High Thinking, 60% Cache)', true, 3.41, 49.77, 366.03),
+  buildMarginRow('Google Gemini 4 Carbon (Uncached Deep Verification)', false, 8.9, 128.4, 812.0),
 ];
+
+function formatTokenPriceUsd(val: number): string {
+  const fixed2 = val.toFixed(2);
+  return Number(fixed2) === val ? fixed2 : val.toFixed(3);
+}
 
 export function formatBenchmarkSummaryForLLMs(): string {
   const lines = LLM_PRICING_INDEX.map(
     (m) =>
-      `- **${m.provider} ${m.model}** (${m.tier}): $${m.inputPer1M.toFixed(2)}/1M input | $${m.cachedInputPer1M.toFixed(2)}/1M cached input | $${m.outputPer1M.toFixed(2)}/1M output | ~${m.typicalTtfbMs}ms TTFB.`
+      `- **${m.provider} ${m.model}** (${m.tier}): $${formatTokenPriceUsd(m.inputPer1M)}/1M input | $${formatTokenPriceUsd(m.cachedInputPer1M)}/1M cached input | $${formatTokenPriceUsd(m.outputPer1M)}/1M output | ~${m.typicalTtfbMs}ms TTFB.`
   ).join('\n');
 
   const marginLines = SAAS_MARGIN_STRESS_MATRIX.map(

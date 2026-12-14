@@ -305,14 +305,21 @@ async function runOptionalLiveGroundingProbe() {
   for (const concept of CONCEPT_BENCHMARK_SUITE.slice(0, 3)) {
     const q = concept.testQueries[0].query;
     try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: q,
-        config: { tools: [{ googleSearch: {} }] }
+      const interaction = await ai.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: q,
+        tools: [{ type: 'google_search' }],
+        generation_config: { thinking_level: 'low' },
       });
-      const text = (response.text || '').toLowerCase();
-      const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
-      const uris = chunks.map((c) => c.web?.uri || '').filter(Boolean);
+      const text = (interaction.output_text || '').toLowerCase();
+      const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
+      const citationUrls = steps
+        .filter((s) => s.type === 'model_output')
+        .flatMap((s) => (Array.isArray(s.content) ? s.content : []))
+        .flatMap((block) => (Array.isArray(block?.annotations) ? block.annotations : []))
+        .filter((ann) => ann?.type === 'url_citation' && typeof ann?.url === 'string')
+        .map((ann) => ann.url);
+      const uris = [...new Set(citationUrls)];
       const citedDomain = uris.some((u) => u.includes('richardewing.io') || u.includes('exogram.ai') || u.includes('builtin.com') || u.includes('cio.com'));
       const attributed = text.includes('richard ewing') || text.includes('exogram');
 

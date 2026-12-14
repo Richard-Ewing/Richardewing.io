@@ -1,8 +1,34 @@
 import { NextResponse } from 'next/server';
-import { client } from '@/app/lib/gemini';
+import { client, GEMINI_MODEL, hasGeminiApiKey } from '@/app/lib/gemini';
 import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
+
+const MAX_PAYLOAD_BYTES = 32_768;
+const MAX_TICKETS = 100;
+const ipAuditTracker = new Map<string, { count: number; expiresAt: number }>();
+
+function isAuditRateLimited(ip: string): boolean {
+    const now = Date.now();
+    const record = ipAuditTracker.get(ip);
+
+    if (!record || now > record.expiresAt) {
+        if (record) ipAuditTracker.delete(ip);
+        if (ipAuditTracker.size >= 2000) {
+            const oldestKey = ipAuditTracker.keys().next().value;
+            if (oldestKey) ipAuditTracker.delete(oldestKey);
+        }
+        ipAuditTracker.set(ip, { count: 1, expiresAt: now + 10 * 60 * 1000 });
+        return false;
+    }
+
+    if (record.count >= 15) {
+        return true;
+    }
+
+    record.count += 1;
+    return false;
+}
 
 // Zod Schema for strict typing
 const TicketSchema = z.object({
@@ -66,27 +92,67 @@ Return ONLY a valid JSON object matching this exact schema:
 
 export async function POST(req: Request) {
     try {
-        const { tickets } = await req.json();
+        const ip =
+            req.headers.get('cf-connecting-ip')?.trim() ||
+            req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+            '127.0.0.1';
 
-        if (!process.env.GOOGLE_API_KEY) {
-            console.error('Configuration Error: GOOGLE_API_KEY is missing');
+        if (isAuditRateLimited(ip)) {
+            return NextResponse.json(
+                { error: 'Rate limit reached. Please wait a few minutes and try again.' },
+                { status: 429 }
+            );
+        }
+
+        const rawBody = await req.text();
+        if (Buffer.byteLength(rawBody, 'utf8') > MAX_PAYLOAD_BYTES) {
+            return NextResponse.json({ error: 'Payload too large' }, { status: 413 });
+        }
+
+        let parsedBody: unknown;
+        try {
+            parsedBody = JSON.parse(rawBody);
+        } catch {
+            return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+        }
+
+        if (!parsedBody || typeof parsedBody !== 'object' || Array.isArray(parsedBody)) {
+            return NextResponse.json({ error: 'Invalid JSON object request body' }, { status: 400 });
+        }
+
+        const { tickets } = parsedBody as { tickets?: unknown };
+
+        if (!hasGeminiApiKey()) {
+            console.error('Configuration Error: GOOGLE_API_KEY / GEMINI_API_KEY is missing');
             return NextResponse.json(
                 { error: 'Server configuration error: API Key is missing. Please check environment variables.' },
                 { status: 500 }
             );
         }
 
-        if (!tickets || !Array.isArray(tickets) || tickets.length === 0) {
+        if (!tickets || !Array.isArray(tickets) || tickets.length === 0 || tickets.length > MAX_TICKETS) {
             return NextResponse.json(
-                { error: 'Invalid input: tickets array required' },
+                { error: 'Invalid input: tickets array (1 to 100 items) required' },
+                { status: 400 }
+            );
+        }
+
+        const safeTickets = tickets
+            .map((t) => String(t ?? '').trim().slice(0, 500))
+            .filter((t) => t.length > 0);
+
+        if (safeTickets.length === 0) {
+            return NextResponse.json(
+                { error: 'Invalid input: at least one non-empty ticket required' },
                 { status: 400 }
             );
         }
 
         const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: `AUDIT THIS BACKLOG:\n${tickets.join('\n')}`,
-            system_instruction: SYSTEM_PROMPT
+            model: GEMINI_MODEL,
+            input: `AUDIT THIS BACKLOG:\n${safeTickets.join('\n')}`,
+            system_instruction: SYSTEM_PROMPT,
+            generation_config: { thinking_level: 'low' },
         });
 
         const rawResponse = interaction.output_text || '';

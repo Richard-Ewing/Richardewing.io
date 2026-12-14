@@ -19,6 +19,8 @@ import AirTrafficControlVisualizer from '../../components/AirTrafficControlVisua
 
 // Pricing per 1M tokens (Input / Output)
 const MODELS: Record<string, { in: number; out: number; name: string }> = {
+    'gemini-4-hydrogen': { in: 1.5, out: 7.5, name: 'Gemini 4 Hydrogen (Workhorse)' },
+    'gemini-4-neon': { in: 3.0, out: 15.0, name: 'Gemini 4 Neon (Frontier Synthesis)' },
     'gpt-4o': { in: 5.0, out: 15.0, name: 'GPT-4o (Frontier Core)' },
     'claude-3-5-sonnet': { in: 3.0, out: 15.0, name: 'Claude 3.5 Sonnet' },
     'gpt-4-turbo': { in: 10.0, out: 30.0, name: 'GPT-4 Turbo (Legacy)' }

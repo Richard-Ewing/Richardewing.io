@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentUser } from '@clerk/nextjs/server';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
-import { client, GEMINI_MODEL } from '@/app/lib/gemini';
+import { client, GEMINI_MODEL, GEMINI_ROADMAP_MODEL } from '@/app/lib/gemini';
 import { supabaseAdmin } from '@/lib/supabase';
 import { storeBusinessFact, searchBusinessContext } from '@/lib/exogram';
 import {
@@ -403,11 +403,15 @@ Rules:
 
         const input = conversationText ? `${conversationText}\nuser: ${message}` : message;
 
+        const activeModel = safePhaseId === 5 ? GEMINI_ROADMAP_MODEL : GEMINI_MODEL;
+        const thinkingLevel = safePhaseId === 5 ? 'high' : 'medium';
+
         if (wantStream) {
             const interactionStream = await client.interactions.create({
-                model: GEMINI_MODEL,
+                model: activeModel,
                 input,
                 system_instruction: systemPrompt,
+                generation_config: { thinking_level: thinkingLevel },
                 stream: true,
             });
 
@@ -609,9 +613,10 @@ Rules:
 
         // Standard JSON response path (backward-compatible when stream is omitted/false)
         const interaction = await client.interactions.create({
-            model: GEMINI_MODEL,
+            model: activeModel,
             input,
             system_instruction: systemPrompt,
+            generation_config: { thinking_level: thinkingLevel },
         });
 
         const responseText = interaction.output_text || '';

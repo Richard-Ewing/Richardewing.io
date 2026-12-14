@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { GoogleGenAI } from '@google/genai';
+import { GEMINI_TTS_MODEL } from '@/app/lib/gemini';
 import { PAID_RESOURCES, CORE_TOPICS, REWS_VOICE_SYSTEM_PROMPT } from '@/app/lib/voice-knowledge';
 
 export const dynamic = 'force-dynamic';
@@ -59,43 +61,50 @@ async function getInitialGreetingAudio(apiKey: string, text: string, useDefaultC
     return cachedGreetingAudio;
   }
 
-  const models = ['gemini-3.8-flash'];
-  for (const ttsModel of models) {
+  // Dedicated Gemini 3.8 Flash-Lite TTS via Interactions API (with 3.8 Flash TTS fallback)
+  const ttsModels = [GEMINI_TTS_MODEL, 'gemini-3.8-flash-tts'];
+  const ttsClient = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } });
+
+  for (const ttsModel of ttsModels) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: {
-                  voiceName: "Puck"
-                }
-              }
-            }
-          }
-        })
+      const interaction = await (ttsClient.interactions.create as any)({
+        model: ttsModel,
+        input: [
+          {
+            type: 'user_input',
+            content: [
+              {
+                type: 'text',
+                text,
+                annotations: [
+                  {
+                    type: 'speech_metadata',
+                    style: 'direct, grounded executive tone',
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [{ voice: 'Puck' }],
+        },
       });
-
-      if (!response.ok) continue;
-
-      const data = await response.json();
-      const rawPcmBase64 = data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (!rawPcmBase64) continue;
-
-      const pcmBuffer = Buffer.from(rawPcmBase64, 'base64');
-      const wavBuffer = addWavHeader(pcmBuffer);
-      const audioUrl = `data:audio/wav;base64,${wavBuffer.toString('base64')}`;
-      if (useDefaultCache) {
-        cachedGreetingAudio = audioUrl;
+      const audioBase64 = interaction?.output_audio?.data;
+      if (typeof audioBase64 === 'string' && audioBase64.length > 0) {
+        const buf = Buffer.from(audioBase64, 'base64');
+        const audioUrl =
+          buf.length >= 4 && buf.subarray(0, 4).toString('ascii') === 'RIFF'
+            ? `data:audio/wav;base64,${audioBase64}`
+            : `data:audio/wav;base64,${addWavHeader(buf).toString('base64')}`;
+        if (useDefaultCache) {
+          cachedGreetingAudio = audioUrl;
+        }
+        return audioUrl;
       }
-      return audioUrl;
     } catch {
-      // try next model
+      // try next TTS model
     }
   }
   return null;

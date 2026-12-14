@@ -123,8 +123,9 @@ for (const t of tests) {
     try {
       const client = new GoogleGenAI({ apiKey });
       const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash',
-        input: hydratedPrompt
+        model: 'gemini-4-hydrogen',
+        input: hydratedPrompt,
+        generation_config: { thinking_level: 'low' },
       });
       output = interaction.output_text || '';
       console.log(`  Live output received (${output.length} chars)`);

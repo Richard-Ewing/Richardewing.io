@@ -68,8 +68,9 @@ Do not include <html> or <body> tags. Just the interior content payload.
     try {
         console.log(`⏳ Generating content for ${mod.moduleId}...`);
         const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: prompt
+            model: 'gemini-4-neon',
+            input: prompt,
+            generation_config: { thinking_level: 'high' },
         });
         let htmlPayload = interaction.output_text || '';
         

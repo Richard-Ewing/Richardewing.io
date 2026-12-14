@@ -1,8 +1,33 @@
 import { NextResponse } from 'next/server';
-import { client } from '@/app/lib/gemini';
+import { client, GEMINI_MODEL, hasGeminiApiKey } from '@/app/lib/gemini';
 import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
+
+const MAX_PAYLOAD_BYTES = 16_384;
+const ipScoringTracker = new Map<string, { count: number; expiresAt: number }>();
+
+function isScoringRateLimited(ip: string): boolean {
+    const now = Date.now();
+    const record = ipScoringTracker.get(ip);
+
+    if (!record || now > record.expiresAt) {
+        if (record) ipScoringTracker.delete(ip);
+        if (ipScoringTracker.size >= 2000) {
+            const oldestKey = ipScoringTracker.keys().next().value;
+            if (oldestKey) ipScoringTracker.delete(oldestKey);
+        }
+        ipScoringTracker.set(ip, { count: 1, expiresAt: now + 10 * 60 * 1000 });
+        return false;
+    }
+
+    if (record.count >= 15) {
+        return true;
+    }
+
+    record.count += 1;
+    return false;
+}
 
 // Schema for input validation
 const ScoreRequestSchema = z.object({
@@ -20,7 +45,29 @@ const ScoreRequestSchema = z.object({
 
 export async function POST(req: Request) {
     try {
-        const body = await req.json();
+        const ip =
+            req.headers.get('cf-connecting-ip')?.trim() ||
+            req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+            '127.0.0.1';
+
+        if (isScoringRateLimited(ip)) {
+            return NextResponse.json(
+                { error: 'Rate limit reached. Please wait a few minutes and try again.' },
+                { status: 429 }
+            );
+        }
+
+        const rawBody = await req.text();
+        if (Buffer.byteLength(rawBody, 'utf8') > MAX_PAYLOAD_BYTES) {
+            return NextResponse.json({ error: 'Payload too large' }, { status: 413 });
+        }
+
+        let body: unknown;
+        try {
+            body = JSON.parse(rawBody);
+        } catch {
+            return NextResponse.json({ error: 'Invalid JSON request body' }, { status: 400 });
+        }
 
         // Validate input
         const validated = ScoreRequestSchema.safeParse(body);
@@ -33,8 +80,8 @@ export async function POST(req: Request) {
 
         const { role, scores, observations, outcome, rationale } = validated.data;
 
-        if (!process.env.GOOGLE_API_KEY) {
-            console.error('Configuration Error: GOOGLE_API_KEY is missing');
+        if (!hasGeminiApiKey()) {
+            console.error('Configuration Error: GOOGLE_API_KEY / GEMINI_API_KEY is missing');
             return NextResponse.json(
                 { error: 'Server configuration error: API Key is missing.' },
                 { status: 500 }
@@ -64,7 +111,11 @@ Use terms like "Capital Risk," "Use," "Technical Insolvency," and "Judgment."
 Do not use HR fluff. Be ruthless and direct.
 `;
 
-        const interaction = await client.interactions.create({ model: 'gemini-3.8-flash', input: prompt });
+        const interaction = await client.interactions.create({
+            model: GEMINI_MODEL,
+            input: prompt,
+            generation_config: { thinking_level: 'low' },
+        });
         const memo = interaction.output_text || '';
 
         return NextResponse.json({ memo });

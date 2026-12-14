@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { currentUser } from '@clerk/nextjs/server';
-import { client } from '@/app/lib/gemini';
+import { client, GEMINI_ROADMAP_MODEL } from '@/app/lib/gemini';
 import { supabaseAdmin } from '@/lib/supabase';
 import { storeBusinessFact } from '@/lib/exogram';
 
@@ -112,8 +112,9 @@ IMPORTANT:
 Return ONLY the JSON object, no markdown code fences.`;
 
         const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: prompt
+            model: GEMINI_ROADMAP_MODEL,
+            input: prompt,
+            generation_config: { thinking_level: 'high' },
         });
         const responseText = interaction.output_text || '';
 
