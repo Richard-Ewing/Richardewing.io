@@ -1,7 +1,7 @@
 'use client';
 
+import React from 'react';
 import { X, Gift, Sparkles, ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '@/lib/products';
 import { useUser, useClerk } from '@clerk/nextjs';
 
 interface BundlePopupProps {
@@ -27,23 +27,26 @@ export const PREMIUM_GUIDES = [
 ];
 
 export default function BundlePopup({ isOpen, onClose, currentGuide }: BundlePopupProps) {
-    const { user, isSignedIn } = useUser();
+    const { isSignedIn } = useUser();
     const { openSignIn } = useClerk();
 
     if (!isOpen) return null;
 
-    const handleCheckout = (productId: string) => {
+    const handleCheckout = (e: React.MouseEvent<HTMLButtonElement>, productId: string) => {
+        if (!e.isTrusted || (typeof navigator !== 'undefined' && navigator.webdriver)) {
+            return;
+        }
         if (!isSignedIn) {
             openSignIn();
             return;
         }
 
-        const product = PRODUCTS[productId];
-        if (product?.paymentLink) {
-            const url = new URL(product.paymentLink);
-            if (user?.id) url.searchParams.append('client_reference_id', user.id);
-            if (user?.primaryEmailAddress?.emailAddress) url.searchParams.append('prefilled_email', user.primaryEmailAddress.emailAddress);
-            window.open(url.toString(), '_blank');
+        if (typeof window !== 'undefined' && productId) {
+            window.open(
+                `/api/buy/${encodeURIComponent(productId)}?source=bundle-popup`,
+                '_blank',
+                'noopener,noreferrer'
+            );
         }
     };
 
@@ -74,9 +77,10 @@ export default function BundlePopup({ isOpen, onClose, currentGuide }: BundlePop
                 <div className="p-6 space-y-3">
                     {/* Single Guide */}
                     <button
-                        onClick={() => handleCheckout(PREMIUM_GUIDES.find(g => g.slug === currentGuide)?.id || 'premium_guide_29')}
+                        type="button"
+                        onClick={(e) => handleCheckout(e, PREMIUM_GUIDES.find(g => g.slug === currentGuide)?.id || 'premium_guide_29')}
                         disabled={false}
-                        className="w-full flex items-center justify-between p-4 rounded-xl border border-zinc-400 bg-zinc-50 hover:border-zinc-500 transition-all group text-left"
+                        className="w-full flex items-center justify-between p-4 rounded-xl border border-zinc-400 bg-zinc-50 hover:border-zinc-500 transition-colors group text-left"
                     >
                         <div>
                             <div className="text-sm font-semibold font-bold text-zinc-950 group-hover:text-cyan-900 font-extrabold font-semibold transition-colors">This Guide Only</div>
@@ -90,9 +94,10 @@ export default function BundlePopup({ isOpen, onClose, currentGuide }: BundlePop
 
                     {/* All 13 Bundle */}
                     <button
-                        onClick={() => handleCheckout('premium_bundle_ultimate')}
+                        type="button"
+                        onClick={(e) => handleCheckout(e, 'premium_bundle_ultimate')}
                         disabled={false}
-                        className="w-full flex items-center justify-between p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/5 hover:border-cyan-500/50 transition-all group text-left relative"
+                        className="w-full flex items-center justify-between p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/5 hover:border-cyan-500/50 transition-colors group text-left relative"
                     >
                         <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded-full bg-cyan-500 text-xs font-bold font-medium font-bold text-zinc-950 font-semibold uppercase tracking-widest flex items-center gap-1">
                             <Sparkles className="w-3 h-3" /> Ultimate Value

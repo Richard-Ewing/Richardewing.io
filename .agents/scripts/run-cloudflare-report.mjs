@@ -16,16 +16,19 @@ function stripQuotes(val) {
   return String(val || '').trim().replace(/^['"]|['"]$/g, '').trim();
 }
 
+function loadEnvFile(fullPath) {
+  if (!fullPath || !fs.existsSync(fullPath)) return {};
+  try {
+    return dotenv.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
 function loadRepoEnv() {
   const merged = {};
   for (const rel of ['.env.production.local', '.env.local']) {
-    const fullPath = path.join(rootDir, rel);
-    if (!fs.existsSync(fullPath)) continue;
-    try {
-      Object.assign(merged, dotenv.parse(fs.readFileSync(fullPath, 'utf8')));
-    } catch {
-      // Ignore unreadable optional env file
-    }
+    Object.assign(merged, loadEnvFile(path.join(rootDir, rel)));
   }
   return merged;
 }
@@ -363,8 +366,9 @@ async function runAudit() {
       }
     }
   `;
-  const postDeployIso = '2026-11-07T18:00:00Z';
+  const postDeployIso = new Date(Math.max(Date.parse('2026-11-07T18:00:00Z'), Date.now() - 28 * 86400 * 1000)).toISOString();
   const postDeployHours = Math.max(0.1, (Date.now() - Date.parse(postDeployIso)) / 3600000);
+  const elapsedCycleDays = Math.max(0.01, (Date.now() - cycleStartDate.getTime()) / (24 * 3600 * 1000));
   const past1h = new Date(Date.now() - 3600 * 1000).toISOString();
   const cpuNowIso = new Date().toISOString();
 
@@ -473,6 +477,14 @@ async function runAudit() {
   console.log(`  Today UTC (${todayElapsedHours.toFixed(1)}h) Pace    : ${(paceTodayDaily / 1e6).toFixed(3)}M ms/day`);
   console.log(`  Trailing 24h CPU Pace     : ${(total24hCpuMs / 1e6).toFixed(3)}M ms/day ($${marginal24hBurnUsd.toFixed(2)}/day marginal) ${paceFlag}`);
   console.log(`  End-of-Cycle Overage Est. : $${Math.max(0, projectedCycleBill - 5.0).toFixed(2)} overage (+ $5.00 next month base = $${projectedCycleBill.toFixed(2)})`);
+
+  const cycleDailyAvgMs = totalCycleCpuMs / elapsedCycleDays;
+  const cpuVerdict = ms => (ms <= 1_000_000 ? 'UNDER 1.000M/day' : 'OVER 1.000M/day');
+  console.log('\n  [1.00M MS/DAY CPU BUDGET VERDICT]');
+  console.log(`    Cycle Daily Avg (${elapsedCycleDays.toFixed(2)}d) : ${(cycleDailyAvgMs / 1e6).toFixed(3)}M ms/day -> ${cpuVerdict(cycleDailyAvgMs)}`);
+  console.log(`    Trailing 24h              : ${(total24hCpuMs / 1e6).toFixed(3)}M ms/day -> ${cpuVerdict(total24hCpuMs)}`);
+  console.log(`    Today UTC Pace (${todayElapsedHours.toFixed(1)}h)     : ${(paceTodayDaily / 1e6).toFixed(3)}M ms/day -> ${cpuVerdict(paceTodayDaily)}`);
+  console.log(`    Zero-Overage Daily Cap    : ${(zeroOverageCapMs / 1e6).toFixed(3)}M ms/day across ${remainingCycleDays.toFixed(2)} remaining days`);
 
   console.log('\n  [Daily Cycle CPU Totals (UTC)]');
   const dailyCpuTotals = {};
@@ -634,6 +646,7 @@ async function runAudit() {
   console.log('\n--- PILLAR 6B: WAF 403 BLOCKS & VERIFIED SEARCH/AI CRAWLERS (24H) ---');
   try {
     const botNowIso = new Date().toISOString();
+    const botSinceIso = new Date(Date.parse(botNowIso) - (24 * 3600 - 60) * 1000).toISOString();
     const qWafBots = `
       query GetWafAndCrawlers($z1: String!, $z2: String!, $z3: String!, $since: String!, $nowIso: String!) {
         viewer {
@@ -699,7 +712,7 @@ async function runAudit() {
       headers,
       body: JSON.stringify({
         query: qWafBots,
-        variables: { z1: zones[0].id, z2: zones[1].id, z3: zones[2].id, since: past24h, nowIso: botNowIso },
+        variables: { z1: zones[0].id, z2: zones[1].id, z3: zones[2].id, since: botSinceIso, nowIso: botNowIso },
       }),
     }).then(r => r.json());
 
@@ -759,6 +772,137 @@ async function runAudit() {
       if (botLine) console.log(`    Crawlers: ${botLine}`);
     }
     console.log(`  WAF Ecosystem Total: ${totalWafReqs.toLocaleString()} edge reqs | ${totalWaf403.toLocaleString()} blocked 403`);
+    }
+
+    await sleep(400);
+    console.log('\n  [24-HOUR ATTACK, ANOMALY & PATCH READINESS DIGEST]');
+    try {
+      const atkNowIso = new Date().toISOString();
+      const atkSinceIso = new Date(Date.parse(atkNowIso) - (24 * 3600 - 60) * 1000).toISOString();
+      const qAttackDigest = `
+        query GetAttackAnomalyDigest($z1: String!, $z2: String!, $z3: String!, $since: String!, $nowIso: String!) {
+          viewer {
+            z1: zones(filter: { zoneTag: $z1 }) {
+              err5xx: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_geq: 500, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes403: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus: 403, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes401405: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_in: [401, 405], requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+            }
+            z2: zones(filter: { zoneTag: $z2 }) {
+              err5xx: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_geq: 500, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes403: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus: 403, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes401405: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_in: [401, 405], requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+            }
+            z3: zones(filter: { zoneTag: $z3 }) {
+              err5xx: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_geq: 500, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes403: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus: 403, requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+              probes401405: httpRequestsAdaptiveGroups(filter: { datetime_geq: $since, datetime_leq: $nowIso, edgeResponseStatus_in: [401, 405], requestSource: "eyeball" }, limit: 100, orderBy: [count_DESC]) {
+                count dimensions { clientRequestPath clientRequestHTTPMethodName edgeResponseStatus clientCountryName userAgent }
+              }
+            }
+          }
+        }
+      `;
+      const resAtk = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          query: qAttackDigest,
+          variables: { z1: zones[0].id, z2: zones[1].id, z3: zones[2].id, since: atkSinceIso, nowIso: atkNowIso },
+        }),
+        signal: AbortSignal.timeout(12000),
+      }).then(r => r.json());
+
+      const atkErr = formatGraphqlErrors(resAtk);
+      if (atkErr) {
+        console.log(`    [CLOUDFLARE_GRAPHQL_ATTACK_DIGEST_ERROR] ${atkErr}`);
+      } else {
+        const aggregateRows = rows => {
+          const map = new Map();
+          for (const row of rows || []) {
+            const d = row.dimensions || {};
+            const key = `${d.edgeResponseStatus}|${d.clientRequestHTTPMethodName || 'GET'}|${d.clientRequestPath || '/'}`;
+            const cur = map.get(key) || {
+              status: d.edgeResponseStatus,
+              method: d.clientRequestHTTPMethodName || 'GET',
+              path: d.clientRequestPath || '/',
+              count: 0,
+              countries: new Map(),
+              topUa: '',
+              topUaCount: 0,
+            };
+            const c = row.count || 0;
+            cur.count += c;
+            const country = d.clientCountryName || 'Unknown';
+            cur.countries.set(country, (cur.countries.get(country) || 0) + c);
+            if (c > cur.topUaCount) {
+              cur.topUaCount = c;
+              cur.topUa = String(d.userAgent || '').replace(/\s+/g, ' ').slice(0, 48);
+            }
+            map.set(key, cur);
+          }
+          return [...map.values()].sort((a, b) => b.count - a.count);
+        };
+        const topCountryOf = entry => {
+          const best = [...entry.countries.entries()].sort((a, b) => b[1] - a[1])[0];
+          return best ? best[0] : 'Unknown';
+        };
+
+        for (const [alias, z] of [['z1', zones[0]], ['z2', zones[1]], ['z3', zones[2]]]) {
+          const zNode = resAtk.data?.viewer?.[alias]?.[0] || {};
+          const err5xxList = aggregateRows(zNode.err5xx);
+          const total5xx = err5xxList.reduce((acc, r) => acc + r.count, 0);
+          const list403 = aggregateRows(zNode.probes403 || []);
+          const list401405 = aggregateRows(zNode.probes401405 || []);
+
+          console.log(`\n    [${z.name}]`);
+          if (total5xx === 0) {
+            console.log('      5xx Origin Errors : 0 5xx origin errors (HEALTHY)');
+          } else {
+            const domainFlag = total5xx > 5 ? 'PATCH NEEDED' : 'WATCH (<=5 hits)';
+            console.log(`      5xx Origin Errors : ${total5xx} total hits -> ${domainFlag}`);
+            for (const r of err5xxList.slice(0, 6)) {
+              const rFlag = r.count > 5 ? ' [PATCH NEEDED]' : '';
+              console.log(`        - ${String(r.count).padStart(4)}x HTTP ${r.status} ${r.method} ${r.path} | ${topCountryOf(r)} | UA: ${r.topUa || '-'}${rFlag}`);
+            }
+          }
+
+          if (list403.length === 0) {
+            console.log('      Top 403 Blocks    : 0 blocked paths recorded');
+          } else {
+            console.log(`      Top 403 Blocks    : (${list403.reduce((a, r) => a + r.count, 0)} hits across top ${list403.length} routes)`);
+            for (const r of list403.slice(0, 6)) {
+              console.log(`        - ${String(r.count).padStart(4)}x 403 ${r.method} ${r.path} | ${topCountryOf(r)} | UA: ${r.topUa || '-'}`);
+            }
+          }
+
+          if (list401405.length === 0) {
+            console.log('      Top 401/405 Probes: 0 probes recorded');
+          } else {
+            console.log(`      Top 401/405 Probes: (${list401405.reduce((a, r) => a + r.count, 0)} hits across top ${list401405.length} routes)`);
+            for (const r of list401405.slice(0, 6)) {
+              console.log(`        - ${String(r.count).padStart(4)}x ${r.status} ${r.method} ${r.path} | ${topCountryOf(r)} | UA: ${r.topUa || '-'}`);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.log('    Attack/Anomaly digest error:', e.message);
     }
   } catch (e) {
     console.log('  WAF/Crawler query error:', e.message);
@@ -913,6 +1057,539 @@ async function runAudit() {
     }
   } catch (e) {
     console.log('  Stripe read error:', e.message);
+  }
+
+  console.log('\n--- PILLAR 8B: CROSS-PRODUCT FREE & PAID SIGNUPS + USAGE/ABANDONMENT LIFECYCLE LEDGER ---');
+  {
+    const FOURTEEN_DAYS_MS = 14 * 24 * 3600 * 1000;
+    const cutoff14d = Date.now() - FOURTEEN_DAYS_MS;
+    const rwEnvLocal = loadEnvFile('d:/Antigravity_RichardEwing.io/.env.local');
+    const cwEnvLocal = loadEnvFile('D:/Antigravity_CareerWin/careerwin-app/.env.local');
+    const exEnvLocal = loadEnvFile('D:/Antigravity_MNEMOSYNE/mnemosyne-app/.env.local');
+
+    const toMs = ts => {
+      if (!ts) return 0;
+      if (typeof ts === 'number') return ts > 1e12 ? ts : ts * 1000;
+      const parsed = Date.parse(ts);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    const fmtDate = ts => {
+      const ms = toMs(ts);
+      return ms > 0 ? new Date(ms).toISOString().slice(0, 10) : 'unknown';
+    };
+    const supaFetchAll = async (baseUrl, serviceKey, pathWithQuery, maxRows = 5000) => {
+      const cleanBase = String(baseUrl || '').replace(/\/+$/, '');
+      const sep = pathWithQuery.includes('?') ? '&' : '?';
+      const out = [];
+      const pageSize = 1000;
+      for (let offset = 0; offset < maxRows; offset += pageSize) {
+        const url = `${cleanBase}${pathWithQuery}${sep}limit=${pageSize}&offset=${offset}`;
+        let res = null;
+        let lastErr = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            res = await fetch(url, {
+              headers: {
+                apikey: serviceKey,
+                Authorization: `Bearer ${serviceKey}`,
+              },
+              signal: AbortSignal.timeout(8000),
+            });
+            lastErr = null;
+            if (res.ok || attempt === 1) break;
+          } catch (err) {
+            lastErr = err;
+            res = null;
+            if (attempt === 1) break;
+          }
+          await sleep(250);
+        }
+        if (lastErr) throw lastErr;
+        if (!res || !res.ok) {
+          throw new Error(`HTTP ${res ? res.status : 'NO_RESPONSE'} on ${pathWithQuery.split('?')[0]}`);
+        }
+        const batch = await res.json();
+        if (!Array.isArray(batch)) break;
+        out.push(...batch);
+        if (batch.length < pageSize) break;
+      }
+      return out;
+    };
+    const supaFetchAuthUsers = async (baseUrl, serviceKey) => {
+      const cleanBase = String(baseUrl || '').replace(/\/+$/, '');
+      const out = [];
+      for (let page = 1; page <= 5; page++) {
+        const res = await fetch(`${cleanBase}/auth/v1/admin/users?per_page=200&page=${page}`, {
+          headers: {
+            apikey: serviceKey,
+            Authorization: `Bearer ${serviceKey}`,
+          },
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} on /auth/v1/admin/users`);
+        }
+        const json = await res.json();
+        const users = Array.isArray(json?.users) ? json.users : (Array.isArray(json) ? json : []);
+        out.push(...users);
+        if (users.length < 200) break;
+      }
+      return out;
+    };
+
+    // System 1: Stripe Subscriptions & Paid Checkout Summary
+    console.log('\n  [System 1: Stripe Subscriptions & Paid Checkouts]');
+    try {
+      const stripeKey = stripQuotes(process.env.STRIPE_SECRET_KEY || rwEnvLocal.STRIPE_SECRET_KEY || repoEnv.STRIPE_SECRET_KEY || cwEnvLocal.STRIPE_SECRET_KEY || exEnvLocal.STRIPE_SECRET_KEY);
+      if (!stripeKey) {
+        console.log('    Skipped: STRIPE_SECRET_KEY not configured.');
+      } else {
+        const sHeaders = { Authorization: `Bearer ${stripeKey}` };
+        const [subsRes, sessRes] = await Promise.all([
+          fetch('https://api.stripe.com/v1/subscriptions?status=all&limit=50', { headers: sHeaders, signal: AbortSignal.timeout(8000) }).then(r => r.json()),
+          fetch('https://api.stripe.com/v1/checkout/sessions?limit=50', { headers: sHeaders, signal: AbortSignal.timeout(8000) }).then(r => r.json()),
+        ]);
+        if (subsRes.error) throw new Error(subsRes.error.message || 'Stripe subscriptions error');
+        if (sessRes.error) throw new Error(sessRes.error.message || 'Stripe sessions error');
+        const subs = subsRes.data || [];
+        const sessions = sessRes.data || [];
+        const statusCounts = {};
+        let activeMrrCents = 0;
+        for (const sub of subs) {
+          const st = sub.status || 'unknown';
+          statusCounts[st] = (statusCounts[st] || 0) + 1;
+          if (st === 'active' || st === 'trialing') {
+            for (const item of sub.items?.data || []) {
+              const unit = item.price?.unit_amount || 0;
+              const qty = item.quantity || 1;
+              const interval = item.price?.recurring?.interval || 'month';
+              activeMrrCents += interval === 'year' ? Math.round((unit * qty) / 12) : unit * qty;
+            }
+          }
+        }
+        const paidSessions = sessions.filter(s => s.payment_status === 'paid');
+        const paidTotalUsd = paidSessions.reduce((acc, s) => acc + (s.amount_total || 0), 0) / 100;
+        const statusStr = Object.entries(statusCounts).map(([k, v]) => `${k}: ${v}`).join(' | ') || 'none';
+        console.log(`    Subscriptions    : ${subs.length} total (${statusStr}) | Est Active MRR: $${(activeMrrCents / 100).toFixed(2)}`);
+        console.log(`    Paid Checkouts   : ${paidSessions.length} paid of ${sessions.length} recent sessions | Total Paid: $${paidTotalUsd.toFixed(2)}`);
+        for (const sub of subs.slice(0, 10)) {
+          const amt = (sub.items?.data || []).reduce((a, it) => a + (it.price?.unit_amount || 0) * (it.quantity || 1), 0) / 100;
+          console.log(`      - Sub ${sub.id} | status: ${sub.status} | $${amt.toFixed(2)} | created: ${fmtDate(sub.created)}`);
+        }
+        for (const ps of paidSessions.slice(0, 5)) {
+          const email = ps.customer_details?.email || ps.customer_email || 'guest';
+          console.log(`      - Paid Checkout | ${email} | $${((ps.amount_total || 0) / 100).toFixed(2)} ${(ps.currency || 'usd').toUpperCase()} | ${fmtDate(ps.created)}`);
+        }
+      }
+    } catch (e) {
+      console.log(`    Stripe lifecycle error: ${e.message}`);
+    }
+
+    // System 2: Exogram Supabase
+    console.log('\n  [System 2: Exogram (Supabase Auth + Usage Lifecycle)]');
+    try {
+      const exUrl = stripQuotes(exEnvLocal.SUPABASE_URL || exEnvLocal.NEXT_PUBLIC_SUPABASE_URL);
+      const exKey = stripQuotes(exEnvLocal.SUPABASE_SERVICE_ROLE_KEY || exEnvLocal.SUPABASE_SERVICE_KEY);
+      if (!exUrl || !exKey) {
+        console.log('    Skipped: Exogram Supabase credentials not found in mnemosyne-app/.env.local.');
+      } else {
+        const safeTable = async (label, q) => {
+          try {
+            return await supaFetchAll(exUrl, exKey, q, 5000);
+          } catch (err) {
+            console.log(`    [Warning] Exogram table ${label}: ${err.message}`);
+            return [];
+          }
+        };
+        const [authUsers, profileRows, memories, conversations, convMsgs, ledgerRows, apiKeys, apiUsage, oauthTokens] = await Promise.all([
+          supaFetchAuthUsers(exUrl, exKey),
+          safeTable('users', '/rest/v1/users?select=id,subscription_tier'),
+          safeTable('memories', '/rest/v1/memories?select=user_id,created_at&order=created_at.desc'),
+          safeTable('conversations', '/rest/v1/conversations?select=id,user_id'),
+          safeTable('conversation_messages', '/rest/v1/conversation_messages?select=conversation_id,role,created_at&role=eq.user&order=created_at.desc'),
+          safeTable('ledger_entries', '/rest/v1/ledger_entries?select=user_id,created_at&order=created_at.desc'),
+          safeTable('api_keys', '/rest/v1/api_keys?select=user_id,last_used_at,created_at&order=created_at.desc'),
+          safeTable('api_usage', '/rest/v1/api_usage?select=user_id,created_at&order=created_at.desc'),
+          safeTable('oauth_refresh_tokens', '/rest/v1/oauth_refresh_tokens?select=user_id,created_at&order=created_at.desc'),
+        ]);
+
+        const isExcludedExogram = email => {
+          const e = String(email || '').toLowerCase();
+          return (
+            e.endsWith('@exogram.ai') ||
+            e === 'richardewing1@gmail.com' ||
+            e.includes('@example.com') ||
+            e.includes('@mailinator.com') ||
+            e.includes('pentest') ||
+            e.includes('victim') ||
+            e.includes('prober')
+          );
+        };
+
+        const tierByUid = new Map();
+        for (const p of profileRows) tierByUid.set(String(p.id), p.subscription_tier || 'free');
+
+        const convOwner = new Map();
+        for (const c of conversations) {
+          if (c.id != null && c.user_id != null) convOwner.set(String(c.id), String(c.user_id));
+        }
+
+        const statsByUid = new Map();
+        const ensure = uid => {
+          const k = String(uid);
+          if (!statsByUid.has(k)) {
+            statsByUid.set(k, { msgs: 0, mems: 0, ledger: 0, api: 0, oauth: 0, latestMs: 0 });
+          }
+          return statsByUid.get(k);
+        };
+        const bump = (uid, field, ts) => {
+          if (uid == null) return;
+          const st = ensure(uid);
+          st[field] += 1;
+          const ms = toMs(ts);
+          if (ms > st.latestMs) st.latestMs = ms;
+        };
+
+        for (const m of convMsgs) {
+          const uid = convOwner.get(String(m.conversation_id));
+          if (uid) bump(uid, 'msgs', m.created_at);
+        }
+        for (const m of memories) bump(m.user_id, 'mems', m.created_at);
+        for (const l of ledgerRows) bump(l.user_id, 'ledger', l.created_at);
+        for (const k of apiKeys) bump(k.user_id, 'api', k.last_used_at || k.created_at);
+        for (const u of apiUsage) bump(u.user_id, 'api', u.created_at);
+        for (const o of oauthTokens) bump(o.user_id, 'oauth', o.created_at);
+
+        let excludedCount = 0;
+        const extUsers = [];
+        for (const u of authUsers) {
+          if (isExcludedExogram(u.email)) {
+            excludedCount++;
+            continue;
+          }
+          const uid = String(u.id);
+          const tier = String(tierByUid.get(uid) || 'free');
+          const isPaid = tier.toLowerCase() !== 'free' && tier.toLowerCase() !== 'none' && tier !== '';
+          const st = statsByUid.get(uid) || { msgs: 0, mems: 0, ledger: 0, api: 0, oauth: 0, latestMs: 0 };
+          const apiTotal = st.api + st.oauth;
+          const totalActions = st.msgs + st.mems + st.ledger + apiTotal;
+          let status = 'ABANDONED (0 actions)';
+          if (totalActions > 0) {
+            status = st.latestMs >= cutoff14d ? 'ACTIVE (<14d)' : 'USED & DORMANT (>=14d)';
+          }
+          extUsers.push({
+            email: u.email || uid,
+            createdMs: toMs(u.created_at),
+            tier,
+            isPaid,
+            status,
+            msgs: st.msgs,
+            mems: st.mems,
+            ledger: st.ledger,
+            api: apiTotal,
+            totalActions,
+            latestMs: st.latestMs,
+          });
+        }
+
+        const freeCount = extUsers.filter(u => !u.isPaid).length;
+        const paidCount = extUsers.filter(u => u.isPaid).length;
+        const activeCount = extUsers.filter(u => u.status === 'ACTIVE (<14d)').length;
+        const dormantCount = extUsers.filter(u => u.status === 'USED & DORMANT (>=14d)').length;
+        const abandonedCount = extUsers.filter(u => u.status === 'ABANDONED (0 actions)').length;
+        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic) | Free: ${freeCount} | Paid: ${paidCount}`);
+        console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED (0 actions): ${abandonedCount}`);
+
+        const engaged = extUsers.filter(u => u.totalActions > 0).sort((a, b) => b.latestMs - a.latestMs || b.totalActions - a.totalActions);
+        const newest10 = [...extUsers].sort((a, b) => b.createdMs - a.createdMs).slice(0, 10);
+        const shownEmails = new Set();
+        if (engaged.length > 0) {
+          console.log('    Active / Engaged External Users:');
+          for (const u of engaged.slice(0, 15)) {
+            shownEmails.add(u.email);
+            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | msgs:${u.msgs} mems:${u.mems} ledger:${u.ledger} api:${u.api} | joined:${fmtDate(u.createdMs)}`);
+          }
+        }
+        console.log('    Newest 10 External Signups:');
+        for (const u of newest10) {
+          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | msgs:${u.msgs} mems:${u.mems} ledger:${u.ledger} api:${u.api} | joined:${fmtDate(u.createdMs)}`);
+        }
+      }
+    } catch (e) {
+      console.log(`    Exogram Supabase error: ${e.message}`);
+    }
+
+    // System 3: CareerWin Supabase
+    console.log('\n  [System 3: CareerWin (Supabase Auth + Usage Lifecycle)]');
+    try {
+      const cwUrl = stripQuotes(cwEnvLocal.NEXT_PUBLIC_SUPABASE_URL || cwEnvLocal.SUPABASE_URL);
+      const cwKey = stripQuotes(cwEnvLocal.SUPABASE_SERVICE_ROLE_KEY || cwEnvLocal.SUPABASE_SERVICE_KEY);
+      if (!cwUrl || !cwKey) {
+        console.log('    Skipped: CareerWin Supabase credentials not found in careerwin-app/.env.local.');
+      } else {
+        const safeTable = async (label, q) => {
+          try {
+            return await supaFetchAll(cwUrl, cwKey, q, 5000);
+          } catch (err) {
+            console.log(`    [Warning] CareerWin table ${label}: ${err.message}`);
+            return [];
+          }
+        };
+        const [authUsers, profileRows, assets, jobTargets, reviewRuns, llmLedger, screenerMem] = await Promise.all([
+          supaFetchAuthUsers(cwUrl, cwKey),
+          safeTable('users', '/rest/v1/users?select=*'),
+          safeTable('assets', '/rest/v1/assets?select=user_id,created_at&order=created_at.desc'),
+          safeTable('job_targets', '/rest/v1/job_targets?select=user_id,created_at&order=created_at.desc'),
+          safeTable('resume_review_runs', '/rest/v1/resume_review_runs?select=user_id,created_at&order=created_at.desc'),
+          safeTable('llm_usage_ledger', '/rest/v1/llm_usage_ledger?select=user_id,created_at&order=created_at.desc'),
+          safeTable('user_screener_memory', '/rest/v1/user_screener_memory?select=user_id,updated_at&order=updated_at.desc'),
+        ]);
+
+        const isExcludedCareerWin = email => {
+          const e = String(email || '').toLowerCase();
+          return (
+            e.includes('richardewing') ||
+            e.endsWith('@exogram.ai') ||
+            e.endsWith('@careerwin.ai') ||
+            e.includes('@example.com')
+          );
+        };
+
+        const detectCwTier = row => {
+          if (!row || typeof row !== 'object') return { tier: 'free', isPaid: false };
+          const tierVal = row.subscription_tier || row.plan_tier || row.plan || row.tier || '';
+          const subStatus = String(row.subscription_status || row.stripe_subscription_status || '').toLowerCase();
+          const tierStr = String(tierVal || '').trim();
+          const lowerTier = tierStr.toLowerCase();
+          const hasPaidTier = Boolean(lowerTier && !['free', 'none', 'trial', 'basic'].includes(lowerTier));
+          const hasActiveSub = subStatus === 'active' || subStatus === 'trialing';
+          const isPaidFlag = Boolean(row.is_pro || row.is_paid || hasPaidTier || hasActiveSub);
+          return {
+            tier: isPaidFlag ? (tierStr || (hasActiveSub ? `paid(${subStatus})` : 'paid')) : (tierStr || 'free'),
+            isPaid: isPaidFlag,
+          };
+        };
+
+        const profileByUid = new Map();
+        for (const p of profileRows) {
+          const id = p.id || p.user_id;
+          if (id != null) profileByUid.set(String(id), p);
+        }
+
+        const statsByUid = new Map();
+        const ensure = uid => {
+          const k = String(uid);
+          if (!statsByUid.has(k)) {
+            statsByUid.set(k, { kits: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 });
+          }
+          return statsByUid.get(k);
+        };
+        const bump = (uid, field, ts) => {
+          if (uid == null) return;
+          const st = ensure(uid);
+          st[field] += 1;
+          const ms = toMs(ts);
+          if (ms > st.latestMs) st.latestMs = ms;
+        };
+
+        for (const a of assets) bump(a.user_id, 'kits', a.created_at);
+        for (const j of jobTargets) bump(j.user_id, 'jobs', j.created_at);
+        for (const r of reviewRuns) bump(r.user_id, 'aiRuns', r.created_at);
+        for (const l of llmLedger) bump(l.user_id, 'aiRuns', l.created_at);
+        for (const s of screenerMem) bump(s.user_id, 'screeners', s.updated_at);
+
+        let excludedCount = 0;
+        const extUsers = [];
+        for (const u of authUsers) {
+          if (isExcludedCareerWin(u.email)) {
+            excludedCount++;
+            continue;
+          }
+          const uid = String(u.id);
+          const prof = profileByUid.get(uid);
+          const { tier, isPaid } = detectCwTier(prof);
+          const resumeChars = String(prof?.master_resume_text || '').trim().length;
+          const st = statsByUid.get(uid) || { kits: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 };
+          let latestMs = st.latestMs;
+          if (resumeChars > 0 && latestMs === 0) {
+            latestMs = Math.max(toMs(prof?.updated_at), toMs(u.last_sign_in_at), toMs(u.created_at));
+          }
+          const totalActions = (resumeChars > 0 ? 1 : 0) + st.kits + st.jobs + st.aiRuns + st.screeners;
+          let status = 'ABANDONED (0 actions)';
+          if (totalActions > 0) {
+            status = latestMs >= cutoff14d ? 'ACTIVE (<14d)' : 'USED & DORMANT (>=14d)';
+          }
+          extUsers.push({
+            email: u.email || uid,
+            createdMs: toMs(u.created_at),
+            tier,
+            isPaid,
+            status,
+            resumeChars,
+            kits: st.kits,
+            jobs: st.jobs,
+            aiRuns: st.aiRuns,
+            screeners: st.screeners,
+            totalActions,
+            latestMs,
+          });
+        }
+
+        const freeCount = extUsers.filter(u => !u.isPaid).length;
+        const paidCount = extUsers.filter(u => u.isPaid).length;
+        const activeCount = extUsers.filter(u => u.status === 'ACTIVE (<14d)').length;
+        const dormantCount = extUsers.filter(u => u.status === 'USED & DORMANT (>=14d)').length;
+        const abandonedCount = extUsers.filter(u => u.status === 'ABANDONED (0 actions)').length;
+        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic) | Free: ${freeCount} | Paid: ${paidCount}`);
+        console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED (0 actions): ${abandonedCount}`);
+
+        const engaged = extUsers.filter(u => u.totalActions > 0).sort((a, b) => b.latestMs - a.latestMs || b.totalActions - a.totalActions);
+        const newest10 = [...extUsers].sort((a, b) => b.createdMs - a.createdMs).slice(0, 10);
+        if (engaged.length > 0) {
+          console.log('    Active / Engaged External Users:');
+          for (const u of engaged.slice(0, 15)) {
+            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | joined:${fmtDate(u.createdMs)}`);
+          }
+        }
+        console.log('    Newest 10 External Signups:');
+        for (const u of newest10) {
+          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | joined:${fmtDate(u.createdMs)}`);
+        }
+      }
+    } catch (e) {
+      console.log(`    CareerWin Supabase error: ${e.message}`);
+    }
+
+    // System 4: richardewing.io Clerk
+    console.log('\n  [System 4: richardewing.io (Clerk Auth + Entitlements)]');
+    try {
+      const clerkKey = stripQuotes(process.env.CLERK_SECRET_KEY || rwEnvLocal.CLERK_SECRET_KEY || repoEnv.CLERK_SECRET_KEY);
+      if (!clerkKey) {
+        console.log('    Skipped: CLERK_SECRET_KEY not configured.');
+      } else {
+        const list = [];
+        for (let page = 0; page < 20; page++) {
+          const offset = page * 100;
+          const res = await fetch(`https://api.clerk.com/v1/users?limit=100&offset=${offset}`, {
+            headers: { Authorization: `Bearer ${clerkKey}` },
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status} from Clerk API`);
+          const batch = await res.json();
+          if (!Array.isArray(batch)) break;
+          list.push(...batch);
+          if (batch.length < 100) break;
+        }
+        let excludedCount = 0;
+        const extUsers = [];
+        for (const u of list) {
+          const emails = (u.email_addresses || []).map(e => String(e.email_address || ''));
+          const primaryEmail = emails[0] || u.id;
+          if (emails.some(e => e.toLowerCase().includes('richardewing'))) {
+            excludedCount++;
+            continue;
+          }
+          const pm = u.public_metadata && typeof u.public_metadata === 'object' ? u.public_metadata : {};
+          const entKeys = Object.keys(pm).filter(k => {
+            const v = pm[k];
+            if (v == null || v === false || v === '' || v === 'free' || v === 'none') return false;
+            if (Array.isArray(v) && v.length === 0) return false;
+            return true;
+          });
+          const isPaid = entKeys.some(k => /(paid|pro|tier|plan|entitle|purchase|product|stripe|access|sprint|kit|playbook|academy|member|sub)/i.test(k));
+          const tier = isPaid ? `paid(${entKeys.slice(0, 2).join(',')})` : 'free';
+          const createdMs = toMs(u.created_at);
+          const lastSeenMs = Math.max(toMs(u.last_active_at), toMs(u.last_sign_in_at));
+          const returnedAfterSignup = lastSeenMs > 0 && (lastSeenMs - createdMs) >= 10 * 60 * 1000;
+          let status = 'ABANDONED / SINGLE-SESSION';
+          if (returnedAfterSignup) {
+            status = lastSeenMs >= cutoff14d ? 'ACTIVE (<14d)' : 'USED & DORMANT (>=14d)';
+          }
+          extUsers.push({
+            email: primaryEmail,
+            createdMs,
+            lastSeenMs,
+            tier,
+            isPaid,
+            status,
+          });
+        }
+        const freeCount = extUsers.filter(u => !u.isPaid).length;
+        const paidCount = extUsers.filter(u => u.isPaid).length;
+        const activeCount = extUsers.filter(u => u.status === 'ACTIVE (<14d)').length;
+        const dormantCount = extUsers.filter(u => u.status === 'USED & DORMANT (>=14d)').length;
+        const abandonedCount = extUsers.filter(u => u.status === 'ABANDONED / SINGLE-SESSION').length;
+        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal) | Free: ${freeCount} | Paid: ${paidCount}`);
+        console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED / SINGLE-SESSION: ${abandonedCount}`);
+        const newest10 = [...extUsers].sort((a, b) => b.createdMs - a.createdMs).slice(0, 10);
+        for (const u of newest10) {
+          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(14)} | ${u.status.padEnd(26)} | joined:${fmtDate(u.createdMs)} last:${fmtDate(u.lastSeenMs)}`);
+        }
+      }
+    } catch (e) {
+      console.log(`    Clerk error: ${e.message}`);
+    }
+
+    // System 5: richardewing.io Beehiiv Newsletter
+    console.log('\n  [System 5: richardewing.io (Beehiiv Subscribers & Reader Engagement)]');
+    try {
+      const bhKey = stripQuotes(process.env.BEEHIIV_API_KEY || rwEnvLocal.BEEHIIV_API_KEY || repoEnv.BEEHIIV_API_KEY);
+      const bhPub = stripQuotes(process.env.BEEHIIV_PUBLICATION_ID || rwEnvLocal.BEEHIIV_PUBLICATION_ID || repoEnv.BEEHIIV_PUBLICATION_ID);
+      if (!bhKey || !bhPub) {
+        console.log('    Skipped: BEEHIIV_API_KEY or BEEHIIV_PUBLICATION_ID not configured.');
+      } else {
+        const subs = [];
+        let totalResults = 0;
+        let totalPages = 1;
+        for (let page = 1; page <= 5 && page <= totalPages; page++) {
+          const url = `https://api.beehiiv.com/v2/publications/${encodeURIComponent(bhPub)}/subscriptions?limit=100&expand[]=stats&page=${page}`;
+          const res = await fetch(url, {
+            headers: { Authorization: `Bearer ${bhKey}` },
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status} from Beehiiv API`);
+          const json = await res.json();
+          const batch = Array.isArray(json?.data) ? json.data : [];
+          subs.push(...batch);
+          if (typeof json?.total_results === 'number') totalResults = json.total_results;
+          if (typeof json?.total_pages === 'number') totalPages = json.total_pages;
+          if (batch.length < 100) break;
+        }
+        const total = totalResults || subs.length;
+        let activeCnt = 0;
+        let pendingCnt = 0;
+        let inactiveCnt = 0;
+        let paidCnt = 0;
+        let activeReadersCnt = 0;
+        let dormantReadersCnt = 0;
+        for (const s of subs) {
+          const st = String(s.status || '').toLowerCase();
+          if (st === 'active') activeCnt++;
+          else if (st === 'pending' || st === 'validating') pendingCnt++;
+          else inactiveCnt++;
+          const tier = String(s.subscription_tier || 'free').toLowerCase();
+          if (tier !== 'free' && tier !== '') paidCnt++;
+          const stats = s.stats || {};
+          const sent = Number(stats.total_sent ?? stats.total_received ?? stats.emails_received ?? stats.emails_sent ?? 0);
+          const opens = Number(stats.total_unique_opened ?? stats.unique_opened ?? stats.opens ?? 0);
+          const openRate = Number(stats.open_rate ?? 0);
+          if (opens >= 1 || openRate > 0) activeReadersCnt++;
+          else if (sent > 0 && opens === 0) dormantReadersCnt++;
+        }
+        console.log(`    Summary          : Total: ${total} (inspected ${subs.length}) | Active: ${activeCnt} | Pending (abandoned confirm): ${pendingCnt} | Inactive: ${inactiveCnt} | Paid Tier: ${paidCnt}`);
+        console.log(`    Reader Lifecycle : Active Readers (>=1 open): ${activeReadersCnt} | Dormant (sent>0, 0 opens): ${dormantReadersCnt}`);
+        const newest10 = [...subs].sort((a, b) => toMs(b.created) - toMs(a.created)).slice(0, 10);
+        console.log('    Newest 10 Subscribers:');
+        for (const s of newest10) {
+          const stats = s.stats || {};
+          const opens = Number(stats.total_unique_opened ?? stats.unique_opened ?? stats.opens ?? 0);
+          const clicks = Number(stats.total_unique_clicked ?? stats.unique_clicked ?? stats.clicks ?? 0);
+          console.log(`      - ${String(s.email || s.id).padEnd(34)} | ${String(s.status || '-').padEnd(10)} | ${String(s.subscription_tier || 'free').padEnd(7)} | opens:${opens} clicks:${clicks} | joined:${fmtDate(s.created)}`);
+        }
+      }
+    } catch (e) {
+      console.log(`    Beehiiv error: ${e.message}`);
+    }
   }
 
   console.log('\n--- PILLAR 9A: CPU SHIELD VERIFICATION (7 PROBES) ---');

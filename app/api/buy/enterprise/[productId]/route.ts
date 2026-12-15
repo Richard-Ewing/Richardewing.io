@@ -5,8 +5,9 @@ import {
     buildBuyGateResponse,
     buildBuyStubResponse,
     isBuyPrefetchOrCrawler,
-    isHumanBuyClick,
+    mintBuyGateTokenParts,
     sanitizeBuySeg,
+    verifyBuyGateToken,
 } from '@/app/lib/buy-shield';
 
 export const dynamic = 'force-dynamic';
@@ -37,16 +38,29 @@ export async function GET(
     const rawSource = sanitizeBuySeg(reqUrl.searchParams.get('source') || 'direct', 'direct', 40);
     const safeProductId = sanitizeBuySeg(productId, 'item', 60);
 
-    if (!isHumanBuyClick(request, reqUrl)) {
-        const continueUrl = `/api/buy/enterprise/${encodeURIComponent(productId)}?source=${encodeURIComponent(rawSource)}&u=1`;
-        return buildBuyGateResponse(continueUrl);
+    const userAgent = request.headers.get('user-agent') || '';
+    const gateCtx = {
+        isEnterprise: true,
+        productId,
+        source: rawSource,
+        moduleId: '',
+        userAgent,
+    };
+
+    const isValidGate = await verifyBuyGateToken(reqUrl.searchParams.get('gt'), gateCtx);
+    if (!isValidGate) {
+        const baseHref = `/api/buy/enterprise/${encodeURIComponent(productId)}?source=${encodeURIComponent(rawSource)}`;
+        const { tsMs, sig } = await mintBuyGateTokenParts(gateCtx);
+        return buildBuyGateResponse(baseHref, tsMs, sig);
     }
 
     const stripeUrl = new URL(product.paymentLink, request.url);
     const isStripeTarget = stripeUrl.hostname.endsWith('stripe.com');
-    const cookieHeader = request.headers.get('cookie') || '';
+    const cookieHeader = (request.headers.get('cookie') || '').toLowerCase();
     const hasClerkCookie =
-        cookieHeader.includes('__session') || cookieHeader.includes('__clerk');
+        cookieHeader.includes('__session') ||
+        cookieHeader.includes('__clerk') ||
+        /__client_uat=(?!0(?:;|$))[^;]+/.test(cookieHeader);
 
     if (isStripeTarget && hasClerkCookie) {
         try {

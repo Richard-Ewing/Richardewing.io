@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { FileText, Key, Lock } from 'lucide-react';
-import { useUser } from '@clerk/nextjs';
 import { PRODUCTS } from '@/lib/products';
 
 interface CheckoutButtonProps {
@@ -16,7 +15,6 @@ interface CheckoutButtonProps {
 
 export default function CheckoutButton({ productId, label, icon = 'file', variant = 'primary', moduleId, source }: CheckoutButtonProps) {
     const [loading, setLoading] = useState<boolean>(false);
-    const { user } = useUser();
 
     const handleCheckout = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (!e.isTrusted || (typeof navigator !== 'undefined' && navigator.webdriver)) {
@@ -24,39 +22,24 @@ export default function CheckoutButton({ productId, label, icon = 'file', varian
         }
         setLoading(true);
         try {
-            const product = PRODUCTS[productId];
-            if (product?.paymentLink && typeof window !== 'undefined') {
-                const url = new URL(product.paymentLink, window.location.origin);
-                if (url.hostname.endsWith('stripe.com')) {
-                    const sanitizeSeg = (val: string, fallback: string, maxLen: number) =>
-                        val
-                            .replace(/--+/g, '-')
-                            .replace(/[^a-zA-Z0-9_-]/g, '')
-                            .replace(/^-+|-+$/g, '')
-                            .slice(0, maxLen) || fallback;
-                    const safeProductId = sanitizeSeg(productId, 'item', 60);
-                    if (user?.id) {
-                        const safeModuleId = moduleId ? sanitizeSeg(moduleId, 'mod', 40) : '';
-                        const referenceId =
-                            productId === 'single_module' && safeModuleId
-                                ? `${user.id}--module_${safeModuleId}`
-                                : `${user.id}--${safeProductId}`;
-                        url.searchParams.set('client_reference_id', referenceId.slice(0, 200));
-                    } else {
-                        const rawPath = window.location.pathname
-                            .replace(/^\/+|\/+$/g, '')
-                            .replace(/\//g, '_');
-                        const safeSource = sanitizeSeg(source || rawPath || 'button', 'button', 40);
-                        url.searchParams.set(
-                            'client_reference_id',
-                            `guest--${safeSource}--${safeProductId}`.slice(0, 200)
-                        );
-                    }
-                    if (user?.primaryEmailAddress?.emailAddress) {
-                        url.searchParams.set('prefilled_email', user.primaryEmailAddress.emailAddress);
-                    }
-                }
-                window.open(url.toString(), '_blank', 'noopener,noreferrer');
+            if (typeof window !== 'undefined' && productId) {
+                const sanitizeSeg = (val: string, fallback: string, maxLen: number) =>
+                    val
+                        .replace(/--+/g, '-')
+                        .replace(/[^a-zA-Z0-9_-]/g, '')
+                        .replace(/^-+|-+$/g, '')
+                        .slice(0, maxLen) || fallback;
+                const rawPath = window.location.pathname
+                    .replace(/^\/+|\/+$/g, '')
+                    .replace(/\//g, '_');
+                const safeSource = sanitizeSeg(source || rawPath || 'button', 'button', 40);
+                const safeModuleId =
+                    productId === 'single_module' && moduleId
+                        ? sanitizeSeg(moduleId, 'mod', 40)
+                        : '';
+                const moduleQuery = safeModuleId ? `&moduleId=${encodeURIComponent(safeModuleId)}` : '';
+                const buyUrl = `/api/buy/${encodeURIComponent(productId)}?source=${encodeURIComponent(safeSource)}${moduleQuery}`;
+                window.open(buyUrl, '_blank', 'noopener,noreferrer');
             }
         } finally {
             setTimeout(() => setLoading(false), 1000);
