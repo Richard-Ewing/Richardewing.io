@@ -7,7 +7,7 @@ const OG_IMAGE =
 export const metadata: Metadata = {
   title: 'Product Operating Model Diagnostic',
   description:
-    'Find out why fast AI prototypes still stall in engineering and lose money in production. Live R&D payroll waste check for CEOs and CPOs.',
+    'Fast AI prototypes stall in engineering and bleed gross margin in production. Run the live R&D payroll waste diagnostic for CEOs, CPOs, and CFOs.',
   alternates: {
     canonical: 'https://www.richardewing.io/advisory/product-operating-model-diagnostic',
   },

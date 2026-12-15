@@ -12,14 +12,94 @@ export async function generateStaticParams() {
     }));
 }
 
+const MODULE_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
+    'product-economics/5-4': { title: 'Feature Bloat & Sunset Protocol Course' },
+    'leadership-economics/14-2': { title: 'Peter Principle & Promotion Cost Course' },
+    'leadership-economics/14-4': { title: 'Attrition Economics & Talent Loss Cost' },
+    'exec-economics/13-6': { title: 'High-Performance Engineering Cultures' },
+    'leadership-economics/14-10': { title: 'Leadership Measurement & Eng Metrics' },
+    'ai-agent-architecture/19-15': { title: 'Agent Architecture Board Presentation' },
+    'agent-governance/21-12': { title: 'Agent Policy Engines & Shadow Limits' },
+    'agent-governance/21-4': { title: 'Hallucination Verification Economics' },
+    'agentic-governance/58-8': { title: 'Post-Mortem: Rejecting Self-Governance' },
+    'agent-governance/21-5': {
+        description: 'Agent delegation shifts human work into supervisory review queues. Detect silent logic failures and enforce 4 runtime governance laws.',
+    },
+    'ai-economics/24-2': {
+        description: 'Engineering teams overpay 60% to 85% for frontier reasoning on routine tasks. Cut the Turing Tax by routing work to right-sized models.',
+    },
+    'ai-economist/28-3': {
+        description: 'Quantify shadow AI expenses and unapproved agent integrations draining security and SaaS margins, then enforce practical vendor controls.',
+    },
+    'capstone/4-9': {
+        description: 'Executive AI startup case study covering burn-rate triage, inference unit economics, and commercialization gates for CEOs and CTOs.',
+    },
+    'capstone/4-11': {
+        description: 'Build an executive advisory practice with fixed-scope audit design, value-based sprint pricing, deliverables, and client governance.',
+    },
+    'capstone/4-12': {
+        description: 'Combine PDI, AUEB, APER, and EV-SE diagnostics into one repeatable executive audit workflow with concrete board timing benchmarks.',
+    },
+    'capstone/4-14': {
+        description: 'Install monthly R&D capital reviews, margin-linked engineering OKRs, and automated cost-drift dashboards that keep tech debt contained.',
+    },
+    'capstone/4-15': {
+        description: 'Complete an end-to-end R&D capital audit, peer review, and CFO-ready board presentation defending product unit economics and roadmap cuts.',
+    },
+    'strategic-leadership/22-2': {
+        description: 'Move from hands-on technical expert to strategic executive by replacing direct coding hours with capital allocation and organizational scale.',
+    },
+    'strategic-leadership/22-3': {
+        description: 'Build high-performance engineering teams using clear ownership boundaries, small-pod velocity metrics, and margin-linked hiring gates.',
+    },
+    'strategic-leadership/22-4': {
+        description: 'Quantify the payroll cost of micromanagement versus structured delegation, audit checkpoints, and single-owner decision rights.',
+    },
+    'strategic-leadership/22-5': {
+        description: 'Translate complex architecture risks into crisp CFO and board narratives that win budget approval without jargon or slide theater.',
+    },
+    'strategic-leadership/22-6': {
+        description: 'Calculate the ROI of structured staff-engineer coaching versus external senior hiring to raise output without inflating R&D payroll.',
+    },
+    'strategic-leadership/22-7': {
+        description: 'Resolve cross-functional product, sales, and engineering deadlocks using shared P&L scorecards and explicit trade-off escalation rules.',
+    },
+    'strategic-leadership/22-8': {
+        description: 'Lead major architecture and AI workflow migrations without stalling quarterly delivery or losing top senior engineers during rollout.',
+    },
+    'strategic-leadership/22-9': {
+        description: 'Treat engineering culture as a measurable capital asset tied to retention, incident recovery speed, and net revenue per engineer.',
+    },
+    'strategic-leadership/22-10': {
+        description: 'Separate reversible two-way product bets from irreversible one-way architecture commitments so teams ship fast without blind risk.',
+    },
+    'strategic-leadership/22-11': {
+        description: 'Cut async handoff latency and onboarding drag across distributed engineering teams using written specs and clear ownership zones.',
+    },
+    'strategic-leadership/22-12': {
+        description: 'Ring-fence R&D innovation budgets from core maintenance drag so new AI bets prove real payback before scaling headcount.',
+    },
+    'strategic-leadership/22-13': {
+        description: 'Run disciplined production outage, security breach, and margin-shock war rooms that protect customer trust and board confidence.',
+    },
+    'strategic-leadership/22-14': {
+        description: 'Establish verifiable AI safety boundaries, customer data guardrails, and executive accountability before regulatory audits arrive.',
+    },
+    'strategic-leadership/22-15': {
+        description: 'Synthesize team design, decision architecture, and board governance into one repeatable leadership operating model for CTOs and VPs.',
+    },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
     const { slug } = await params;
     const fullSlug = slug.join('/');
     const mod = getModule(fullSlug);
     if (!mod) return { title: `Module Not Found: ${fullSlug}`, description: `Curriculum module ${fullSlug} not found.` };
-    const strippedTitle = clampSeoTitle(mod.title, 42);
+    const override = MODULE_SEO_OVERRIDES[fullSlug];
+    const strippedTitle = clampSeoTitle(override?.title || mod.title, 42);
     let rawCore = strippedTitle;
-    if (fullSlug === 'agentic-governance/58-5') rawCore = 'Persistence vs Authority: Agentic Track';
+    if (override?.title) rawCore = override.title;
+    else if (fullSlug === 'agentic-governance/58-5') rawCore = 'Persistence vs Authority: Agentic Track';
     else if (fullSlug === 'agentic-governance/58-6') rawCore = 'The Transaction That Succeeds: Track 58';
     else if (fullSlug === 'agentic-governance/58-7') rawCore = 'Supervisory Review Queue: Track 58';
     else if (fullSlug === 'ai-product-economics/2-4') rawCore = 'RAG Architecture Economics: Product Track';
@@ -39,7 +119,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const takeawaysProse = Array.isArray((mod as any).takeaways) ? (mod as any).takeaways.join('. ') : '';
     const objectivesProse = Array.isArray((mod as any).objectives) ? (mod as any).objectives.join('. ') : '';
     const fallbackProse = [lessonProse, takeawaysProse, objectivesProse].filter(Boolean).join(' ');
-    const metaDescription = formatSeoDescription(mod.description, fallbackProse);
+    const metaDescription = override?.description
+        ? formatSeoDescription(override.description)
+        : formatSeoDescription(mod.description, fallbackProse);
     const ogUrl = `https://www.richardewing.io/api/og?title=${encodeURIComponent(mod.title)}&category=${encodeURIComponent(mod.trackName || 'Executive Curriculum')}`;
 
     return {

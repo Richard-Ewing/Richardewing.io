@@ -6,7 +6,7 @@ import InteractiveSystemsDiagram from '@/components/InteractiveSystemsDiagram';
 
 export const metadata: Metadata = {
     title: 'The Doctrine of Sovereignty',
-    description: 'Explore the core laws of software solvency: Capital Allocation > Agile Theater, and deterministic control over probabilistic drift.',
+    description: 'Core laws of software solvency: capital allocation over agile theater, and deterministic runtime control over probabilistic AI code drift.',
     alternates: { canonical: 'https://www.richardewing.io/doctrine' },
     openGraph: {
         title: 'The Doctrine of Sovereignty | Richard Ewing',

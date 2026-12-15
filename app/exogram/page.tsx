@@ -28,7 +28,7 @@ import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
 export const metadata: Metadata = {
   title: 'Exogram: Deterministic AI Memory Layer',
   description:
-    'Explore Exogram: persistent AI context, temporal state, and 3-gate runtime verification for product teams. View the 7-layer architecture and live sandbox.',
+    'Persistent AI memory, temporal state, and 3-gate runtime verification that stops silent agent hallucinations. Inspect the 7-layer stack and live sandbox.',
   alternates: {
     canonical: 'https://www.richardewing.io/exogram',
   },

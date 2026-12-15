@@ -4,7 +4,7 @@ import ToolServerHeader from '@/app/components/calculators/ToolServerHeader';
 import CFOCapitalizationTool from './content';
 
 export const metadata: Metadata = {
-    title: 'CFO R&D Capitalization & Section 174',
+    title: 'CFO R&D Capitalization & Sec. 174 Audit',
     description: 'Calculate the true financial breakdown of innovation R&D vs maintenance OpEx, quantifying tax impact, Section 174 amortization, and EBITDA adjustments.',
     keywords: [
         'CFO AI R&D capitalization',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         canonical: 'https://www.richardewing.io/tools/cfo-capitalization-audit',
     },
     openGraph: {
-        title: 'CFO R&D Capitalization Calculator | Richard Ewing',
+        title: 'CFO R&D Capitalization & Sec. 174 Audit | Richard Ewing',
         description: 'Audit R&D capital efficiency and Section 174 tax exposure for technology companies.',
         url: 'https://www.richardewing.io/tools/cfo-capitalization-audit',
         type: 'website',

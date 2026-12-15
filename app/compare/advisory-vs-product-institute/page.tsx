@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Product+Institute&category=Operating+Model+Comparison&readingTime=Updated+Nov+2026&ml=Speed&mv=14-Day+Surgery';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Product Institute',
+  title: { absolute: 'Richard Ewing vs. Product Institute: Backlog Sprints' },
   description:
     'Honest comparison between Product Institute training courses and Richard Ewing 14-day backlog surgery ($2,500) for CEOs and VPs of Product.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-product-institute',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Product Institute | Richard Ewing',
+    title: 'Richard Ewing vs. Product Institute: Backlog Sprints',
     description:
       'Compare multi-month product management training academies against 14-day operator backlog cuts and margin fixes ($2,500).',
     url: 'https://www.richardewing.io/compare/advisory-vs-product-institute',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Product Institute | Richard Ewing',
+    title: 'Richard Ewing vs. Product Institute: Backlog Sprints',
     description:
       'Compare multi-month product management training academies against 14-day operator backlog cuts and margin fixes ($2,500).',
     images: [OG_IMAGE],

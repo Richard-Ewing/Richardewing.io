@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI Prompts Break After Model Updates',
-    description: 'Find out why foundation model updates break production prompts, how to catch semantic drift early, and how to build regression tests for LLMs.',
+    description: 'Silent foundation model updates break production JSON outputs and tool calls overnight. Pin model snapshots and run automated regression suites.',
     keywords: [
         'why ai prompts break', 'model version depreciation', 'llm semantic drift',
         'openai model update broke my app', 'prompt regression testing', 'anthropic prompt changes'

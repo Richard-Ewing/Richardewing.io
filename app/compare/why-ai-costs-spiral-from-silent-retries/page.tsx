@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI Costs Spike from Retries',
-    description: 'Find out why your AI API bill spikes even when traffic stays flat, how silent retry loops burn tokens, and how to configure deterministic cost caps.',
+    description: 'AI API bills spike 40%+ even on flat user traffic when silent timeout retries multiply token spend. Set strict retry budgets and circuit breakers.',
     keywords: [
         'ai retry loops token cost', 'inference retry spiral', 'why ai api bill spikes',
         'silent api retries', 'openai retry costs', 'ai timeout cost multiplier'

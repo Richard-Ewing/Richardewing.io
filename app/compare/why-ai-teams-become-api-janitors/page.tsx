@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why Engineers Babysit AI Prompts All Day',
-    description: 'Find out why your engineering team became API janitors, how prompt tuning eats sprint velocity, and how to stop treating AI maintenance as R&D.',
+    description: 'Constant prompt tuning and model babysitting turns high-paid product engineers into API janitors. Reclassify AI upkeep out of innovation R&D.',
     keywords: [
         'api janitors', 'prompt engineering maintenance', 'why ai slows down developers',
         'r&d line item lie', 'ai maintenance vs innovation', 'prompt tuning engineering tax'

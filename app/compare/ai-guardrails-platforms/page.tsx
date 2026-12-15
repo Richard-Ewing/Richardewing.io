@@ -8,20 +8,20 @@ import { Shield, AlertTriangle, DollarSign, ArrowRight, Lock, Check, X } from 'l
 const OG_IMAGE = 'https://www.richardewing.io/api/og?title=Top+AI+Guardrails+Platforms+%26+Tools&category=AI+Governance+2026';
 
 export const metadata: Metadata = {
-    title: 'Top AI Guardrails Platforms & Tools',
-    description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+    title: 'AI Guardrails Platforms: Price & Latency',
+    description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on latency, pricing, and pre-execution action controls before you buy.',
     keywords: ['AI guardrails comparison', 'Lakera Guard review', 'Galileo AI pricing', 'Invariant Labs review', 'AI governance platform', 'best AI guardrails 2026', 'Lakera vs Galileo', 'AI agent security platform', 'AI guardrails pricing', 'NeMo Guardrails alternative', 'Zenity AI review', 'Endor Labs AI review', 'AI coding governance', 'runtime governance vs guardrails'],
     openGraph: {
-        title: 'Top AI Guardrails Platforms & Tools | Richard Ewing',
-        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+        title: 'AI Guardrails Platforms: Price & Latency | Richard Ewing',
+        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on latency, pricing, and pre-execution action controls before you buy.',
         url: 'https://www.richardewing.io/compare/ai-guardrails-platforms',
         type: 'article',
         images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Top AI Guardrails Platforms & Tools' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Top AI Guardrails Platforms & Tools | Richard Ewing',
-        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on real pricing, speed, and action controls before buying.',
+        title: 'AI Guardrails Platforms: Price & Latency | Richard Ewing',
+        description: 'Compare Lakera, Guardrails AI, NeMo, Galileo, Holistic AI, and Exogram on latency, pricing, and pre-execution action controls before you buy.',
         images: [OG_IMAGE],
     },
     alternates: { canonical: 'https://www.richardewing.io/compare/ai-guardrails-platforms' },

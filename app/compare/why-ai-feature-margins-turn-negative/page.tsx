@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI Features Lose Margins',
-    description: 'Find out why bundling AI features into flat-rate SaaS subscriptions destroys profit margins and how to transition toward profitable outcome pricing.',
+    description: 'Bundling variable AI compute into flat-rate SaaS seats destroys gross margin on power users. Shift to hybrid credits and outcome pricing.',
     keywords: [
         'ai feature gross margin collapse', 'negative carry ai features', 'why ai features lose money',
         'saas pricing for ai features', 'token cost vs subscription price', 'ai unit economics margin'

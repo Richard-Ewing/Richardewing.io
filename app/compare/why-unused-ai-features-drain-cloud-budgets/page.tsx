@@ -6,8 +6,8 @@ import EmergencyTriageCard from '@/components/EmergencyTriageCard';
 import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
-    title: 'Why Unused AI Features Drain Cloud Budgets',
-    description: 'Find out why low-usage AI features burn thousands in idle cloud and vector database costs, how to spot zombie compute, and when to sunset features.',
+    title: 'Why Unused AI Features Drain Cloud Spend',
+    description: 'Low-adoption AI features burn thousands every month on idle GPUs and vector indexes. Identify zombie compute and sunset zero-ROI features.',
     keywords: [
         'zombie ai features', 'why vector database costs so much', 'idle ai compute drain',
         'unused ai feature costs', 'embedding sync cloud bill', 'sunset ai features'

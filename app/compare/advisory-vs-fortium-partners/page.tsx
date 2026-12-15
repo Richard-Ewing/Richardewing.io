@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Fortium+Partners&category=PE+Leadership+Comparison&readingTime=Updated+Nov+2026&ml=Fixed+Audit&mv=%2415%2C000+in+14+Days';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Fortium Partners',
+  title: { absolute: 'Richard Ewing vs. Fortium Partners: Interim vs. Sprint' },
   description:
     'Honest comparison between Fortium Partners interim IT executives and Richard Ewing fixed-scope 14-day PE margin audits ($15,000) and strategic retainers.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-fortium-partners',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Fortium Partners | Richard Ewing',
+    title: 'Richard Ewing vs. Fortium Partners: Interim vs. Sprint',
     description:
       'Compare interim CIO and CISO executive placements against fixed-fee 14-day AI margin, pricing, and First 100 Days cash plans.',
     url: 'https://www.richardewing.io/compare/advisory-vs-fortium-partners',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Fortium Partners | Richard Ewing',
+    title: 'Richard Ewing vs. Fortium Partners: Interim vs. Sprint',
     description:
       'Compare interim CIO and CISO executive placements against fixed-fee 14-day AI margin, pricing, and First 100 Days cash plans.',
     images: [OG_IMAGE],

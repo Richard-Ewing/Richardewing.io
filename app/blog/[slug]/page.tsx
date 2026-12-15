@@ -18,7 +18,7 @@ import { CANONICAL_CONCEPTS } from '@/app/lib/concept-corpus';
 import { clampSeoTitle, formatSeoDescription, resolveProseGatedCanonical } from '@/app/lib/seo-metadata';
 import { BLOG_SLUG_REDIRECTS } from '@/app/lib/article-redirects';
 
-const BLOG_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+const BLOG_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
     'ai-economics-how-intelligent-systems-make-and-lose-money': {
         title: 'AI Economics: SaaS Profit vs Token Losses',
         description: 'Break down why $29 SaaS AI features lose money on heavy users, how retry loops inflate API bills, and how CFOs and CTOs protect gross margin.',
@@ -95,6 +95,161 @@ const BLOG_SEO_OVERRIDES: Record<string, { title: string; description: string }>
         title: 'Meta Muse Code vs Cursor & Antigravity',
         description: 'Compare Meta Muse Code, Cursor, and Google Antigravity across multi-agent runtime isolation, PR review queues, and real engineering economics.',
     },
+    'the-ai-economist-product-strategy-when-build-costs-drop': {
+        title: 'Product Strategy When Build Costs Drop',
+    },
+    'the-ai-coding-tool-battle-is-moving-somewhere-more-important-than-code': {
+        title: 'AI Coding Battle Moves Beyond Code Gen',
+    },
+    'how-context-engines-power-ai-career-intelligence': {
+        title: 'Context Engines & AI Career Intelligence',
+    },
+    'how-to-prevent-context-loss-in-ai-applications': {
+        title: 'Prevent Memory Loss in AI Applications',
+    },
+    'giving-ai-bigger-memory-window-confused-worker-inbox': {
+        title: 'Why Bigger AI Context Windows Backfire',
+    },
+    'how-to-protect-production-databases-from-unauthorized-ai-agent-actions': {
+        title: 'Stop Unauthorized AI Database Actions',
+    },
+    'ai-economics-crisis-hidden-costs-2026': {
+        title: 'AI Coding Tools: $58K/Engineer Liability',
+    },
+    'ai-agent-production-failures-2026': {
+        title: 'Why 88% of AI Agent Projects Fail Live',
+    },
+    'eu-ai-act-compliance-checklist-2026': {
+        title: 'EU AI Act Checklist: 88% Shadow AI Risk',
+    },
+    'your-claude-api-bill-is-destroying-your-margins': {
+        title: 'Why Your Claude API Bill Kills Margins',
+    },
+    'autonomous-ai-agent-deterministic-control-plane': {
+        title: 'Deterministic Control Plane for Agents',
+    },
+    'b2b-saas-coordination-tax-saas-engineering-margins': {
+        title: 'Coordination Tax: Hiring Hurts Margin',
+    },
+    'the-product-p-l-test-why-your-ai-feature-is-bleeding-cash': {
+        title: 'Product P&L Test: AI Cash-Bleed Audit',
+    },
+    'what-is-vibe-coding': {
+        title: 'What Is Vibe Coding? Hidden Tech Debt',
+    },
+    'vibe-coding-debt-the-silent-killer-of-ai-native-startups': {
+        title: 'Vibe Coding Debt Kills AI Startups',
+    },
+    'calculating-technical-debt-ebitda-impact-private-equity': {
+        title: 'Technical Debt EBITDA Impact in PE M&A',
+    },
+    'how-to-translate-dora-metrics-into-financial-technical-debt': {
+        title: 'Translate DORA Metrics to Tech Debt Cost',
+    },
+    'roai-is-the-new-roi-why-cfos-are-killing-your-ai-pilots-in-2026': {
+        title: 'ROAI: Why CFOs Kill Unprofitable Pilots',
+    },
+    'technical-debt-governance-frameworks-for-ai-startups': {
+        title: 'Tech Debt Governance for AI Startups',
+    },
+    'ai-unit-economics-30-minutes': {
+        title: 'Calculate AI Unit Economics in 30 Mins',
+    },
+    'pe-due-diligence-red-flags': {
+        title: '5 Red Flags in PE Technical Diligence',
+    },
+    'rag-architecture-costs': {
+        title: 'Hidden RAG Architecture & Vector Costs',
+    },
+    'engineering-economics-startup-stages': {
+        title: '$0 to $10M ARR Engineering Economics',
+    },
+    'ai-observability-cost': {
+        title: 'AI Observability Wastes 25% of Budget',
+    },
+    'prompt-engineering-economics': {
+        title: 'Prompt Engineering ROI & Token Savings',
+    },
+    'portfolio-company-engineering-kpis': {
+        title: '7 Engineering KPIs for PE Portfolios',
+    },
+    'vc-technology-assessment-framework': {
+        title: 'VC Diligence: Spot Fake Startup Demos',
+    },
+    'capex-opex-software-capitalization': {
+        title: 'Software CapEx vs OpEx Guide for CTOs',
+    },
+    'outsourcing-contractor-economics': {
+        title: 'When Contractors Cost More Than FTEs',
+    },
+    'build-vs-buy-decision-framework': {
+        title: 'Build vs Buy: Engineering Cost Model',
+    },
+    'conways-law-economic-impact': {
+        title: 'Conway Law Economic Impact on Eng Orgs',
+    },
+    'cost-of-delay-framework': {
+        title: 'Cost of Delay: Unmeasured Backlog Tax',
+    },
+    'team-sizing-economics': {
+        title: 'Team Sizing: When Hiring Slows Delivery',
+    },
+    'cloud-cost-governance': {
+        title: 'Cloud Cost Governance Policies That Work',
+    },
+    'devops-roi-measurement': {
+        title: 'Measuring DevOps ROI Beyond Deploys',
+    },
+    'experimentation-economics': {
+        title: 'A/B Testing Economics & Experiment ROI',
+    },
+    'technical-product-manager-economics': {
+        title: 'Technical PMs Save Eng Teams $500K/Yr',
+    },
+    'mvp-economics': {
+        title: 'MVP Economics: What Version 1 Should Cost',
+    },
+    'churn-engineering-impact': {
+        title: 'How Code Quality Drives Customer Churn',
+    },
+    'soc2-compliance-cost': {
+        title: 'SOC 2 Compliance: Real Cost & Payback',
+    },
+    'security-debt-compound': {
+        title: 'Security Debt: Compounding Liability',
+    },
+    'dependency-vulnerability-economics': {
+        title: 'Economics of Dependency Vulnerabilities',
+    },
+    'api-security-cost-analysis': {
+        title: 'API Security: Breach Cost vs Prevention',
+    },
+    'compliance-automation-roi': {
+        title: 'Why Manual Compliance Costs 5x More',
+    },
+    'ml-pipeline-cost-management': {
+        title: 'ML Pipeline Economics Beyond Training',
+    },
+    'ma-integration-failures': {
+        title: 'Why 60% of Tech M&A Integrations Fail',
+    },
+    'due-diligence-ai-assessment': {
+        title: 'AI M&A Due Diligence: What to Assess',
+        description: 'Assess model risk, token COGS, IP training rights, and hidden AI maintenance carry before signing a software acquisition LOI.',
+    },
+    'api-design-economics': {
+        title: 'API Design: How Bad APIs Cost $100K/Yr',
+    },
+    'technical-cofounder-economics': {
+        title: 'Technical Co-Founder vs Outsourcing',
+    },
+    'startup-infrastructure-spend': {
+        title: 'Startup Infrastructure Spend Benchmarks',
+    },
+    'innovation-tax-calculator': {
+        title: 'Innovation Tax Calculator & R&D Audit',
+        description: 'Calculate how much engineering payroll funds maintenance drag instead of new revenue features, with CFO-grade ROI benchmarks.',
+    },
 };
 
 export const dynamicParams = false;
@@ -127,7 +282,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const canonicalURL = resolveProseGatedCanonical(article.canonicalUrl, selfUrl, article.content || '');
     const override = BLOG_SEO_OVERRIDES[slug];
     const baseTitle = override ? clampSeoTitle(override.title, 42) : clampSeoTitle(article.title, 42);
-    const metaDescription = override
+    const metaDescription = override?.description
         ? formatSeoDescription(override.description)
         : formatSeoDescription(article.excerpt, article.content || '');
     const ogUrl = `https://www.richardewing.io/api/og?title=${encodeURIComponent(article.title)}&category=${encodeURIComponent(article.category || 'Executive Briefing')}`;

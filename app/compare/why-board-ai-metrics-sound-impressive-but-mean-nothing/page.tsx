@@ -6,8 +6,8 @@ import EmergencyTriageCard from '@/components/EmergencyTriageCard';
 import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
-    title: 'Why Boardroom AI Metrics Mean Nothing',
-    description: 'Find out why boards and investors are rejecting vanity AI metrics, how output volume hides margin decay, and which financial KPIs to present.',
+    title: 'Why Boardroom AI Metrics Miss Margin',
+    description: 'Boards and PE investors reject vanity prompt counts and lines-of-code slides that hide margin decay. Present ROAI, gross margin, and payback.',
     keywords: [
         'board ai metrics', 'ai vanity metrics', 'boardroom ai theater',
         'how to report ai to board', 'ai roi board presentation', 'engineering productivity board metrics'

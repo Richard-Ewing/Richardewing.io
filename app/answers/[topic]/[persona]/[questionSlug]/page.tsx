@@ -38,9 +38,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const query = queries.find(q => q.questionSlug === p.questionSlug);
     if (!query) return {};
 
+    const ANSWER_DESC_OVERRIDES: Record<string, string> = {
+        'why-google-organic-traffic-dropped-40-percent-2026-aeo-geo':
+            'Google AI Overviews, ChatGPT Search, and Perplexity answer generic definitions in chat, shifting buyer clicks to interactive tools and benchmarks.',
+        'hire-vp-engineering-vs-cto':
+            'Hire a CTO for core architecture, IP, and product bets. Hire a VP of Engineering past 15 to 25 engineers to scale delivery and predictability.',
+        'software-entropy':
+            'Software entropy compounds into 40% to 70% maintenance payroll drag when teams ship code faster than they delete dead paths. Quantify the P&L tax.',
+        'ic-vs-management-engineering-job-levels':
+            'Promoting top Senior Engineers into management destroys throughput when IC and manager tracks lack equal pay bands. Compare L5 to L8 career ladders.',
+    };
     const baseTitle = clampSeoTitle(query.seoTitle ?? query.questionHeadline, 42);
-    const metaDesc = p.questionSlug === 'why-google-organic-traffic-dropped-40-percent-2026-aeo-geo'
-        ? 'Google AI Overviews, ChatGPT Search, and Perplexity answer generic definitions in chat, shifting buyer clicks to interactive tools and benchmarks.'
+    const metaDesc = ANSWER_DESC_OVERRIDES[p.questionSlug]
+        ? formatSeoDescription(ANSWER_DESC_OVERRIDES[p.questionSlug])
         : formatSeoDescription(query.answerHtml);
     const ogUrl = `https://www.richardewing.io/api/og?title=${encodeURIComponent(query.questionHeadline)}&category=${encodeURIComponent(topicData.topicName || 'Executive Briefing')}`;
 

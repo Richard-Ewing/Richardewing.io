@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Big-4+Audits&category=Audit+Scope+Comparison&readingTime=Updated+Dec+2026&ml=Price+Ceiling&mv=%240+Hourly+Overrun';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Big-4 Tech Audits',
+  title: { absolute: 'Richard Ewing vs. Big-4: Fixed-Fee Tech & PE Audits' },
   description:
     'Compare open-ended hourly Big-4 IT and PE diligence audits against a capped $15,000 14-day operator audit. Live overrun check.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-big4',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Big-4 Tech Audits | Richard Ewing',
+    title: 'Richard Ewing vs. Big-4: Fixed-Fee Tech & PE Audits',
     description:
       'Compare Big-4 hourly consulting scopes against zero-overrun fixed-fee software margin and backlog audits.',
     url: 'https://www.richardewing.io/compare/advisory-vs-big4',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Big-4 Tech Audits | Richard Ewing',
+    title: 'Richard Ewing vs. Big-4: Fixed-Fee Tech & PE Audits',
     description:
       'Compare Big-4 hourly consulting scopes against zero-overrun fixed-fee software margin and backlog audits.',
     images: [OG_IMAGE],

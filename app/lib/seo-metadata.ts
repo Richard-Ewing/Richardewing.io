@@ -16,10 +16,49 @@ const TRAILING_DANGLING_WORDS = new Set([
   'do', 'does', 'did', 'has', 'have', 'had', 'how', 'why', 'what',
   'when', 'where', 'who', 'whom', 'whose', 'that', 'which', 'your',
   'our', 'their', 'its', 'my', 'his', 'her', 'this', 'these', 'those',
-  'not', 'no', 'than', 'then', 'if', 'whether', 'while',
+  'you', 'we', 'they', 'he', 'she', 'it', 'them', 'us', 'him',
+  'not', 'no', 'than', 'then', 'if', 'whether', 'while', 'until', 'unless',
+  'because', 'since', 'although', 'though', 'beyond', 'including',
   'rather', 'instead', 'such', 'both', 'each', 'all', 'every',
-  'some', 'any', 'many', 'most', 'other', 'another', 'wasting'
+  'some', 'any', 'many', 'most', 'least', 'more', 'less', 'very', 'too',
+  'also', 'even', 'only', 'just', 'still', 'already', 'never', 'always',
+  'often', 'usually', 'other', 'another', 'wasting',
+  // Unambiguous dangling participles that cannot end a complete sentence
+  'moving', 'overcoming', 'shifting', 'turning', 'driving', 'forcing',
+  'causing', 'building', 'using', 'running', 'taking', 'making', 'showing',
+  'giving', 'finding', 'getting', 'keeping', 'setting', 'putting', 'holding',
+  'leading', 'relying', 'depending', 'trying', 'going', 'coming', 'starting',
+  'ending', 'looking', 'dealing', 'coping', 'deploying', 'impacting',
+  'focusing', 'asserting', 'delegating',
+  // Unambiguous dangling adjectives, adverbs, and transitive verbs that never end a complete English sentence
+  'true', 'operational', 'financial', 'external', 'variable', 'technical',
+  'generalized', 'specialized', 'automated', 'autonomous', 'single', 'new',
+  'long', 'direct', 'corporate', 'structural', 'compounding', 'fundamentally',
+  'permanently', 'architecturally', 'operationally', 'financially', 'technically',
+  'prevent', 'prevents', 'include', 'includes', 'become', 'becomes',
+  'eliminate', 'eliminates', 'avoid', 'avoids', 'reduce', 'reduces',
+  'create', 'creates', 'measure', 'measures', 'calculate', 'calculates',
+  'protect', 'protects', 'enforce', 'enforces', 'govern', 'governs',
+  'compare', 'compares', 'assess', 'assesses', 'evaluate', 'evaluates',
+  'mitigate', 'mitigates', 'identify', 'identifies', 'detect', 'detects',
+  'quantify', 'quantifies', 'solve', 'solves', 'optimize', 'optimizes',
+  'achieve', 'achieves', 'improve', 'improves', 'maintain', 'maintains',
+  'handle', 'handles', 'prove', 'proves', 'defend', 'defends', 'align', 'aligns',
+  'require', 'requires', 'allow', 'allows', 'enable', 'enables', 'ensure', 'ensures',
+  'destroy', 'destroys', 'erode', 'erodes', 'inflate', 'inflates', 'expose', 'exposes',
+  'trigger', 'triggers', 'generate', 'generates', 'produce', 'produces',
+  'deliver', 'delivers', 'provide', 'provides', 'offer', 'offers', 'contain', 'contains',
+  'explain', 'explains', 'define', 'defines', 'describes', 'justifies'
 ]);
+
+const DANGLING_MULTIWORD_PATTERNS = [
+  /\s+(?:might|could|would|should|will|can|must|may)\s+(?:cost|pay|spend|lose|burn|waste|take|make|give|show|use|run|build|ship|cut|fix|save|fail|break|stall|drift)$/i,
+  /\s+(?:simultaneously|automatically|often|usually|always|never)\s+(?:costs|pays|spends|loses|burns|takes|makes|causes|drives|creates|forces|breaks|fails)$/i,
+  /\s+to\s+(?:cost|pay|spend|lose|burn|waste|take|make|give|show|use|run|build|ship|cut|fix|save|stop|keep|hold|turn|shift|move|change|scale|audit|track|control|manage|price|model|hire|launch|adopt|migrate|route|cache|compress|block)$/i,
+  /\s+(?:take|takes|taking)\s+the\s+path$/i,
+  /\s+because\s+(?:new|most|many|some|all|your|our|their)?\s*(?:hires|teams|users|agents|models|engineers|leaders|founders|systems|tools)$/i,
+  /\s+(?:a|an|the)\s+[a-z]+-(?:accurate|driven|ready|grade|level|scale|stage|based|first|native|centric|oriented|focused|specific|heavy|light|powered|enabled|backed|led|wide|long|term|free|only|safe|proof|aware|agnostic)$/i,
+];
 
 const BRAND_SUFFIX = ' | Richard Ewing';
 
@@ -27,6 +66,7 @@ export function sanitizeHwsText(input: string): string {
   return (input || '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/[\u2014\u2013]/g, ': ')
+    .replace(/\s*;\s*([a-z])/g, (_, ch: string) => `. ${ch.toUpperCase()}`)
     .replace(/\s*;\s*/g, '. ')
     .replace(/\bunlock(?:s|ed|ing)?\b/gi, 'access')
     .replace(/\bdelve(?:s|d|ing)?\b/gi, 'examine')
@@ -68,23 +108,29 @@ function stripDanglingTail(phrase: string): string {
     .replace(/\s+(?:the|a|an|all|top|these|those)\s+\d+$/i, '')
     .trim();
 
-  let words = preCleaned
-    .split(/\s+/)
-    .filter(Boolean);
-
-  while (words.length > 2) {
-    const lastClean = words[words.length - 1].toLowerCase().replace(/[^a-z0-9.]/g, '');
-    if (TRAILING_DANGLING_WORDS.has(lastClean)) {
-      words.pop();
-    } else {
-      break;
+  let prev = '';
+  let current = preCleaned;
+  while (current !== prev) {
+    prev = current;
+    for (const pat of DANGLING_MULTIWORD_PATTERNS) {
+      current = current.replace(pat, '').trim();
     }
+    const words = current.split(/\s+/).filter(Boolean);
+    while (words.length > 2) {
+      const lastClean = words[words.length - 1].toLowerCase().replace(/[^a-z0-9.]/g, '');
+      if (TRAILING_DANGLING_WORDS.has(lastClean)) {
+        words.pop();
+      } else {
+        break;
+      }
+    }
+    current = words.join(' ')
+      .replace(/\s+(?:the|a|an|all|top|these|those)\s+\d+$/i, '')
+      .replace(/[\s,:;\-+/|&]+$/g, '')
+      .trim();
   }
 
-  return words.join(' ')
-    .replace(/\s+(?:the|a|an|all|top|these|those)\s+\d+$/i, '')
-    .replace(/[\s,:;\-+/|&]+$/g, '')
-    .trim();
+  return current;
 }
 
 /**
@@ -192,6 +238,23 @@ function stripHtmlHeadings(input: string): string {
     .trim();
 }
 
+function isCompleteSentenceFragment(fragment: string): boolean {
+  const clean = fragment.replace(/[.!?]+$/, '').trim();
+  if (clean.length < 24) return false;
+  // Never accept lowercase mid-clause fragments
+  if (!/^[A-Z0-9$"]/.test(clean)) return false;
+  const words = clean.split(/\s+/);
+  // Reject noun-phrase stubs cut before their verb (e.g., "The comprehensive audit", "The structural policies")
+  if (words.length <= 5 && /^(?:the|a|an)\b/i.test(clean) && !/\b(?:is|are|was|were|costs?|cuts?|stops?|shows?|proves?|fixes?|kills?|drains?|measures?|calculates?|quantifies?|reveals?|builds?|protects?|prevents?|reduces?|eliminates?|scales?|fails?)\b/i.test(clean)) {
+    return false;
+  }
+  // Reject dangling subordinating or prepositional clauses cut before their main clause (e.g., "When migrating to the cloud", "For an Engineering Manager")
+  if (/^(?:when|while|if|unless|until|because|since|although|though|before|after|for|with|without|through|across|during|among|between|under|over|into|from|toward|towards|about|around)\b/i.test(clean) && !clean.includes(',')) {
+    return false;
+  }
+  return true;
+}
+
 function clampSinglePass(text: string, minLen: number, maxLen: number): string {
   const sliceWindow = text.slice(0, maxLen - 1);
   const clauseMarkers = [', ', ': ', ' - ', ' while ', ' where ', ' including ', ' across ', ' without ', ' before '];
@@ -292,7 +355,14 @@ export function formatSeoDescription(raw: string, fallbackProse?: string): strin
   // If primary text had more sentences after `accumulated`, try combining with a clean trimmed clause from the next sentence
   if (accumulated && accumulated.length < MIN_LEN && cleaned.length > accumulated.length + 10) {
     const trimmedCombined = clampToRange(cleaned, MIN_LEN, MAX_LEN);
-    if (trimmedCombined.length >= MIN_LEN && trimmedCombined.length <= MAX_LEN) {
+    const appendedTail = trimmedCombined.startsWith(accumulated)
+      ? trimmedCombined.slice(accumulated.length).trim()
+      : trimmedCombined;
+    if (
+      trimmedCombined.length >= MIN_LEN &&
+      trimmedCombined.length <= MAX_LEN &&
+      isCompleteSentenceFragment(appendedTail)
+    ) {
       return trimmedCombined;
     }
   }
@@ -314,9 +384,10 @@ export function formatSeoDescription(raw: string, fallbackProse?: string): strin
           combined = next;
           if (combined.length >= MIN_LEN) return combined;
         } else {
-          // Try trimming `combined + s` cleanly into [MIN_LEN, MAX_LEN]; if too short, keep scanning
+          // Only accept a trimmed second sentence if the appended tail itself forms a complete clause
           const trimmed = clampToRange(`${combined} ${s}`, MIN_LEN, MAX_LEN);
-          if (trimmed.length >= MIN_LEN && trimmed.length <= MAX_LEN) {
+          const appendedTail = trimmed.startsWith(combined) ? trimmed.slice(combined.length).trim() : trimmed;
+          if (trimmed.length >= MIN_LEN && trimmed.length <= MAX_LEN && isCompleteSentenceFragment(appendedTail)) {
             return trimmed;
           }
           continue;
@@ -336,7 +407,22 @@ export function formatSeoDescription(raw: string, fallbackProse?: string): strin
     const guardOptions = [
       'Includes field-tested engineering benchmarks and board-ready financial diagnostics.',
       'Includes concrete diagnostic thresholds and executive decision rules.',
-      'Includes field-tested engineering economics and governance benchmarks for enterprise technical leaders and finance teams.',
+      'Includes CFO-grade unit economics and governance benchmarks.',
+      'Includes board-ready audit metrics and cost thresholds.',
+      'Includes CFO-grade benchmarks and cost rules.',
+      'Includes board-ready diagnostic benchmarks.',
+      'Includes concrete executive benchmarks.',
+      'Includes board-ready audit metrics.',
+      'Built for CFOs, CTOs, and VPs.',
+      'Built for CFOs and CTOs.',
+      'Built for tech leaders.',
+      'CFO and CTO benchmark.',
+      'Executive benchmark.',
+      'Board-ready metric.',
+      'Operator playbook.',
+      'Executive guide.',
+      'CFO benchmark.',
+      'Audit metric.',
     ];
     for (const tail of guardOptions) {
       const candidate = ensureTerminalPeriod(`${base} ${tail}`);

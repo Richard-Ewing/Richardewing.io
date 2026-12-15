@@ -21,8 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const skill = getSkillBySlug(slug);
     if (!skill) return {};
 
-    const cleanTitle = skill.title;
-    const rawCore = cleanTitle.endsWith('System') || cleanTitle.length > 35 ? cleanTitle : `${cleanTitle} System`;
+    const SKILL_TITLE_OVERRIDES: Record<string, string> = {
+        'verification-burden-collapse': 'Verification Burden Governance System',
+        'deterministic-agentic-engineering': 'Deterministic Agentic Engineering Skill',
+    };
+    const cleanTitle = SKILL_TITLE_OVERRIDES[slug] || skill.title;
+    const rawCore = SKILL_TITLE_OVERRIDES[slug]
+        ? cleanTitle
+        : (cleanTitle.endsWith('System') || cleanTitle.length > 35 ? cleanTitle : `${cleanTitle} System`);
     const baseTitle = clampSeoTitle(rawCore, 42);
     const skillFallback = [
         ...(skill.whatBreaks || []),

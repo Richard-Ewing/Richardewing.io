@@ -51,9 +51,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         };
     }
 
+    const ARTICLE_TITLE_OVERRIDES: Record<string, string> = {
+        'things-i-got-wrong-founders-post-mortem': 'AI Founder Post-Mortem: What I Got Wrong',
+        'cursor-vs-google-antigravity-production-ai': 'Cursor vs Google Antigravity in Prod',
+        'ai-economist-leading-product-strategy-zero-cost': 'Product Strategy Beyond Story Points',
+        'software-cost-zero-product-economist': 'Software Phase Transition: Zero-Cost Code',
+    };
     const selfUrl = `https://www.richardewing.io/articles/${article.slug}`;
     const canonicalUrl = resolveProseGatedCanonical(article.externalUrl, selfUrl, article.content || '');
-    const rawTitle = article.title.length < 18 ? `${article.title}: AI Governance Framework` : article.title;
+    const rawTitle = ARTICLE_TITLE_OVERRIDES[article.slug]
+        || (article.title.length < 18 ? `${article.title}: AI Governance Framework` : article.title);
     const baseTitle = clampSeoTitle(rawTitle, 44);
     const metaDescription = formatSeoDescription(article.description, article.content || '');
     const ogUrl = `https://www.richardewing.io/api/og?title=${encodeURIComponent(article.title)}&category=${encodeURIComponent(article.source || 'Published Work')}`;

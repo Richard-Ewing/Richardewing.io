@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why Copilot Did Not Cut Headcount',
-    description: 'Learn why purchasing GitHub Copilot subscriptions did not reduce software engineering payroll and what operational metrics leaders should track instead.',
+    description: 'Buying GitHub Copilot seats fails to shrink engineering payroll when code review and rework grow faster than output. Track real R&D yield.',
     keywords: [
         'why copilot did not reduce headcount', 'ai coding tools engineering productivity',
         'copilot real roi engineering', 'cursor developer headcount impact',

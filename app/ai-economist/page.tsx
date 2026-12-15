@@ -11,14 +11,14 @@ import {
 import { ArrowRight, BookOpen, FileText, CheckCircle2, Compass, Landmark, Scale, Network } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'The AI Economist: Capital Allocation',
+  title: 'AI Economist: Inference Capital Allocation',
   description:
     'Category-defining methodology bridging finance, architecture, and product leadership to ensure enterprise AI investments generate durable cash flow.',
   alternates: {
     canonical: 'https://www.richardewing.io/ai-economist',
   },
   openGraph: {
-    title: 'The AI Economist: Capital Allocation | Richard Ewing',
+    title: 'AI Economist: Inference Capital Allocation | Richard Ewing',
     description:
       'Why the transition from deterministic code to probabilistic models requires an AI Economist to protect software margins and allocate R&D capital.',
     url: 'https://www.richardewing.io/ai-economist',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The AI Economist: Capital Allocation | Richard Ewing',
+    title: 'AI Economist: Inference Capital Allocation | Richard Ewing',
     description:
       'Category-defining methodology bridging finance, architecture, and product leadership to protect software margins.',
     images: ['https://www.richardewing.io/api/og?title=The+AI+Economist+Methodology&category=Canonical+Definition'],

@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Bain+Advisory&category=PE+Diligence+Comparison&readingTime=Updated+Nov+2026&ml=Margin+Proof&mv=%2415%2C000+in+14+Days';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Bain Tech Advisory',
+  title: { absolute: 'Richard Ewing vs. Bain: Fixed-Fee AI & PE Diligence' },
   description:
-    'Updated November 2026 comparison between Bain commercial market diligence and Richard Ewing fixed-fee 14-day software margin and AI cost audits ($15,000).',
+    'Compare Bain commercial market diligence against Richard Ewing fixed-fee 14-day software margin and AI cost audits ($15,000 flat fee).',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-bain',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Bain Tech Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. Bain: Fixed-Fee AI & PE Diligence',
     description:
       'Compare commercial market-sizing studies against hands-on 14-day checks of gross margin, engineering payroll drag, and AI delivery costs.',
     url: 'https://www.richardewing.io/compare/advisory-vs-bain',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Bain Tech Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. Bain: Fixed-Fee AI & PE Diligence',
     description:
       'Compare commercial market-sizing studies against hands-on 14-day checks of gross margin, engineering payroll drag, and AI delivery costs.',
     images: [OG_IMAGE],
