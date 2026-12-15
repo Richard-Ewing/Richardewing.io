@@ -5,8 +5,9 @@ import {
     buildBuyGateResponse,
     buildBuyStubResponse,
     isBuyPrefetchOrCrawler,
-    isHumanBuyClick,
+    mintBuyGateTokenParts,
     sanitizeBuySeg,
+    verifyBuyGateToken,
 } from '@/app/lib/buy-shield';
 
 export const dynamic = 'force-dynamic';
@@ -36,20 +37,33 @@ export async function GET(
     const reqUrl = new URL(request.url);
     const rawSource = sanitizeBuySeg(reqUrl.searchParams.get('source') || 'direct', 'direct', 40);
     const safeProductId = sanitizeBuySeg(productId, 'item', 60);
-    const moduleId = reqUrl.searchParams.get('moduleId');
+    const moduleId = productId === 'single_module' ? reqUrl.searchParams.get('moduleId') : null;
     const safeModuleId = moduleId ? sanitizeBuySeg(moduleId, 'mod', 40) : '';
 
-    if (!isHumanBuyClick(request, reqUrl)) {
+    const userAgent = request.headers.get('user-agent') || '';
+    const gateCtx = {
+        isEnterprise: false,
+        productId,
+        source: rawSource,
+        moduleId: safeModuleId,
+        userAgent,
+    };
+
+    const isValidGate = await verifyBuyGateToken(reqUrl.searchParams.get('gt'), gateCtx);
+    if (!isValidGate) {
         const moduleQuery = safeModuleId ? `&moduleId=${encodeURIComponent(safeModuleId)}` : '';
-        const continueUrl = `/api/buy/${encodeURIComponent(productId)}?source=${encodeURIComponent(rawSource)}${moduleQuery}&u=1`;
-        return buildBuyGateResponse(continueUrl);
+        const baseHref = `/api/buy/${encodeURIComponent(productId)}?source=${encodeURIComponent(rawSource)}${moduleQuery}`;
+        const { tsMs, sig } = await mintBuyGateTokenParts(gateCtx);
+        return buildBuyGateResponse(baseHref, tsMs, sig);
     }
 
     const stripeUrl = new URL(product.paymentLink, request.url);
     const isStripeTarget = stripeUrl.hostname.endsWith('stripe.com');
-    const cookieHeader = request.headers.get('cookie') || '';
+    const cookieHeader = (request.headers.get('cookie') || '').toLowerCase();
     const hasClerkCookie =
-        cookieHeader.includes('__session') || cookieHeader.includes('__clerk');
+        cookieHeader.includes('__session') ||
+        cookieHeader.includes('__clerk') ||
+        /__client_uat=(?!0(?:;|$))[^;]+/.test(cookieHeader);
 
     if (isStripeTarget && hasClerkCookie) {
         try {
@@ -60,9 +74,10 @@ export async function GET(
                 ),
             ]);
             if (authResult?.userId) {
-                const referenceId = safeModuleId
-                    ? `${authResult.userId}--module_${safeModuleId}`
-                    : `${authResult.userId}--${safeProductId}`;
+                const referenceId =
+                    productId === 'single_module' && safeModuleId
+                        ? `${authResult.userId}--module_${safeModuleId}`
+                        : `${authResult.userId}--${safeProductId}`;
                 stripeUrl.searchParams.set('client_reference_id', referenceId.slice(0, 200));
             }
         } catch {

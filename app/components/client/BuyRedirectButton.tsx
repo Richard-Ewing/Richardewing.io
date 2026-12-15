@@ -18,14 +18,7 @@ export default function BuyRedirectButton({
     if (!e.isTrusted || (typeof navigator !== 'undefined' && navigator.webdriver)) {
       return;
     }
-    let targetHref = href;
-    if (targetHref.startsWith('/api/buy/')) {
-      const separator = targetHref.includes('?') ? '&' : '?';
-      if (!/[?&]u=1(?:&|$)/.test(targetHref)) {
-        targetHref = `${targetHref}${separator}u=1`;
-      }
-    }
-    window.open(targetHref, '_blank', 'noopener,noreferrer');
+    window.open(href, '_blank', 'noopener,noreferrer');
   };
 
   const mergedClassName = className.includes('cursor-pointer')

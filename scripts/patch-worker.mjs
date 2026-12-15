@@ -276,7 +276,20 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 }
             });
         }
-        const __rwUrl = new URL(request.url);
+        let __rwUrl;
+        try {
+            __rwUrl = new URL(request.url);
+        } catch {
+            return new Response("Bad Request", {
+                status: 400,
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8",
+                    "Cache-Control": "private, no-store",
+                    "Cloudflare-CDN-Cache-Control": "no-store",
+                    "CDN-Cache-Control": "no-store"
+                }
+            });
+        }
         const __rwPath = __rwUrl.pathname;
         const __rwLowerPath = __rwPath.toLowerCase();
         if (__rwLowerPath.startsWith("/__rw_edge_cache/") || __rwLowerPath.startsWith("/cdn-cgi/_edge_")) {
@@ -351,7 +364,11 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 });
             }
             const __rwBuyCookie = (request.headers.get("cookie") || "").toLowerCase();
-            const __rwBuyHasClerk = __rwBuyCookie.includes("__session") || __rwBuyCookie.includes("__clerk");
+            const __rwHasNonZeroUat = /__client_uat=(?!0(?:;|$))[^;]+/.test(__rwBuyCookie);
+            const __rwBuyHasClerk =
+                __rwBuyCookie.includes("__session") ||
+                __rwBuyCookie.includes("__clerk") ||
+                __rwHasNonZeroUat;
             if ((__rwBuyMethod === "GET" || __rwBuyMethod === "HEAD") && !__rwBuyHasClerk) {
                 const __rwIsEnterprise = __rwLowerPath.startsWith("/api/buy/enterprise/");
                 const __rwPrefixLen = __rwIsEnterprise ? "/api/buy/enterprise/".length : "/api/buy/".length;
@@ -383,18 +400,62 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         .slice(0, maxLen) || fallback;
                 const __rwSafeSource = __rwSanitizeSeg(__rwUrl.searchParams.get("source") || "direct", "direct", 40);
                 const __rwSafeProd = __rwSanitizeSeg(__rwRawProductId, "item", 60);
-                const __rwIsHumanClick =
-                    __rwUrl.searchParams.get("u") === "1" ||
-                    request.headers.get("sec-fetch-user") === "?1";
-                if (!__rwIsHumanClick) {
+                const __rwRawModuleId = (!__rwIsEnterprise && __rwRawProductId === "single_module") ? (__rwUrl.searchParams.get("moduleId") || "") : "";
+                const __rwSafeModuleId = __rwRawModuleId ? __rwSanitizeSeg(__rwRawModuleId, "mod", 40) : "";
+                const __rwRawUa = request.headers.get("user-agent") || "";
+                const __rwUaSlice = __rwRawUa.slice(0, 80);
+                const __rwGateSecret = "rw-buy-gate-v2:" + ((env && (env.CLERK_SECRET_KEY || env.STRIPE_WEBHOOK_SECRET)) || "rw-buy-gate-v2-2026-12");
+                const __rwSignGate = async (tsVal) => {
+                    const enc = new TextEncoder();
+                    const key = await crypto.subtle.importKey(
+                        "raw",
+                        enc.encode(__rwGateSecret),
+                        { name: "HMAC", hash: "SHA-256" },
+                        false,
+                        ["sign"]
+                    );
+                    const msg = \`\${__rwIsEnterprise ? "ent" : "std"}|\${__rwRawProductId}|\${__rwSafeSource}|\${__rwSafeModuleId}|\${tsVal}|\${__rwUaSlice}\`;
+                    const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode(msg));
+                    return Array.from(new Uint8Array(sigBuf))
+                        .map((b) => b.toString(16).padStart(2, "0"))
+                        .join("")
+                        .slice(0, 32);
+                };
+                const __rwVerifyGate = async (gtVal) => {
+                    if (typeof gtVal !== "string" || !gtVal) return false;
+                    const parts = gtVal.split(".");
+                    if (parts.length !== 3) return false;
+                    const [tsStr, sigHex, proof] = parts;
+                    if (!/^\\d{12,15}$/.test(tsStr) || !/^[0-9a-f]{32}$/.test(sigHex) || !/^(?:kbd|p[1-9]\\d{0,4})$/.test(proof)) {
+                        return false;
+                    }
+                    const tsNum = Number(tsStr);
+                    if (!Number.isSafeInteger(tsNum)) return false;
+                    const ageMs = Date.now() - tsNum;
+                    if (ageMs < 250 || ageMs > 300000) return false;
+                    const expectedSig = await __rwSignGate(tsNum);
+                    if (expectedSig.length !== sigHex.length) return false;
+                    let diff = 0;
+                    for (let i = 0; i < expectedSig.length; i++) {
+                        diff |= expectedSig.charCodeAt(i) ^ sigHex.charCodeAt(i);
+                    }
+                    return diff === 0;
+                };
+                const __rwIsValidGate = await __rwVerifyGate(__rwUrl.searchParams.get("gt"));
+                if (!__rwIsValidGate) {
                     const __rwSafePath = (__rwIsEnterprise ? "/api/buy/enterprise/" : "/api/buy/") + encodeURIComponent(__rwRawProductId);
-                    const __rwContinueUrl = \`\${__rwSafePath}?source=\${encodeURIComponent(__rwSafeSource)}&u=1\`;
-                    const __rwSerializedContinueUrl = JSON.stringify(__rwContinueUrl)
+                    const __rwModuleQuery = __rwSafeModuleId ? \`&moduleId=\${encodeURIComponent(__rwSafeModuleId)}\` : "";
+                    const __rwBaseHref = \`\${__rwSafePath}?source=\${encodeURIComponent(__rwSafeSource)}\${__rwModuleQuery}\`;
+                    const __rwGateTs = Date.now();
+                    const __rwGateSig = await __rwSignGate(__rwGateTs);
+                    const __rwSerializeJs = (v) => JSON.stringify(v)
                         .replace(/</g, "\\\\u003c")
                         .replace(/>/g, "\\\\u003e")
                         .replace(/\\u2028/g, "\\\\u2028")
                         .replace(/\\u2029/g, "\\\\u2029");
-                    const __rwGateHtml = \`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Secure Checkout Verification</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF9F6;color:#1a1a1a;font-family:system-ui,-apple-system,sans-serif;padding:24px}.card{max-width:460px;width:100%;background:#ffffff;border:1px solid #d4d0c5;border-radius:16px;padding:32px;box-shadow:0 8px 30px rgba(30,41,36,0.08)}.eyebrow{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1f3b2c;margin-bottom:10px}h1{font-size:22px;margin:0 0 10px;line-height:1.25}p{font-size:14px;line-height:1.6;color:#526058;margin:0 0 22px}.btn{display:inline-block;width:100%;box-sizing:border-box;text-align:center;padding:14px 20px;border-radius:10px;background:#1f3b2c;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}.btn:hover{background:#162e26}.back{display:block;text-align:center;margin-top:14px;font-size:12px;color:#526058;text-decoration:underline}</style></head><body><main class="card"><div class="eyebrow">Richard Ewing Advisory Checkout</div><h1>Continue to Secure Stripe Checkout</h1><p>Confirm below to open your secure Stripe checkout session.</p><button type="button" class="btn" id="rw-buy-continue">Continue to Secure Stripe Checkout -&gt;</button><noscript><p style="margin-top:12px;font-size:12px;color:#7f1d1d">Enable JavaScript to continue to secure Stripe checkout.</p></noscript><a class="back" href="/services">Return to Services</a></main><script>(function(){var btn=document.getElementById("rw-buy-continue");if(!btn)return;btn.addEventListener("click",function(e){if(!e.isTrusted||navigator.webdriver)return;window.location.assign(\${__rwSerializedContinueUrl});});})();</script></body></html>\`;
+                    const __rwSerializedBaseHref = __rwSerializeJs(__rwBaseHref);
+                    const __rwSerializedSig = __rwSerializeJs(__rwGateSig);
+                    const __rwGateHtml = \`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Secure Checkout Verification</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF9F6;color:#1a1a1a;font-family:system-ui,-apple-system,sans-serif;padding:24px}.card{max-width:460px;width:100%;background:#ffffff;border:1px solid #d4d0c5;border-radius:16px;padding:32px;box-shadow:0 8px 30px rgba(30,41,36,0.08)}.eyebrow{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1f3b2c;margin-bottom:10px}h1{font-size:22px;margin:0 0 10px;line-height:1.25}p{font-size:14px;line-height:1.6;color:#526058;margin:0 0 22px}.btn{display:inline-block;width:100%;box-sizing:border-box;text-align:center;padding:14px 20px;border-radius:10px;background:#1f3b2c;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:opacity .15s ease,background-color .15s ease}.btn:hover:not(:disabled){background:#162e26}.btn:disabled{opacity:.72;cursor:wait}.status{min-height:18px;margin:10px 0 0;font-size:12px;color:#526058;text-align:center}.back{display:block;text-align:center;margin-top:14px;font-size:12px;color:#526058;text-decoration:underline}</style></head><body><main class="card"><div class="eyebrow">Richard Ewing Advisory Checkout</div><h1>Continue to Secure Stripe Checkout</h1><p>Confirm below to open your secure Stripe checkout session.</p><button type="button" class="btn" id="rw-buy-continue" disabled aria-busy="true">Continue to Secure Stripe Checkout -&gt;</button><p class="status" id="rw-buy-status" aria-live="polite"></p><noscript><p style="margin-top:12px;font-size:12px;color:#7f1d1d">Enable JavaScript to continue to secure Stripe checkout.</p></noscript><a class="back" href="/services">Return to Services</a></main><script>(function(){var btn=document.getElementById("rw-buy-continue");if(!btn)return;var st=document.getElementById("rw-buy-status");var baseHref=\${__rwSerializedBaseHref};var ts=\${__rwGateTs};var sig=\${__rwSerializedSig};var loadedAt=Date.now();var downAt=0,downX=0,downY=0;setTimeout(function(){btn.disabled=false;btn.removeAttribute("aria-busy");},300);window.addEventListener("pageshow",function(ev){if(ev.persisted&&btn){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="Continue to Secure Stripe Checkout ->";if(st)st.textContent="";}});btn.addEventListener("pointerdown",function(e){if(!e.isTrusted)return;var r=btn.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){downAt=Date.now();downX=Math.round(e.clientX);downY=Math.round(e.clientY);}});btn.addEventListener("click",function(e){if(!e.isTrusted||navigator.webdriver)return;var now=Date.now();if(now-loadedAt<260){if(st)st.textContent="Confirming session... click again.";return;}var proof="";if(e.detail===0){proof="kbd";}else if(downAt>0){var holdMs=now-downAt;if(holdMs>=0&&(downX>0||downY>0)){proof="p"+Math.min(9999,Math.max(1,holdMs));}}if(!proof){if(st)st.textContent="Please press and release the button to continue.";return;}btn.disabled=true;btn.textContent="Opening Stripe Checkout...";var sep=baseHref.indexOf("?")>=0?"&":"?";window.location.assign(baseHref+sep+"gt="+ts+"."+sig+"."+proof);});})();</script></body></html>\`;
                     return new Response(__rwBuyMethod === "HEAD" ? null : __rwGateHtml, {
                         status: 200,
                         headers: {
@@ -467,6 +528,9 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 __rwLowerPath.includes("xmlrpc") ||
                 __rwLowerPath.includes("msmtprc") ||
                 __rwLowerPath.includes("credentials.json") ||
+                __rwLowerPath.includes("credentials.yaml") ||
+                __rwLowerPath.includes("deployment-config.json") ||
+                __rwLowerPath.startsWith("/var/log/") ||
                 __rwLowerPath.includes("docker-compose") ||
                 __rwLowerPath.includes("/api/aws/bedrock")
             )
