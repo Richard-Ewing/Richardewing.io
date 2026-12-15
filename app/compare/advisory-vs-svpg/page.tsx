@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+SVPG+Coaching&category=Product+Leadership+Comparison&readingTime=Updated+Dec+2026&ml=Turnaround&mv=14+Days+Fixed';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. SVPG Coaching',
+  title: { absolute: 'Richard Ewing vs. SVPG: P&L Sprints vs. Coaching' },
   description:
     'Compare Richard Ewing 14-day product P&L turnaround sprints against Silicon Valley Product Group (SVPG) operating model coaching.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-svpg',
   },
   openGraph: {
-    title: 'Richard Ewing vs. SVPG Coaching | Richard Ewing',
+    title: 'Richard Ewing vs. SVPG: P&L Sprints vs. Coaching',
     description:
       'When your company needs long-term product culture coaching vs. a blunt 14-day P&L and backlog turnaround.',
     url: 'https://www.richardewing.io/compare/advisory-vs-svpg',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. SVPG Coaching | Richard Ewing',
+    title: 'Richard Ewing vs. SVPG: P&L Sprints vs. Coaching',
     description:
       'When your company needs long-term product culture coaching vs. a blunt 14-day P&L and backlog turnaround.',
     images: [OG_IMAGE],

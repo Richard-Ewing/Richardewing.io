@@ -4,7 +4,7 @@ import ToolServerHeader from '@/app/components/calculators/ToolServerHeader';
 import SLMBreakEvenTool from './content';
 
 export const metadata: Metadata = {
-    title: 'SLM Fine-Tuning vs Hosted API Break-Even',
+    title: 'SLM vs Hosted API Break-Even Calculator',
     description: 'Calculate the monthly query volume where self-hosting a fine-tuned Small Language Model (SLM) on AWS/GCP beats proprietary frontier model APIs.',
     keywords: [
         'SLM break-even calculator',

@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Crosslake&category=PE+Diligence+Comparison&readingTime=Updated+Dec+2026&ml=Fixed+Audit&mv=%2415%2C000+14-Day';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Crosslake PE Audit',
+  title: { absolute: 'Richard Ewing vs. Crosslake: PE Technical Diligence' },
   description:
     'Compare Richard Ewing $15,000 fixed-scope PE diligence against Crosslake multi-team technical due diligence for mid-market software deals.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-crosslake',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Crosslake PE Audit | Richard Ewing',
+    title: 'Richard Ewing vs. Crosslake: PE Technical Diligence',
     description:
       'Compare fast 14-day $15,000 fixed PE diligence against institutional multi-squad diligence engagements.',
     url: 'https://www.richardewing.io/compare/advisory-vs-crosslake',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Crosslake PE Audit | Richard Ewing',
+    title: 'Richard Ewing vs. Crosslake: PE Technical Diligence',
     description:
       'Compare fast 14-day $15,000 fixed PE diligence against institutional multi-squad diligence engagements.',
     images: [OG_IMAGE],

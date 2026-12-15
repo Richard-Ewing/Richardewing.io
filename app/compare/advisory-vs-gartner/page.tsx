@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Gartner&category=Advisory+Seat+Comparison&readingTime=Updated+Nov+2026&ml=Direct+Execution&mv=%24450+to+%242%2C500';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Gartner Advisory',
+  title: { absolute: 'Richard Ewing vs. Gartner: Sprints vs. Seat Licenses' },
   description:
-    'Updated Nov 2026 guide comparing annual Gartner research seats against Richard Ewing pay-per-decision pricing, roadmap, and QBR working sprints.',
+    'Compare annual Gartner research seats against Richard Ewing pay-per-decision pricing, roadmap, and QBR working sprints for tech leaders.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-gartner',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Gartner Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. Gartner: Sprints vs. Seat Licenses',
     description:
       'Compare annual analyst research seats and market reports against direct 14-day repricing, backlog cuts, and board QBR work built on your numbers.',
     url: 'https://www.richardewing.io/compare/advisory-vs-gartner',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Gartner Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. Gartner: Sprints vs. Seat Licenses',
     description:
       'Compare annual analyst research seats and market reports against direct 14-day repricing, backlog cuts, and board QBR work built on your numbers.',
     images: [OG_IMAGE],

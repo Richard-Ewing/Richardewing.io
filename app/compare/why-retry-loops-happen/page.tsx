@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI Retry Loops Happen',
-    description: 'Discover why autonomous coding agents enter runaway retry loops, how prompt ambiguity triggers repeated failures, and how to stop token burning.',
+    description: 'Autonomous coding agents burn 10x API budgets in silent retry loops caused by ambiguous prompts. Cap loop depth and enforce streak breakers.',
     keywords: ['AI retry loop', 'AI doom loop', 'AI retry storm', 'Claude Code stuck in a loop', 'AI same error over and over', 'Cursor keeps failing', 'Cursor keeps retrying', 'AI agent stuck', 'retry inflation', 'AI coding agent loop', 'Claude Code retry', 'context pollution', 'streak breaker AI'],
     openGraph: {
         title: 'Why Retry Loops Happen - AI Agent Retry Inflation',

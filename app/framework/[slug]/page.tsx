@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!fw) {
         return { title: 'Framework Pillar Not Found' };
     }
-    const rawTitle = fw.name.length < 22 ? `${fw.name} AI Framework` : fw.name;
+    const rawTitle = slug === 'vp-engineering-operating-model'
+        ? 'VP Engineering Capital Operating Model'
+        : (fw.name.length < 22 ? `${fw.name} AI Framework` : fw.name);
     const baseTitle = clampSeoTitle(rawTitle, 44);
     const fwFallback = [
         fw.livedExperience,

@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+RSM+US&category=Mid-Market+Advisory+Comparison&readingTime=Updated+Nov+2026&ml=Turnaround&mv=14+Days+%2F+%242%2C500';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. RSM AI Advisory',
+  title: { absolute: 'Richard Ewing vs. RSM: Product P&L & AI Cost Sprints' },
   description:
     'Honest comparison between RSM US national accounting and AI consulting engagements and Richard Ewing fixed-fee 14-day product P&L sprints ($2,500).',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-rsm',
   },
   openGraph: {
-    title: 'Richard Ewing vs. RSM AI Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. RSM: Product P&L & AI Cost Sprints',
     description:
       'Compare multi-week middle-market CPA consulting scopes against direct 14-day fixed-fee pricing and backlog surgery.',
     url: 'https://www.richardewing.io/compare/advisory-vs-rsm',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. RSM AI Advisory | Richard Ewing',
+    title: 'Richard Ewing vs. RSM: Product P&L & AI Cost Sprints',
     description:
       'Compare multi-week middle-market CPA consulting scopes against direct 14-day fixed-fee pricing and backlog surgery.',
     images: [OG_IMAGE],

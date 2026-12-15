@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+RingStone&category=PE+Diligence+Comparison&readingTime=Updated+Nov+2026&ml=Turnaround&mv=14+Days+Fixed';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. RingStone PE Audit',
+  title: { absolute: 'Richard Ewing vs. RingStone: PE Margin & Tech Audits' },
   description:
     'Honest comparison between Richard Ewing 14-day PE margin audits ($15,000) and RingStone 85-area private equity technical due diligence teams.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-ringstone',
   },
   openGraph: {
-    title: 'Richard Ewing vs. RingStone PE Audit | Richard Ewing',
+    title: 'Richard Ewing vs. RingStone: PE Margin & Tech Audits',
     description:
       'Compare fast 14-day operator margin and AI cost audits ($15,000) against multi-person 85-area PE technical due diligence sweeps.',
     url: 'https://www.richardewing.io/compare/advisory-vs-ringstone',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. RingStone PE Audit | Richard Ewing',
+    title: 'Richard Ewing vs. RingStone: PE Margin & Tech Audits',
     description:
       'Compare fast 14-day operator margin and AI cost audits ($15,000) against multi-person 85-area PE technical due diligence sweeps.',
     images: [OG_IMAGE],

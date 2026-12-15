@@ -4,13 +4,13 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 import { ShieldCheck, AlertTriangle, Check, X, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-    title: 'AI Coding Agents: Cursor vs Claude Code',
-    description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on real costs, context rot, and production drift controls for engineering teams.',
+    title: 'Cursor vs Claude Code vs Windsurf: Costs',
+    description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on seat cost, hidden review drag, context rot, and production guardrails for teams.',
     keywords: ['Claude Code vs Cursor', 'Cursor vs Windsurf', 'Claude Code vs Windsurf', 'GitHub Copilot vs Cursor', 'AI coding agent comparison', 'AI coding agent pricing 2026', 'best AI coding agent 2026', 'Cursor problems', 'Copilot problems', 'Windsurf problems', 'AI coding agent complaints', 'Claude Code governance', 'Cursor governance', 'Windsurf safety', 'Cline vs Roo Code', 'deterministic vs probabilistic coding', 'AI agent runtime governance comparison', 'Tabnine vs Copilot'],
     alternates: { canonical: 'https://www.richardewing.io/compare/ai-coding-agents' },
     openGraph: {
-        title: 'AI Coding Agents: Cursor vs Claude Code | Richard Ewing',
-        description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on real costs, context rot, and production drift controls for engineering teams.',
+        title: 'Cursor vs Claude Code vs Windsurf: Costs | Richard Ewing',
+        description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on seat cost, hidden review drag, context rot, and production guardrails for teams.',
         url: 'https://www.richardewing.io/compare/ai-coding-agents',
         type: 'website',
         images: [
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'AI Coding Agents: Cursor vs Claude Code | Richard Ewing',
-        description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on real costs, context rot, and production drift controls for engineering teams.',
+        title: 'Cursor vs Claude Code vs Windsurf: Costs | Richard Ewing',
+        description: 'Compare Cursor, Claude Code, Windsurf, Stagewise, and Zencoder on seat cost, hidden review drag, context rot, and production guardrails for teams.',
         images: ['https://www.richardewing.io/api/og?title=AI+Coding+Agents%3A+Cursor+vs+Claude+Code&category=AI+Governance'],
     },
 };

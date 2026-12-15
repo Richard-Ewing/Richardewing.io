@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+BABL+AI&category=AI+Audit+Comparison&readingTime=Updated+Nov+2026&ml=Commercial+Fix&mv=%242%2C500+to+%247%2C500';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. BABL AI Audits',
+  title: { absolute: 'Richard Ewing vs. BABL AI: Bias Audits vs. Spend Caps' },
   description:
     'Honest comparison between BABL AI independent algorithmic bias audits and Richard Ewing fixed-fee commercial AI spend caps and refund guardrails.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-babl-ai',
   },
   openGraph: {
-    title: 'Richard Ewing vs. BABL AI Audits | Richard Ewing',
+    title: 'Richard Ewing vs. BABL AI: Bias Audits vs. Spend Caps',
     description:
       'Compare third-party regulatory bias certifications against 14-to-21-day customer spend caps, account isolation, and margin guardrails.',
     url: 'https://www.richardewing.io/compare/advisory-vs-babl-ai',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. BABL AI Audits | Richard Ewing',
+    title: 'Richard Ewing vs. BABL AI: Bias Audits vs. Spend Caps',
     description:
       'Compare third-party regulatory bias certifications against 14-to-21-day customer spend caps, account isolation, and margin guardrails.',
     images: [OG_IMAGE],

@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI PR Review Time Explodes',
-    description: 'Discover why AI coding assistants cause pull requests to sit in review for days and how to eliminate the senior engineer verification bottleneck.',
+    description: 'AI coding assistants inflate pull request volume until senior reviewers stall for days. Break the verification bottleneck with bounded PR gates.',
     keywords: [
         'ai code review bottleneck', 'why ai pull requests take so long to review',
         'senior engineers reviewing ai code', 'vibe coding review drag',

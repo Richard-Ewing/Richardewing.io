@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why AI Coding Leads to More Outages',
-    description: 'Find out why AI code assistants increase production bug rates, why PR velocity hides technical debt, and how to protect software reliability.',
+    description: 'AI coding assistants inflate production bug rates and incident rework while vanity PR velocity climbs. Protect software reliability with spec gates.',
     keywords: [
         'ai coding bugs production', 'why ai code fails', 'copilot increases bugs',
         'ai technical debt accelerator', 'metr study ai slower', 'ai code review bottlenecks'

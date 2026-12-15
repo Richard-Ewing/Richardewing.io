@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why RAG Returns Stale Data',
-    description: 'Learn why company AI search and RAG pipelines cite deleted files, outdated prices, and stale policies, and how to enforce cache invalidation rules.',
+    description: 'Enterprise RAG pipelines cite deleted files, expired prices, and outdated policies when vector stores skip invalidation. Enforce TTL sync gates.',
     keywords: [
         'why rag returns stale data', 'vector database sync problems', 'ai search giving old answers',
         'rag chunking context loss', 'vector embedding drift', 'how to update rag database'

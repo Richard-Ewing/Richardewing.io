@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+McKinsey&category=Diligence+Comparison&readingTime=Updated+Nov+2026&ml=Fixed+Scope&mv=%247%2C500+to+%2415%2C000';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. McKinsey Diligence',
+  title: { absolute: 'Richard Ewing vs. McKinsey: Fixed-Fee PE & AI Audits' },
   description:
-    'Updated November 2026 comparison between McKinsey global transformation consulting and Richard Ewing fixed-fee 14-to-21-day margin and diligence sprints.',
+    'Compare McKinsey global transformation consulting against Richard Ewing fixed-fee 14-to-21-day software margin and PE diligence sprints.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
   },
   openGraph: {
-    title: 'Richard Ewing vs. McKinsey Diligence | Richard Ewing',
+    title: 'Richard Ewing vs. McKinsey: Fixed-Fee PE & AI Audits',
     description:
       'Compare global multi-continent consulting programs against fixed-fee 14-to-21-day product profit, AI cost, and backlog audits.',
     url: 'https://www.richardewing.io/compare/advisory-vs-mckinsey',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. McKinsey Diligence | Richard Ewing',
+    title: 'Richard Ewing vs. McKinsey: Fixed-Fee PE & AI Audits',
     description:
       'Compare global multi-continent consulting programs against fixed-fee 14-to-21-day product profit, AI cost, and backlog audits.',
     images: [OG_IMAGE],

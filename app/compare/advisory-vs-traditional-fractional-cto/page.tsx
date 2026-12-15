@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Fractional+CTOs&category=Executive+Leadership+Comparison&readingTime=Updated+Nov+2026&ml=Capped+Outcome&mv=%242%2C500+to+%2410K%2Fmo';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Fractional CTOs',
+  title: { absolute: 'Richard Ewing vs. Fractional CTOs: Fixed-Fee Sprints' },
   description:
-    'Updated Nov 2026 guide comparing hourly fractional CTO billing against Richard Ewing $2,500 14-day margin sprints and $10K/mo capped advisory.',
+    'Compare hourly fractional CTO billing against Richard Ewing $2,500 14-day margin sprints and $10K/mo capped executive advisory.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-traditional-fractional-cto',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Fractional CTOs | Richard Ewing',
+    title: 'Richard Ewing vs. Fractional CTOs: Fixed-Fee Sprints',
     description:
       'Compare metered hourly fractional CTO billing against fixed-fee AI pricing, backlog surgery, and board-level P&L counsel.',
     url: 'https://www.richardewing.io/compare/advisory-vs-traditional-fractional-cto',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Fractional CTOs | Richard Ewing',
+    title: 'Richard Ewing vs. Fractional CTOs: Fixed-Fee Sprints',
     description:
       'Compare metered hourly fractional CTO billing against fixed-fee AI pricing, backlog surgery, and board-level P&L counsel.',
     images: [OG_IMAGE],

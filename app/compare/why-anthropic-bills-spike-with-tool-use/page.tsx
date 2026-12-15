@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why Tool Use Spikes API Bills',
-    description: 'Find out why adding web search, database tools, or MCP to your AI app multiplies token costs by 400 percent and how to eliminate redundant payloads.',
+    description: 'Adding web search, database tools, or MCP to AI apps multiplies token costs by 400%. Trim redundant tool schemas and enforce prompt caching.',
     keywords: [
         'why ai api bill is high', 'anthropic token cost spike', 'openai tool use cost',
         'why mcp is expensive', 'ai token inflation', 'how to reduce ai api bill',

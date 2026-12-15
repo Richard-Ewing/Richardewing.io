@@ -6,8 +6,8 @@ import EmergencyTriageCard from '@/components/EmergencyTriageCard';
 import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
-    title: 'Why AI-Generated PRDs Waste Engineering Time',
-    description: 'Find out why AI-written product specs create an unvalidated feature factory, why 30-page PRDs slow teams down, and how to enforce true discovery.',
+    title: 'Why AI-Generated PRDs Create R&D Waste',
+    description: 'AI-written 30-page PRDs turn engineering into an unvalidated feature factory. Replace synthetic spec bloat with short customer discovery gates.',
     keywords: [
         'synthetic spec inflation', 'ai prd waste', 'why ai product specs fail',
         'unvalidated feature factory', 'ai product management waste', 'prd bloat with llms'

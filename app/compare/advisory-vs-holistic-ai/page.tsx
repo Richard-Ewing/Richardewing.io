@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Holistic+AI&category=AI+Governance+Comparison&readingTime=Updated+Nov+2026&ml=Scope&mv=Software+vs.+Fix';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Holistic AI Guide',
+  title: { absolute: 'Richard Ewing vs. Holistic AI: Cost & Risk Guardrails' },
   description:
     'Honest comparison between Holistic AI compliance software subscriptions and Richard Ewing fixed-scope 14-to-21-day AI contract and cost guardrails.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-holistic-ai',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Holistic AI Guide | Richard Ewing',
+    title: 'Richard Ewing vs. Holistic AI: Cost & Risk Guardrails',
     description:
       'Compare ongoing enterprise AI compliance dashboards against fixed-scope contract, refund, and cost guardrails delivered in 14 to 21 days.',
     url: 'https://www.richardewing.io/compare/advisory-vs-holistic-ai',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Holistic AI Guide | Richard Ewing',
+    title: 'Richard Ewing vs. Holistic AI: Cost & Risk Guardrails',
     description:
       'Compare ongoing enterprise AI compliance dashboards against fixed-scope contract, refund, and cost guardrails delivered in 14 to 21 days.',
     images: [OG_IMAGE],

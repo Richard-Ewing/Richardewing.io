@@ -5,14 +5,14 @@ const OG_IMAGE =
   'https://www.richardewing.io/api/og?title=Richard+Ewing+vs.+Simon-Kucher&category=AI+Pricing+Comparison&readingTime=Updated+Dec+2026&ml=Fixed+Sprint&mv=%242%2C500+14-Day';
 
 export const metadata: Metadata = {
-  title: 'Richard Ewing vs. Simon-Kucher',
+  title: { absolute: 'Richard Ewing vs. Simon-Kucher: AI Pricing Sprints' },
   description:
     'Honest comparison between Richard Ewing fixed-scope pricing sprints ($2,500) and Simon-Kucher global enterprise pricing engagements.',
   alternates: {
     canonical: 'https://www.richardewing.io/compare/advisory-vs-simon-kucher',
   },
   openGraph: {
-    title: 'Richard Ewing vs. Simon-Kucher | Richard Ewing',
+    title: 'Richard Ewing vs. Simon-Kucher: AI Pricing Sprints',
     description:
       'Compare fixed-fee 14-day operator sprints ($2,500) against multi-month global enterprise pricing engagements.',
     url: 'https://www.richardewing.io/compare/advisory-vs-simon-kucher',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing vs. Simon-Kucher | Richard Ewing',
+    title: 'Richard Ewing vs. Simon-Kucher: AI Pricing Sprints',
     description:
       'Compare fixed-fee 14-day operator sprints ($2,500) against multi-month global enterprise pricing engagements.',
     images: [OG_IMAGE],

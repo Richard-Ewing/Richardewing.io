@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why CFOs Are Shutting Down AI Pilots',
-    description: 'Find out why corporate CFOs and executive boards are canceling 6-figure AI pilots in 2026 and how to calculate real return on AI investment.',
+    description: 'CFOs and boards cancel six-figure AI pilots when inference burn and cleanup drag erase margin. Calculate real Return on AI Investment (ROAI).',
     keywords: [
         'why cfos kill ai pilots', 'ai pilot failure rate 2026', 'enterprise ai roi calculation',
         'why companies cancel ai projects', 'board ai budget scrutiny', 'roai return on ai investment'

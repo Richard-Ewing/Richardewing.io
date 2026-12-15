@@ -23,22 +23,35 @@ export async function generateStaticParams() {
   }));
 }
 
+const CONCEPT_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
+  'aper-metric': { title: 'APER: Revenue Per Engineer Formula' },
+  'ai-economist': {
+    description: 'An executive operating discipline treating AI systems as variable-cost economic instruments to protect SaaS gross margins and R&D capital ROI.',
+  },
+  'ai-architecture-decision-records': {
+    description: 'AI-Generated Architecture Decision Records are 5-heading design logs derived directly from code diffs to prevent silent drift and rework.',
+  },
+  'runtime-vs-alignment': { title: 'Runtime Governance vs. Model Alignment' },
+  'ai-cost-optimization': { title: 'AI Cost Optimization & Token FinOps' },
+  'retrieval-augmented-generation': { title: 'RAG Architecture & Retrieval Economics' },
+  'cloud-repatriation': { title: 'Cloud Repatriation & Infra Economics' },
+  'platform-engineering': { title: 'Platform Engineering & DevEx Economics' },
+  'section-174-capitalization': { title: 'Section 174 Software Capitalization' },
+};
+
 export async function generateMetadata({ params }: ConceptPageProps): Promise<Metadata> {
   const { slug } = await params;
   const concept = CANONICAL_CONCEPTS.find((c) => c.slug === slug);
   if (!concept) return {};
 
-  const rawDesc = concept.slug === 'ai-economist'
-    ? 'An executive operating discipline treating AI systems as variable-cost economic instruments to protect SaaS gross margins and R&D capital ROI.'
-    : (concept.aeo?.shortDefinition || concept.definition);
+  const override = CONCEPT_SEO_OVERRIDES[concept.slug];
+  const rawDesc = override?.description || (concept.aeo?.shortDefinition || concept.definition);
   const conceptFallback = [
     concept.definition,
     concept.problemMapping?.problemStatement,
     concept.problemMapping?.financialImpact,
   ].filter(Boolean).join(' ');
-  const rawTitle = concept.slug === 'aper-metric'
-    ? 'APER: Revenue Per Engineer Formula'
-    : `${concept.title} Research Spec`;
+  const rawTitle = override?.title || `${concept.title} Research Spec`;
   const baseTitle = clampSeoTitle(rawTitle, 42);
   const description = formatSeoDescription(rawDesc, conceptFallback);
   const ogUrl = `https://www.richardewing.io/api/og?title=${encodeURIComponent(concept.title)}&category=Canonical%20Concept`;

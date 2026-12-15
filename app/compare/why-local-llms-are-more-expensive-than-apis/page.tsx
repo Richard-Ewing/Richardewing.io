@@ -7,7 +7,7 @@ import AdvisoryCTA from '@/components/AdvisoryCTA';
 
 export const metadata: Metadata = {
     title: 'Why Self-Hosting AI Costs More',
-    description: 'Learn why renting GPU cloud instances to run self-hosted open source models often costs 3x more than paying commercial API tokens for actual workloads.',
+    description: 'Renting dedicated cloud GPUs for self-hosted open models often costs 3x more than commercial API tokens. Run the utilization break-even math.',
     keywords: [
         'self hosting llama cost', 'gpu cloud bill vs openai api', 'slm vs api cost',
         'why hosting your own ai model is expensive', 'vllm cloud hosting cost',
