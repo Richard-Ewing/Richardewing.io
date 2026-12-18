@@ -5,6 +5,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 
@@ -441,6 +442,40 @@ async function runAudit() {
     console.log(
       `  ${s.padEnd(18)}: ${sum.requests.toLocaleString().padStart(8)} cycle reqs | ${(cpuMs / 1e6).toFixed(3).padStart(6)}M cycle CPU ms (${avgCpuMs} ms/req) | Today pace: ${todayPaceM}M/day (P50: ${p50Ms.toFixed(1)}ms) | 24h: ${(cpu24Ms / 1e6).toFixed(2)}M ms (${avg24Ms} ms/req) | ${hSum.errors} 60m errs / ${s24.errors} 24h errs / ${sum.errors} cycle errs | Deploy: ${deployTimestamps[s]}`
     );
+  }
+
+  console.log('\n  [Git-vs-Live Deploy Sync Check (15m build/commit grace)]');
+  const repoSyncMap = [
+    { worker: 'richardewing-io', repo: rootDir, ref: 'origin/main' },
+    { worker: 'careerwin-app', repo: 'D:/Antigravity_CareerWin/careerwin-app', ref: 'origin/master' },
+    { worker: 'exogram-www', repo: 'D:/Antigravity_MNEMOSYNE', ref: 'origin/main' },
+  ];
+  for (const item of repoSyncMap) {
+    try {
+      if (!fs.existsSync(path.join(item.repo, '.git'))) {
+        console.log(`    ${item.worker.padEnd(18)}: SKIPPED (local repo unavailable)`);
+        continue;
+      }
+      const gitLine = execFileSync('git', ['-C', item.repo, 'log', '-1', '--format=%h|%cI', item.ref], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      const [sha, gitIso] = gitLine.split('|');
+      const gitMs = Date.parse(gitIso || '');
+      const deployIso = deployTimestamps[item.worker];
+      const deployMs = Date.parse(deployIso || '');
+      if (Number.isFinite(gitMs) && Number.isFinite(deployMs)) {
+        const driftMs = gitMs - deployMs;
+        const statusLabel = driftMs > 15 * 60 * 1000
+          ? `DRIFT ALERT (${Math.round(driftMs / 60000)}m behind ${item.ref} ${sha})`
+          : `SYNCED (${sha})`;
+        console.log(`    ${item.worker.padEnd(18)}: ${statusLabel} | git: ${gitIso} | live: ${deployIso}`);
+      } else {
+        console.log(`    ${item.worker.padEnd(18)}: UNKNOWN (git: ${sha || 'n/a'} | live: ${deployIso})`);
+      }
+    } catch {
+      console.log(`    ${item.worker.padEnd(18)}: SKIPPED (git lookup failed)`);
+    }
   }
 
   const remainingFreeMs = Math.max(0, 30_000_000 - totalCycleCpuMs);
@@ -1063,6 +1098,26 @@ async function runAudit() {
       console.log(`  Available Balance: ${(balance.available || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
       console.log(`  Pending Balance  : ${(balance.pending || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
       console.log(`  Recent Checkouts : ${(sessions.data || []).length} sessions (${paid.length} paid)`);
+      const HMAC_GATE_CUTOFF_SEC = Math.floor(Date.parse('2026-12-15T04:00:00Z') / 1000);
+      const postGateSessions = (sessions.data || []).filter(s => (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
+      const preGateSessions = (sessions.data || []).filter(s => (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
+      const postGatePaid = postGateSessions.filter(s => s.payment_status === 'paid');
+      console.log(`  Post-HMAC Gate   : ${postGateSessions.length} human sessions since 2026-12-15 (${postGatePaid.length} paid) | Pre-Gate Legacy: ${preGateSessions.length} sessions`);
+      if (postGateSessions.length > 0) {
+        const postSourceCounts = new Map();
+        for (const s of postGateSessions) {
+          const ref = s.client_reference_id || '';
+          const parts = ref.split('--');
+          const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
+          postSourceCounts.set(src, (postSourceCounts.get(src) || 0) + 1);
+        }
+        const topPostSrc = [...postSourceCounts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join(' | ');
+        console.log(`  Post-HMAC Sources: ${topPostSrc}`);
+      }
       const sourceCounts = new Map();
       for (const s of sessions.data || []) {
         const ref = s.client_reference_id || '';
@@ -1719,7 +1774,7 @@ async function runAudit() {
     }
   }));
 
-  console.log('\n--- PILLAR 9B: LIVE ENDPOINT HEALTH & LATENCY TEST (21 ROUTES, BATCHED) ---');
+  console.log('\n--- PILLAR 9B: LIVE ENDPOINT HEALTH & LATENCY TEST (22 ROUTES, BATCHED) ---');
   const endpoints = [
     { url: 'https://www.richardewing.io/', accept: 'text/html,application/xhtml+xml' },
     { url: 'https://www.richardewing.io/reality-check', accept: 'text/html,application/xhtml+xml' },
@@ -1740,6 +1795,7 @@ async function runAudit() {
     { url: 'https://www.richardewing.io/blog', accept: 'text/html,application/xhtml+xml' },
     { url: 'https://careerwin.ai/', accept: 'text/html,application/xhtml+xml' },
     { url: 'https://exogram.ai/', accept: 'text/html,application/xhtml+xml' },
+    { url: 'https://exogram.ai/how-to', accept: 'text/html,application/xhtml+xml' },
     { url: 'https://exogram.ai/mcp', accept: 'text/html,application/xhtml+xml', label: 'https://exogram.ai/mcp [HTML]' },
     { url: 'https://exogram.ai/mcp', accept: 'application/json', label: 'https://exogram.ai/mcp [JSON]' },
   ];

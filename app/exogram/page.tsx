@@ -717,6 +717,82 @@ export default function ExogramFounderThesisPage() {
         </div>
       </section>
 
+      {/* Live Product Surfaces on Exogram.ai */}
+      <section data-testid="exogram-live-surfaces" className="section border-t border-[var(--line)]">
+        <div className="max-w-5xl mx-auto">
+          <p className="eyebrow">Live on Exogram.ai</p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--ink)] mt-2 mb-6">
+            Explore What Is Shipping Live Today
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a
+              href="https://exogram.ai/how-to"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-5 rounded-xl border border-[var(--line)] bg-white/70 hover:border-[var(--forest)] transition-colors"
+            >
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--forest)] mb-1">
+                Workflow Guides
+              </div>
+              <div className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
+                Step-by-Step How-To Hub ↗
+              </div>
+              <p className="text-sm text-[var(--muted)] m-0 leading-relaxed">
+                Practical walkthroughs for replacing four separate AI subscriptions, keeping corrections permanently, and running one-shot workstreams.
+              </p>
+            </a>
+            <a
+              href="https://exogram.ai/product"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-5 rounded-xl border border-[var(--line)] bg-white/70 hover:border-[var(--forest)] transition-colors"
+            >
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--forest)] mb-1">
+                Governed Execution
+              </div>
+              <div className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
+                Live Screen &amp; Desktop Companion ↗
+              </div>
+              <p className="text-sm text-[var(--muted)] m-0 leading-relaxed">
+                Loopback-paired desktop guidance and approve-step execution with zero screen video proxied through edge servers or stored for training.
+              </p>
+            </a>
+            <a
+              href="https://exogram.ai/compare/all"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-5 rounded-xl border border-[var(--line)] bg-white/70 hover:border-[var(--forest)] transition-colors"
+            >
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--forest)] mb-1">
+                Architecture Benchmarks
+              </div>
+              <div className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
+                65-Tool AI Memory &amp; Agent Matrix ↗
+              </div>
+              <p className="text-sm text-[var(--muted)] m-0 leading-relaxed">
+                Side-by-side comparison across ChatGPT, Claude, OpenAI Skydive, Manus, Genspark, and 60 other AI assistants and agent frameworks.
+              </p>
+            </a>
+            <a
+              href="https://exogram.ai/signup"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-5 rounded-xl border border-[var(--line)] bg-white/70 hover:border-[var(--forest)] transition-colors"
+            >
+              <div className="text-xs font-mono uppercase tracking-wider text-[var(--forest)] mb-1">
+                Free Vault Access
+              </div>
+              <div className="font-serif text-lg font-medium text-[var(--ink)] mb-1.5">
+                1-Click Google Memory Vault ↗
+              </div>
+              <p className="text-sm text-[var(--muted)] m-0 leading-relaxed">
+                Open a personal AI workspace in one click with Google and test persistent project memory and knowledge-graph recall right away.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Instant Execution & Advisory Conversion Drawer */}
       <section className="section border-t border-[var(--line)]">
         <div className="max-w-5xl mx-auto">
