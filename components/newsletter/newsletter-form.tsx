@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -61,9 +62,17 @@ export function NewsletterForm() {
       </div>
 
       {status === "success" && (
-        <p className="text-xs text-emerald-800 font-medium">
-          ✓ Welcome aboard! Check your inbox for the latest executive briefing.
-        </p>
+        <div className="space-y-1.5 rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+          <p className="text-xs text-emerald-950 font-semibold leading-relaxed">
+            Almost done: open the confirmation email sent to your inbox (check Promotions or Spam) and click Confirm Subscription so executive briefings deliver.
+          </p>
+          <Link
+            href="/schedule?type=15min&source=newsletter-confirm"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#162e26] underline hover:text-emerald-800"
+          >
+            Need direct guidance now? Book a free 15-min call -&gt;
+          </Link>
+        </div>
       )}
 
       {status === "error" && (

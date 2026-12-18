@@ -124,14 +124,14 @@ export default function ArticleUpsell({ productId, headline, description }: Arti
 
                         {briefingStatus === 'sent' ? (
                             <div className="pt-3 border-t border-zinc-200/80 space-y-2">
-                                <p className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
-                                    Subscribed. Check your inbox for the next briefing.
+                                <p className="text-xs font-bold text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 leading-relaxed">
+                                    Almost done: open the confirmation email sent to your inbox (check Promotions or Spam) and click Confirm Subscription so executive briefings deliver.
                                 </p>
                                 <Link
-                                    href="/schedule?type=15min&source=article-upsell"
+                                    href="/schedule?type=15min&source=newsletter-confirm"
                                     className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 underline hover:text-emerald-800"
                                 >
-                                    Want to walk through your numbers live? Book a free 15-min scope check ↗
+                                    Want to walk through your numbers live? Book a free 15-min scope check -&gt;
                                 </Link>
                             </div>
                         ) : (

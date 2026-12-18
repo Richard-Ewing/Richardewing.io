@@ -256,6 +256,63 @@ export default function CurriculumTracksPage() {
                         </div>
                     </div>
 
+                    {/* START FREE BEFORE YOU BUY QUICK-START CARD */}
+                    <section className="mb-12 rounded-3xl bg-white border-2 border-[var(--forest,#29473b)]/30 p-6 sm:p-8 shadow-sm">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+                            <div className="max-w-2xl">
+                                <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#162e26] font-mono text-[11px] font-bold uppercase tracking-widest mb-3">
+                                    Open Executive Sample · Zero Paywall
+                                </span>
+                                <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[var(--ink,#1e2924)] mb-2">
+                                    Start Free Before You Buy
+                                </h2>
+                                <p className="text-sm text-zinc-700 leading-relaxed font-sans">
+                                    Read Track 1 Module 1.1 ({tracks[0]?.modules[0]?.name || '1.1 Engineering Productivity Metrics'}) in full with zero login or paywall. Once you verify the financial rigor, unlock a single module, one complete track, or all {totalTrackCount} tracks.
+                                </p>
+                            </div>
+                            <div className="shrink-0">
+                                <Link
+                                    href={tracks[0]?.modules[0]?.href || '/vault/curriculum/tracks/engineering-economics/1-1'}
+                                    style={{ color: '#ffffff' }}
+                                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#162e26] hover:bg-[#1f3b2c] !text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors shadow-sm text-center whitespace-nowrap"
+                                >
+                                    Read Free Open Module 1.1 (Zero Paywall) -&gt;
+                                </Link>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-[var(--line,rgba(36,51,43,0.16))]">
+                            <BuyRedirectButton
+                                href="/api/buy/single_module?moduleId=1-2&source=curriculum-tracks"
+                                className="flex flex-col items-start justify-between p-4 rounded-xl bg-[var(--paper2,#ece7dc)] hover:bg-[#e5dfd2] border border-[var(--line,rgba(36,51,43,0.16))] text-left transition-colors"
+                            >
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-600">Single Module</span>
+                                <span className="text-lg font-mono font-bold text-zinc-950 mt-1">$29 Module 1.2 -&gt;</span>
+                            </BuyRedirectButton>
+                            <BuyRedirectButton
+                                href="/api/buy/single_track?source=curriculum-tracks"
+                                className="flex flex-col items-start justify-between p-4 rounded-xl bg-[var(--paper2,#ece7dc)] hover:bg-[#e5dfd2] border border-[var(--line,rgba(36,51,43,0.16))] text-left transition-colors"
+                            >
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-600">Full Track Access</span>
+                                <span className="text-lg font-mono font-bold text-zinc-950 mt-1">$149 Single Track -&gt;</span>
+                            </BuyRedirectButton>
+                            <BuyRedirectButton
+                                href="/api/buy/full_curriculum?source=curriculum-tracks"
+                                className="flex flex-col items-start justify-between p-4 rounded-xl bg-[#162e26] hover:bg-[#1f3b2c] border border-[#162e26] text-left transition-colors"
+                            >
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#d8c7a8]">Complete Catalog</span>
+                                <span className="text-lg font-mono font-bold text-white mt-1">$999 All Tracks -&gt;</span>
+                            </BuyRedirectButton>
+                            <Link
+                                href="/schedule?type=15min&source=curriculum-preview"
+                                className="flex flex-col items-start justify-between p-4 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-300 text-left transition-colors"
+                            >
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#162e26]">Team or Track Fit</span>
+                                <span className="text-sm font-mono font-bold text-zinc-950 mt-1">Free 15-Min Fit Call -&gt;</span>
+                            </Link>
+                        </div>
+                    </section>
+
                     <CurriculumDirectoryGrid>
                         {/* 1. Engineering Economics Foundations (Tracks 1-4) */}
                         <div>
@@ -266,7 +323,15 @@ export default function CurriculumTracksPage() {
                             </div>
                             <div className="space-y-6">
                                 {tracks.slice(0, 4).map((track, i) => (
-                                    <TrackAccordion key={`core-${i}`} track={track} colorMap={colorMap} textMap={textMap} serverCompletedModuleIds={completedModuleIds} />
+                                    <TrackAccordion
+                                        key={`core-${i}`}
+                                        track={track}
+                                        colorMap={colorMap}
+                                        textMap={textMap}
+                                        serverCompletedModuleIds={completedModuleIds}
+                                        defaultOpen={i === 0}
+                                        freePreviewModuleId={i === 0 ? tracks[0]?.modules[0]?.id : undefined}
+                                    />
                                 ))}
                             </div>
                         </div>

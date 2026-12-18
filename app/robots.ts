@@ -100,6 +100,8 @@ export default function robots(): MetadataRoute.Robots {
                     'CCBot',
                     'Amazonbot',
                     'meta-externalagent',
+                    'meta-webindexer',
+                    'Meta-WebIndexer',
                     'FacebookBot',
                     'cohere-ai',
                     'cohere-training-data-crawler',

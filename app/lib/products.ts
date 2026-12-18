@@ -34,6 +34,13 @@ export const PRODUCTS: Record<string, Product> = {
         paymentLink: 'https://buy.stripe.com/9B6aEQ1My3jceW9b8c2B20D',
     },
     // --- CURRICULUM ---
+    single_module: {
+        name: 'Single Curriculum Module',
+        description: 'Lifetime access to one complete curriculum module with all lessons, exercises, and assessments.',
+        price: 2900, // $29.00
+        mode: 'payment',
+        paymentLink: 'https://buy.stripe.com/5kQ3cogHs3jc5lz3FK2B20p',
+    },
     single_track: {
         name: 'Single Curriculum Track',
         description: 'Lifetime access to one complete curriculum track with all modules, lessons, exercises, and assessments.',

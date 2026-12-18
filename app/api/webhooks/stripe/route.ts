@@ -27,6 +27,9 @@ function getMinimumExpectedCents(specificItemId: string): number {
         return Math.floor((PRODUCTS[baseId]?.price || 150000) * 0.5);
     }
     if (specificItemId.startsWith('module_')) {
+        if (/^module_\d+-\d+$/.test(specificItemId)) {
+            return Math.floor((PRODUCTS.single_module?.price || 2900) * 0.5);
+        }
         return Math.floor(PRODUCTS.single_track.price * 0.5);
     }
     if (specificItemId.startsWith('skill_')) {
@@ -194,6 +197,12 @@ export async function POST(req: Request) {
                         } else if (!existingUnlockedItems.includes(verifiedSpecificItemId)) {
                             updatedUnlockedItems.push(verifiedSpecificItemId);
                         }
+                        if (
+                            (verifiedSpecificItemId === 'single_track' || verifiedSpecificItemId === 'module_engineering') &&
+                            !updatedUnlockedItems.includes('module_track_1')
+                        ) {
+                            updatedUnlockedItems.push('module_track_1');
+                        }
                     }
 
                     const oneOffMetadata: Record<string, unknown> = {
@@ -247,7 +256,7 @@ export async function POST(req: Request) {
                     if (verifiedSpecificItemId) {
                         let startModule = null;
 
-                        if (verifiedSpecificItemId === 'module_engineering') startModule = '1-1';
+                        if (verifiedSpecificItemId === 'module_engineering' || verifiedSpecificItemId === 'single_track') startModule = '1-1';
                         else if (verifiedSpecificItemId === 'module_ai_economics') startModule = '2-1';
                         else if (verifiedSpecificItemId === 'module_rd_capital') startModule = '3-1';
                         else if (verifiedSpecificItemId === 'full_curriculum' || verifiedSpecificItemId === 'all_access_pass') startModule = '1-1';
@@ -257,6 +266,7 @@ export async function POST(req: Request) {
                         } else if (verifiedSpecificItemId.startsWith('module_')) {
                             const trackNum = verifiedSpecificItemId.replace('module_', '');
                             if (/^\d+$/.test(trackNum)) startModule = `${trackNum}-1`;
+                            else if (/^\d+-\d+$/.test(trackNum)) startModule = trackNum;
                         }
 
                         if (startModule) {

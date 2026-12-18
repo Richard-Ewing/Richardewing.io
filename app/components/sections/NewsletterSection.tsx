@@ -15,12 +15,13 @@ const NewsletterSection = () => {
     const [state, handleFormspreeSubmit] = useForm('xzddbpwy');
     const router = useRouter();
 
-    // Redirect to checklist page on successful submission
+    // Redirect to checklist page on successful submission after letting reader see confirmation prompt
     useEffect(() => {
         if (state.succeeded) {
-            setTimeout(() => {
+            const timer = setTimeout(() => {
                 router.push('/checklist');
-            }, 1500);
+            }, 3500);
+            return () => clearTimeout(timer);
         }
     }, [state.succeeded, router]);
 
@@ -68,12 +69,22 @@ const NewsletterSection = () => {
                         <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-6">The AI Economist Newsletter</h2>
 
                         {state.succeeded ? (
-                            <div className="py-4">
-                                <div className="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <div className="py-4 space-y-3">
+                                <div className="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-2">
                                     <CheckCircle className="w-8 h-8 text-emerald-600" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-zinc-900 mb-2">Redirecting to Checklist ✓</h3>
-                                <p className="text-zinc-900">Loading your R&D Audit Checklist...</p>
+                                <h3 className="text-2xl font-bold text-zinc-900">Confirm Your Subscription</h3>
+                                <p className="text-sm text-zinc-900 max-w-lg mx-auto font-medium leading-relaxed">
+                                    Almost done: open the confirmation email sent to your inbox (check Promotions or Spam) and click Confirm Subscription so executive briefings deliver.
+                                </p>
+                                <div>
+                                    <Link
+                                        href="/schedule?type=15min&source=newsletter-confirm"
+                                        className="inline-flex items-center gap-1 text-xs font-bold text-[#162e26] underline hover:text-emerald-800"
+                                    >
+                                        Need direct guidance now? Book a free 15-min call -&gt;
+                                    </Link>
+                                </div>
                             </div>
                         ) : (
                             <>
