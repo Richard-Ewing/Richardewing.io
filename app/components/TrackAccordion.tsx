@@ -13,10 +13,19 @@ interface TrackAccordionProps {
     colorMap: Record<string, string>;
     textMap: Record<string, string>;
     serverCompletedModuleIds?: string[];
+    defaultOpen?: boolean;
+    freePreviewModuleId?: string;
 }
 
-export default function TrackAccordion({ track, colorMap, textMap, serverCompletedModuleIds = [] }: TrackAccordionProps) {
-    const [isOpen, setIsOpen] = useState(false);
+export default function TrackAccordion({
+    track,
+    colorMap,
+    textMap,
+    serverCompletedModuleIds = [],
+    defaultOpen = false,
+    freePreviewModuleId,
+}: TrackAccordionProps) {
+    const [isOpen, setIsOpen] = useState(defaultOpen);
     const [completedModules, setCompletedModules] = useState<string[]>(serverCompletedModuleIds);
 
     useEffect(() => {
@@ -52,7 +61,9 @@ export default function TrackAccordion({ track, colorMap, textMap, serverComplet
         >
             
             {/* Header (Clickable) */}
-            <button 
+            <button
+                type="button"
+                aria-expanded={isOpen}
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full text-left p-6 sm:p-8 flex items-start gap-4 hover:bg-zinc-50 transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-purple-500/50"
             >
@@ -170,19 +181,27 @@ export default function TrackAccordion({ track, colorMap, textMap, serverComplet
                     <div className="space-y-3 mb-8">
                         {track.modules.map((m: any, j: number) => {
                             const isDone = completedModules.includes(m.id);
+                            const isFreePreview = Boolean(freePreviewModuleId && m.id === freePreviewModuleId);
                             return (
-                                <Link key={j} href={m.href} className={`flex items-center justify-between p-4 rounded-xl border transition-colors group ${isDone ? 'bg-emerald-50 border-emerald-200 hover:border-emerald-300' : 'bg-white border-zinc-400 hover:border-zinc-500 shadow-sm'}`}>
+                                <Link key={j} href={m.href} className={`flex items-center justify-between p-4 rounded-xl border transition-colors group ${isDone ? 'bg-emerald-50 border-emerald-200 hover:border-emerald-300' : isFreePreview ? 'bg-emerald-50/40 border-[#162e26]/40 hover:border-[#162e26] shadow-sm' : 'bg-white border-zinc-400 hover:border-zinc-500 shadow-sm'}`}>
                                     <div className="pr-4 flex items-center gap-3">
                                         <div className="flex-shrink-0 text-zinc-900 font-bold text-sm font-semibold w-6">
                                             {isDone ? <span className="text-emerald-900 font-extrabold">✓</span> : <span className="text-zinc-950 font-bold">{j + 1}.</span>}
                                         </div>
                                         <div>
-                                            <div className={`font-bold text-sm font-semibold transition-colors ${isDone ? 'text-zinc-950 font-bold group-hover:text-emerald-900 font-extrabold' : 'text-zinc-900 group-hover:text-purple-900 font-extrabold'}`}>{m.name}</div>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <div className={`font-bold text-sm font-semibold transition-colors ${isDone ? 'text-zinc-950 font-bold group-hover:text-emerald-900 font-extrabold' : 'text-zinc-900 group-hover:text-purple-900 font-extrabold'}`}>{m.name}</div>
+                                                {isFreePreview && (
+                                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#162e26] text-white border border-[#162e26]">
+                                                        Free Open Module
+                                                    </span>
+                                                )}
+                                            </div>
                                             <div className="text-xs font-bold text-zinc-950 mt-1">{m.topics}</div>
                                         </div>
                                     </div>
-                                    <span className={`flex-shrink-0 px-3 py-1 rounded-full text-xs font-bold font-mono border whitespace-nowrap ${isDone ? 'bg-zinc-100 text-emerald-900 font-extrabold border-emerald-200' : 'bg-emerald-50 text-emerald-900 font-extrabold border-emerald-200'}`}>
-                                        {isDone ? 'Review ↺' : 'Start →'}
+                                    <span className={`flex-shrink-0 px-3 py-1 rounded-full text-xs font-bold font-mono border whitespace-nowrap ${isDone ? 'bg-zinc-100 text-emerald-900 font-extrabold border-emerald-200' : isFreePreview ? 'bg-[#162e26] text-white font-extrabold border-[#162e26]' : 'bg-emerald-50 text-emerald-900 font-extrabold border-emerald-200'}`}>
+                                        {isDone ? 'Review ↺' : isFreePreview ? 'Read Free Module ->' : 'Start →'}
                                     </span>
                                 </Link>
                             );

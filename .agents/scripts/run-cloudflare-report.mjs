@@ -412,6 +412,7 @@ async function runAudit() {
     return out;
   };
 
+  const cycleCpuMsByScript = {};
   for (const s of scripts) {
     const sum = sumByScript(acctWorkers.cycle, s);
     const tRow = (acctWorkers.today || []).find(r => r.dimensions?.scriptName === s);
@@ -420,6 +421,7 @@ async function runAudit() {
     const s6 = sumByScript(acctWorkers.last6h, s);
     const hSum = sumByScript(acctWorkers.h1, s);
     const cpuMs = sum.cpuTimeUs / 1000;
+    cycleCpuMsByScript[s] = Math.round(cpuMs);
     const tCpuMs = (tRow?.sum?.cpuTimeUs || 0) / 1000;
     const p50Ms = (tRow?.quantiles?.cpuTimeP50 || 0) / 1000;
     const cpu24Ms = s24.cpuTimeUs / 1000;
@@ -485,6 +487,32 @@ async function runAudit() {
   console.log(`    Trailing 24h              : ${(total24hCpuMs / 1e6).toFixed(3)}M ms/day -> ${cpuVerdict(total24hCpuMs)}`);
   console.log(`    Today UTC Pace (${todayElapsedHours.toFixed(1)}h)     : ${(paceTodayDaily / 1e6).toFixed(3)}M ms/day -> ${cpuVerdict(paceTodayDaily)}`);
   console.log(`    Zero-Overage Daily Cap    : ${(zeroOverageCapMs / 1e6).toFixed(3)}M ms/day across ${remainingCycleDays.toFixed(2)} remaining days`);
+
+  const monthlyPlanCapMs = 30_000_000;
+  const exactCycleCpuUsedMs = Math.round(totalCycleCpuMs);
+  const exactRemainingFreeMs = Math.max(0, monthlyPlanCapMs - exactCycleCpuUsedMs);
+  const exactRemainingFreePct = ((exactRemainingFreeMs / monthlyPlanCapMs) * 100).toFixed(2);
+  const safeDailyCapRemainingMs = Math.floor(exactRemainingFreeMs / remainingCycleDays);
+  const exact24hPaceMs = Math.round(total24hCpuMs);
+  const projectedRestOfCycleBurnMs = Math.round(remainingCycleDays * total24hCpuMs);
+  const projectedCycleEndExactMs = exactCycleCpuUsedMs + projectedRestOfCycleBurnMs;
+  const projectedResetBufferMs = monthlyPlanCapMs - projectedCycleEndExactMs;
+  const resetDateLabel = nextCycleDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const projectedResetBufferStr =
+    projectedResetBufferMs >= 0
+      ? `+${projectedResetBufferMs.toLocaleString()} ms unused`
+      : `-${Math.abs(projectedResetBufferMs).toLocaleString()} ms overage`;
+  const perWorkerExactStr = scripts
+    .map(s => `${s}: ${(cycleCpuMsByScript[s] || 0).toLocaleString()} ms`)
+    .join(' | ');
+
+  console.log('\n  [EXACT MILLISECOND CYCLE LEDGER & REST-OF-CYCLE PROJECTION]');
+  console.log(`    Monthly Plan Cap             : ${monthlyPlanCapMs.toLocaleString()} ms`);
+  console.log(`    Exact Cycle CPU Used         : ${exactCycleCpuUsedMs.toLocaleString()} ms (${perWorkerExactStr})`);
+  console.log(`    Remaining Free Balance       : ${exactRemainingFreeMs.toLocaleString()} ms (${exactRemainingFreePct}%)`);
+  console.log(`    Safe Daily Cap Remaining     : ${safeDailyCapRemainingMs.toLocaleString()} ms/day (${remainingCycleDays.toFixed(2)} days remaining)`);
+  console.log(`    Projected Rest-of-Cycle Burn : ${projectedRestOfCycleBurnMs.toLocaleString()} ms (at ${exact24hPaceMs.toLocaleString()} ms/day 24h pace)`);
+  console.log(`    Projected ${resetDateLabel} Reset Buffer : ${projectedResetBufferStr} (est. end: ${projectedCycleEndExactMs.toLocaleString()} ms)`);
 
   console.log('\n  [Daily Cycle CPU Totals (UTC)]');
   const dailyCpuTotals = {};
@@ -1335,9 +1363,10 @@ async function runAudit() {
             return [];
           }
         };
-        const [authUsers, profileRows, assets, jobTargets, reviewRuns, llmLedger, screenerMem] = await Promise.all([
+        const [authUsers, profileRows, betaTrialInvites, assets, jobTargets, reviewRuns, llmLedger, screenerMem] = await Promise.all([
           supaFetchAuthUsers(cwUrl, cwKey),
           safeTable('users', '/rest/v1/users?select=*'),
+          safeTable('beta_trial_invites', '/rest/v1/beta_trial_invites?select=invited_email,status,invite_type,created_at'),
           safeTable('assets', '/rest/v1/assets?select=user_id,created_at&order=created_at.desc'),
           safeTable('job_targets', '/rest/v1/job_targets?select=user_id,created_at&order=created_at.desc'),
           safeTable('resume_review_runs', '/rest/v1/resume_review_runs?select=user_id,created_at&order=created_at.desc'),
@@ -1376,6 +1405,39 @@ async function runAudit() {
           if (id != null) profileByUid.set(String(id), p);
         }
 
+        const IGNORED_INVITE_STATUSES = new Set(['revoked', 'expired', 'cancelled', 'canceled']);
+        const CLAIMED_INVITE_STATUSES = new Set(['claimed', 'redeemed', 'accepted', 'active']);
+        const extBetaInvites = betaTrialInvites.filter(inv => {
+          if (isExcludedCareerWin(inv.invited_email)) return false;
+          const st = String(inv.status || '').trim().toLowerCase();
+          return !IGNORED_INVITE_STATUSES.has(st);
+        });
+        const betaInviteEmailSet = new Set();
+        const betaClaimedInviteEmails = new Set();
+        const betaPendingInviteEmails = new Set();
+        for (const inv of extBetaInvites) {
+          const invEmail = String(inv.invited_email || '').trim().toLowerCase();
+          if (!invEmail) continue;
+          betaInviteEmailSet.add(invEmail);
+          const invStatus = String(inv.status || '').trim().toLowerCase();
+          if (CLAIMED_INVITE_STATUSES.has(invStatus)) {
+            betaClaimedInviteEmails.add(invEmail);
+          } else {
+            betaPendingInviteEmails.add(invEmail);
+          }
+        }
+        for (const claimedEmail of betaClaimedInviteEmails) {
+          betaPendingInviteEmails.delete(claimedEmail);
+        }
+
+        const extractFirstTouchPath = narrative => {
+          if (!narrative || typeof narrative !== 'object') return 'none';
+          const rawPath = narrative.first_touch_attribution?.first_touch_path || narrative.first_touch_path || '';
+          if (typeof rawPath !== 'string') return 'none';
+          const cleaned = rawPath.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 64);
+          return cleaned || 'none';
+        };
+
         const statsByUid = new Map();
         const ensure = uid => {
           const k = String(uid);
@@ -1406,9 +1468,24 @@ async function runAudit() {
             continue;
           }
           const uid = String(u.id);
-          const prof = profileByUid.get(uid);
+          const prof = profileByUid.get(uid) || {};
           const { tier, isPaid } = detectCwTier(prof);
           const resumeChars = String(prof?.master_resume_text || '').trim().length;
+          const wizDone = Boolean(prof?.wizard_completed);
+          const firstTouchPath = extractFirstTouchPath(prof?.career_narrative);
+          const emailLower = String(u.email || prof?.email || '').trim().toLowerCase();
+          const lowerPlan = String(prof?.plan || prof?.subscription_tier || '').trim().toLowerCase();
+          const subStatus = String(prof?.subscription_status || prof?.stripe_subscription_status || '').trim().toLowerCase();
+          const hasActiveStripeSub = subStatus === 'active';
+          const isBetaInvited = Boolean(emailLower && betaInviteEmailSet.has(emailLower));
+          const isBetaPlan =
+            lowerPlan.includes('beta') ||
+            lowerPlan.includes('trial') ||
+            (Boolean(prof?.plan_expires_at) && !hasActiveStripeSub);
+          const isBetaEntry = firstTouchPath.toLowerCase().startsWith('/beta');
+          const isFoundingBeta = !hasActiveStripeSub && (isBetaInvited || isBetaPlan || isBetaEntry);
+          const isPaidChannel = !isFoundingBeta && isPaid;
+          const displayTier = isFoundingBeta ? 'beta' : tier;
           const st = statsByUid.get(uid) || { kits: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 };
           let latestMs = st.latestMs;
           if (resumeChars > 0 && latestMs === 0) {
@@ -1421,9 +1498,14 @@ async function runAudit() {
           }
           extUsers.push({
             email: u.email || uid,
+            emailLower,
             createdMs: toMs(u.created_at),
-            tier,
-            isPaid,
+            tier: displayTier,
+            isPaid: isPaidChannel,
+            isFoundingBeta,
+            isPaidChannel,
+            wizDone,
+            firstTouchPath,
             status,
             resumeChars,
             kits: st.kits,
@@ -1435,25 +1517,46 @@ async function runAudit() {
           });
         }
 
-        const freeCount = extUsers.filter(u => !u.isPaid).length;
-        const paidCount = extUsers.filter(u => u.isPaid).length;
+        const paidChannelCount = extUsers.filter(u => u.isPaidChannel).length;
+        const freeCount = extUsers.length - paidChannelCount;
+        const paidCount = paidChannelCount;
         const activeCount = extUsers.filter(u => u.status === 'ACTIVE (<14d)').length;
         const dormantCount = extUsers.filter(u => u.status === 'USED & DORMANT (>=14d)').length;
         const abandonedCount = extUsers.filter(u => u.status === 'ABANDONED (0 actions)').length;
+        const standardFreeCount = extUsers.filter(u => !u.isFoundingBeta && !u.isPaidChannel).length;
+
+        const betaClaimedUnifiedEmails = new Set(betaClaimedInviteEmails);
+        const signedUpExtEmails = new Set();
+        for (const u of extUsers) {
+          if (u.emailLower) signedUpExtEmails.add(u.emailLower);
+          if (u.isFoundingBeta) {
+            betaClaimedUnifiedEmails.add(u.emailLower || u.email);
+          }
+        }
+        const betaPendingUnifiedEmails = new Set();
+        for (const pendingEmail of betaPendingInviteEmails) {
+          if (!betaClaimedUnifiedEmails.has(pendingEmail) && !signedUpExtEmails.has(pendingEmail)) {
+            betaPendingUnifiedEmails.add(pendingEmail);
+          }
+        }
+        const betaClaimedTotal = betaClaimedUnifiedEmails.size;
+        const betaPendingInvites = betaPendingUnifiedEmails.size;
+        const foundingBetaTotal = betaClaimedTotal + betaPendingInvites;
         console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic) | Free: ${freeCount} | Paid: ${paidCount}`);
         console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED (0 actions): ${abandonedCount}`);
+        console.log(`    Channel Split : Standard Free: ${standardFreeCount} | Founding Beta (/beta): ${foundingBetaTotal} (claimed: ${betaClaimedTotal}, pending: ${betaPendingInvites}) | Paid: ${paidChannelCount}`);
 
         const engaged = extUsers.filter(u => u.totalActions > 0).sort((a, b) => b.latestMs - a.latestMs || b.totalActions - a.totalActions);
         const newest10 = [...extUsers].sort((a, b) => b.createdMs - a.createdMs).slice(0, 10);
         if (engaged.length > 0) {
           console.log('    Active / Engaged External Users:');
           for (const u of engaged.slice(0, 15)) {
-            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | joined:${fmtDate(u.createdMs)}`);
+            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
           }
         }
         console.log('    Newest 10 External Signups:');
         for (const u of newest10) {
-          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | joined:${fmtDate(u.createdMs)}`);
+          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
         }
       }
     } catch (e) {

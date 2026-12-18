@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm, ValidationError } from '@formspree/react';
 import { Mail, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
@@ -49,9 +50,9 @@ export function NewsletterForm({
                 onSuccess();
             }
 
-            // Redirect after brief success flash
+            // Redirect after letting reader see confirmation instructions
             if (redirectTo) {
-                const timer = setTimeout(() => router.push(redirectTo), 1500);
+                const timer = setTimeout(() => router.push(redirectTo), 3500);
                 return () => clearTimeout(timer);
             }
         }
@@ -74,10 +75,18 @@ export function NewsletterForm({
 
     if (state.succeeded) {
         return (
-            <div className={`p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center ${className}`}>
-                <CheckCircle className="w-8 h-8 text-emerald-900 font-extrabold font-semibold mx-auto mb-2" />
-                <h3 className="text-emerald-900 font-extrabold font-semibold font-bold text-sm font-semibold uppercase tracking-widest">Signal Received</h3>
-                <p className="text-zinc-900 text-xs font-bold mt-1">You've been added to the protocol.</p>
+            <div className={`p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center space-y-2 ${className}`}>
+                <CheckCircle className="w-8 h-8 text-emerald-900 font-extrabold font-semibold mx-auto" />
+                <h3 className="text-emerald-900 font-extrabold font-bold text-sm uppercase tracking-widest">Confirm Your Subscription</h3>
+                <p className="text-zinc-900 text-xs font-bold leading-relaxed">
+                    Almost done: open the confirmation email sent to your inbox (check Promotions or Spam) and click Confirm Subscription so executive briefings deliver.
+                </p>
+                <Link
+                    href="/schedule?type=15min&source=newsletter-confirm"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#162e26] underline hover:text-emerald-800"
+                >
+                    Need direct guidance now? Book a free 15-min call -&gt;
+                </Link>
             </div>
         );
     }

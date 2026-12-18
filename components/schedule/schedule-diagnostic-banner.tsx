@@ -551,6 +551,16 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Leadership & Governance Hub',
     description: 'Pick a working session below. Bring the executive retainer, coaching proposal, or compliance software quote on your desk so we can separate seat coverage from fixed-cap product margin fixes.',
   },
+  'curriculum-preview': {
+    title: 'Executive Curriculum Track & Team Fit Call',
+    badgeLabel: 'Free 15-Min Curriculum Preview',
+    description: 'The Free 15-Min Intro & Partner Call tab is pre-selected below. Pick a slot after reviewing Open Module 1.1 to match the right curriculum track, full catalog pass, or team license to your leadership goals.',
+  },
+  'newsletter-confirm': {
+    title: 'Executive Briefing Subscriber Working Session',
+    badgeLabel: 'Newsletter Reader Priority',
+    description: 'Thanks for subscribing to executive briefings. While your inbox confirmation arrives, pick any open slot below if you want to walk through an urgent AI cost, pricing, or R&D capital decision live.',
+  },
   'curriculum-team': {
     title: 'Corporate 10-Seat Academy License & Team Onboarding Call',
     badgeLabel: 'Free 15-Min Team Call',

@@ -332,7 +332,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 request.headers.get("RSC") === "1" ||
                 request.headers.has("Next-Router-Prefetch") ||
                 request.headers.has("Next-Router-Segment-Prefetch");
-            const __rwBuyBotRe = /(curl|python|go-http-client|axios|node-fetch|wget|scrapy|httpclient|undici|headlesschrome|phantomjs|playwright|puppeteer|googlebot|googleother|google-extended|google-cloudvertexbot|google-notebooklm|adsbot-google|mediapartners-google|bingbot|adidxbot|applebot|duckduckbot|duckassistbot|yandexbot|bravebot|slurp|oai-searchbot|chatgpt-user|gptbot|claude-searchbot|claude-user|claudebot|anthropic-ai|perplexitybot|perplexity-user|amzn-searchbot|amzn-user|amazonbot|youbot|exasearchbot|meta-externalagent|facebookexternalhit|facebookbot|facebot|linkedinbot|twitterbot|slackbot|discordbot|whatsapp|telegrambot|pinterestbot|bytespider|tiktokspider|ccbot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|awariobot|barkrowler|dataforseobot|blexbot|serpstatbot|sogou|baiduspider|deepseekbot|grokbot|cohere-ai|diffbot|ai2bot|timpibot|omgili)/i;
+            const __rwBuyBotRe = /(curl|python|go-http-client|axios|node-fetch|wget|scrapy|httpclient|undici|headlesschrome|phantomjs|playwright|puppeteer|googlebot|googleother|google-extended|google-cloudvertexbot|google-notebooklm|adsbot-google|mediapartners-google|bingbot|adidxbot|applebot|duckduckbot|duckassistbot|yandexbot|bravebot|slurp|oai-searchbot|chatgpt-user|gptbot|claude-searchbot|claude-user|claudebot|anthropic-ai|perplexitybot|perplexity-user|amzn-searchbot|amzn-user|amazonbot|youbot|exasearchbot|meta-externalagent|meta-webindexer|facebookexternalhit|facebookbot|facebot|linkedinbot|twitterbot|slackbot|discordbot|whatsapp|telegrambot|pinterestbot|bytespider|tiktokspider|ccbot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|awariobot|barkrowler|dataforseobot|blexbot|serpstatbot|sogou|baiduspider|deepseekbot|grokbot|cohere-ai|diffbot|ai2bot|timpibot|omgili)/i;
             if (__rwBuyPrefetch || __rwBuyBotRe.test(__rwUa)) {
                 return new Response(
                     '<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>Checkout</title></head><body></body></html>',
@@ -472,10 +472,11 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 }
                 const __rwStripeUrl = new URL(__rwPaymentLink, __rwCanonicalOrigin);
                 if (__rwStripeUrl.hostname.endsWith("stripe.com") && !__rwStripeUrl.searchParams.has("client_reference_id")) {
-                    const __rwRef = (__rwIsEnterprise
-                        ? \`guest--\${__rwSafeSource}--enterprise_\${__rwSafeProd}\`
-                        : \`guest--\${__rwSafeSource}--\${__rwSafeProd}\`
-                    ).slice(0, 200);
+                    const __rwGuestItem =
+                        (!__rwIsEnterprise && __rwSafeProd === "single_module" && __rwSafeModuleId)
+                            ? \`module_\${__rwSafeModuleId}\`
+                            : (__rwIsEnterprise ? \`enterprise_\${__rwSafeProd}\` : __rwSafeProd);
+                    const __rwRef = \`guest--\${__rwSafeSource}--\${__rwGuestItem}\`.slice(0, 200);
                     __rwStripeUrl.searchParams.set("client_reference_id", __rwRef);
                 }
                 return new Response(null, {
@@ -582,6 +583,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 "applebot-extended",
                 "google-cloudvertexbot",
                 "meta-externalagent",
+                "meta-webindexer",
                 "facebookbot",
                 "bytespider",
                 "tiktokspider",
@@ -703,7 +705,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
             __rwUrl.searchParams.has("__clerk_synced") ||
             __rwUrl.searchParams.has("__clerk_ticket");
         const __rwReqCc = (request.headers.get("cache-control") || "").toLowerCase();
-        const __rwReqBypass = __rwReqCc.includes("no-cache") || __rwReqCc.includes("no-store");
+        const __rwReqBypass = __rwHasClerkSignal && (__rwReqCc.includes("no-cache") || __rwReqCc.includes("no-store"));
         const __rwExcludedPrefixes = [
             "/api/",
             "/vault/assets",
@@ -838,22 +840,6 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                     headers: __rwHitHeaders
                 });
             }
-            if (__rwIsOg) {
-                const __rwOgCrawlerRe = /(amzn-searchbot|amzn-user|amazonbot|bingbot|adidxbot|googlebot|googleother|google-inspectiontool|exasearchbot|applebot|duckduckbot|duckassistbot|yandexbot|baiduspider|sogou|seznambot|petalbot|perplexitybot|perplexity-user|oai-searchbot|chatgpt-user|claude-searchbot|claude-user|meta-webindexer|bytespider|tiktokspider|ccbot|semrushbot|ahrefsbot|mj12bot|dotbot|awariobot|barkrowler|dataforseobot|blexbot|serpstatbot|python-requests|python-urllib|go-http-client|curl|wget|scrapy|axios|undici|node-fetch|headlesschrome|playwright|puppeteer|phantomjs)/i;
-                if (__rwOgCrawlerRe.test(__rwUa)) {
-                    return new Response(null, {
-                        status: 302,
-                        headers: {
-                            "Location": __rwCanonicalOrigin + "/og-default.png",
-                            "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
-                            "Cloudflare-CDN-Cache-Control": "no-store",
-                            "CDN-Cache-Control": "no-store",
-                            "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
-                            "X-RW-Edge-Cache": "OG-CRAWLER-FALLBACK"
-                        }
-                    });
-                }
-            }
             if (__rwIsDirectiveFile && !__rwIsRsc && env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
                 try {
                     const __rwDirRes = await env.ASSETS.fetch("https://assets.local/cdn-cgi/_edge_directives" + __rwLowerPath);
@@ -940,6 +926,22 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         });
                     }
                 } catch {}
+            }
+        }
+        if (__rwIsOg && (__rwMethod === "GET" || __rwMethod === "HEAD")) {
+            const __rwOgCrawlerRe = /(amzn-searchbot|amzn-user|amazonbot|bingbot|adidxbot|googlebot|googleother|google-inspectiontool|exasearchbot|applebot|duckduckbot|duckassistbot|yandexbot|baiduspider|sogou|seznambot|petalbot|perplexitybot|perplexity-user|oai-searchbot|chatgpt-user|claude-searchbot|claude-user|meta-webindexer|bytespider|tiktokspider|ccbot|semrushbot|ahrefsbot|mj12bot|dotbot|awariobot|barkrowler|dataforseobot|blexbot|serpstatbot|python-requests|python-urllib|go-http-client|curl|wget|scrapy|axios|undici|node-fetch|headlesschrome|playwright|puppeteer|phantomjs)/i;
+            if (__rwOgCrawlerRe.test(__rwUa)) {
+                return new Response(null, {
+                    status: 302,
+                    headers: {
+                        "Location": __rwCanonicalOrigin + "/og-default.png",
+                        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+                        "Cloudflare-CDN-Cache-Control": "no-store",
+                        "CDN-Cache-Control": "no-store",
+                        "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
+                        "X-RW-Edge-Cache": "OG-CRAWLER-FALLBACK"
+                    }
+                });
             }
         }
         const __rwOriginRes = await runWithCloudflareRequestContext(request, env, ctx, async () => {`;

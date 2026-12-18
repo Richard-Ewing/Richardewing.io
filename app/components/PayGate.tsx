@@ -34,7 +34,8 @@ export default function PayGate({ moduleTitle, moduleId, trackName, totalLessons
         hasSubscription ||
         unlockedItems.includes(`module_${moduleId}`) ||
         unlockedItems.includes(`module_track_${trackNumber}`) ||
-        unlockedItems.includes(`module_${trackNumber}`)
+        unlockedItems.includes(`module_${trackNumber}`) ||
+        (trackNumber === '1' && (unlockedItems.includes('single_track') || unlockedItems.includes('module_engineering')))
     );
 
     const effectiveAccess = hasAccess || isClientUnlocked;

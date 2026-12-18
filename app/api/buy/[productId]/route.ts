@@ -86,9 +86,13 @@ export async function GET(
     }
 
     if (isStripeTarget && !stripeUrl.searchParams.has('client_reference_id')) {
+        const guestItem =
+            productId === 'single_module' && safeModuleId
+                ? `module_${safeModuleId}`
+                : safeProductId;
         stripeUrl.searchParams.set(
             'client_reference_id',
-            `guest--${rawSource}--${safeProductId}`.slice(0, 200)
+            `guest--${rawSource}--${guestItem}`.slice(0, 200)
         );
     }
 

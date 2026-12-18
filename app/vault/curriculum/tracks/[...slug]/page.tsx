@@ -490,10 +490,11 @@ export default async function DynamicModulePage({ params }: { params: Promise<{ 
     const mod = getModule(slug.join('/'));
     if (!mod) permanentRedirect('/vault/curriculum/tracks');
     
-    // Bypass PayGate for Track 15 (Free Playbooks) and Track 17 (Comparisons). Track 16 remains paid.
+    // Bypass PayGate for Track 15 (Free Playbooks), Track 17 (Comparisons), and Open Sample Module 1-1.
     // Client-side PayGate checks Clerk user subscription for paid tracks dynamically in the browser.
     const isExplicitlyFreeTrack = (slug[0] === 'guides' && mod.moduleId.startsWith('15-')) || slug[0] === 'comparisons';
-    const hasAccess = isExplicitlyFreeTrack;
+    const isOpenPreviewModule = mod.moduleId === '1-1';
+    const hasAccess = isExplicitlyFreeTrack || isOpenPreviewModule;
 
     // Access Lesson 1 of EVERY module universally to drive high conversion to the PayGate.
     const isFreePreviewModule = true;
@@ -506,7 +507,7 @@ export default async function DynamicModulePage({ params }: { params: Promise<{ 
             ? html
                 .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
                 .replace(/<\/h1>/gi, '</h2>')
-                .replace(/[\u2013\u2014]/g, ' - ')
+                .replace(new RegExp("[" + String.fromCharCode(8211, 8212) + "]", "g"), ' - ')
             : html;
 
     const extractPlainText = (html: string) =>
@@ -572,7 +573,7 @@ export default async function DynamicModulePage({ params }: { params: Promise<{ 
                     syllabus: sanitizeParsedHtml(syllabusRaw),
                     lessons: parsedCandidate.lessons.map((l: any) => ({
                         ...l,
-                        title: typeof l.title === 'string' ? l.title.replace(/[\u2013\u2014]/g, ' - ').trim() : l.title,
+                        title: typeof l.title === 'string' ? l.title.replace(new RegExp("[" + String.fromCharCode(8211, 8212) + "]", "g"), ' - ').trim() : l.title,
                         html: sanitizeParsedHtml(l.html),
                     })),
                 };
