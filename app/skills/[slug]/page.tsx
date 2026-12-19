@@ -145,9 +145,15 @@ export default async function SkillDetailPage({ params }: { params: Promise<{ sl
                         <div className="flex-shrink-0 w-full md:w-auto min-w-[280px]">
                             <div className="p-6 rounded-2xl bg-[#1A1A1A] text-white shadow-xl border border-white/10">
                                 <div className="text-xs font-bold font-mono text-zinc-400 uppercase tracking-widest mb-1">Commercial License</div>
-                                <div className="text-3xl font-grotesk font-bold text-white mb-4">${skill.price}<span className="text-sm font-semibold text-zinc-400 line-through ml-2 font-normal">$299</span></div>
+                                <div className="text-3xl font-grotesk font-bold text-white mb-4">
+                                    ${skill.price}
+                                    {skill.price < 299 && (
+                                        <span className="text-sm font-semibold text-zinc-400 line-through ml-2 font-normal">$299</span>
+                                    )}
+                                </div>
                                 <a 
                                     href={skill.checkoutUrl}
+                                    rel="nofollow"
                                     className="block w-full py-3 px-4 bg-white text-[#1A1A1A] text-center font-bold rounded hover:bg-zinc-100 transition-colors shadow-sm"
                                 >
                                     {skill.ctaText || 'Deploy Infrastructure'}

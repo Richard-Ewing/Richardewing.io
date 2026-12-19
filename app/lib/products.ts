@@ -1,11 +1,27 @@
 // Shared product catalog  -  single source of truth for all Stripe checkout flows
 // Each product has a paymentLink that points directly to a buy.stripe.com URL
+// Canonical named track SKU -> track number map verified against app/lib/curriculum-tracks-ui.ts
+export const NAMED_TRACK_NUMBER_MAP: Record<string, number> = {
+    single_track: 1,
+    module_engineering: 1,
+    module_ai_economics: 2,
+    module_rd_capital: 3,
+    module_capstone: 4,
+    module_product_mgmt: 5,
+    module_pm: 5,
+    module_investor: 10,
+    module_cto: 13,
+    module_leadership: 14,
+    module_startup: 26,
+};
+
 export interface Product {
     name: string;
     description: string;
     price: number; // in cents
     mode: 'payment' | 'subscription';
     interval?: 'month' | 'year';
+    category?: string;
     paymentLink: string; // Direct Stripe Payment Link URL
 }
 
@@ -60,28 +76,28 @@ export const PRODUCTS: Record<string, Product> = {
         description: 'Lifetime access to the AI Economics track (Track 2). All 16 modules, lessons, and assessments.',
         price: 14900, // $149.00
         mode: 'payment',
-        paymentLink: 'https://buy.stripe.com/14A9AMaj44ng01f5NS2B20q',
+        paymentLink: 'https://buy.stripe.com/00wfZa1Myf1U3dra482B20x',
     },
     module_rd_capital: {
         name: 'R&D Capital Management  -  Track Access',
         description: 'Lifetime access to the R&D Capital Management track (Track 3). All 15 modules, lessons, and assessments.',
         price: 14900, // $149.00
         mode: 'payment',
-        paymentLink: 'https://buy.stripe.com/5kQdR2ezk3jc01f5NS2B20r',
+        paymentLink: 'https://buy.stripe.com/00wfZa1Myf1U3dra482B20x',
     },
     module_capstone: {
         name: 'Capstone Applied Practice  -  Track Access',
         description: 'Lifetime access to the Capstone & Applied Practice track (Track 4). All 15 modules, lessons, and assessments.',
         price: 14900, // $149.00
         mode: 'payment',
-        paymentLink: 'https://buy.stripe.com/eVq3cofDobPIcO1fos2B20s',
+        paymentLink: 'https://buy.stripe.com/00wfZa1Myf1U3dra482B20x',
     },
     module_bundle_3: {
         name: '3-Track Curriculum Bundle',
         description: 'Choose any 3 curriculum tracks. Lifetime access to all included modules.',
         price: 34900, // $349.00 (save $98)
         mode: 'payment',
-        paymentLink: 'https://buy.stripe.com/eVq6oA76SaLE15jfos2B20t',
+        paymentLink: 'https://buy.stripe.com/28EeV6gHscTMcO1fos2B21e',
     },
     full_curriculum: {
         name: 'Full Curriculum Bundle  -  All 23 Tracks',
@@ -327,7 +343,7 @@ export const PRODUCTS: Record<string, Product> = {
         description: 'Complete practitioner access to all AI economics, systems mapping, and model arbitrage curriculum modules.',
         price: 24900,
         mode: 'payment',
-        paymentLink: 'https://buy.stripe.com/00wfZa1Myf1U3dra482B20x', 
+        paymentLink: 'https://buy.stripe.com/7sYeV6gHs9HA15jccg2B21f',
     },
     certification: {
         name: 'AI Economist Certification (CPE)',
@@ -567,5 +583,175 @@ export const PRODUCTS: Record<string, Product> = {
         price: 7900,
         mode: 'payment',
         paymentLink: '/tools/department-ai-playbook',
+    },
+
+    // --- GOVERNANCE SKILLS (21 DEPLOYABLE RUNTIME SYSTEMS) ---
+    'skill_context-rot-prevention': {
+        name: 'Claude Context Rot Prevention System',
+        description: 'Prevents semantic contamination, recursive patching, retry inflation, and repository drift in long-horizon Claude sessions.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/6oUaEQ0Iu1b4cO1b8c2B20E',
+    },
+    'skill_runtime-governance': {
+        name: 'Runtime Governance for Claude Code',
+        description: 'Enforce execution gating, admissibility pipelines, rollback containment, and runtime interception to stop unsafe agentic actions before they execute.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/9B6cMY2QC4ng29na482B20F',
+    },
+    'skill_hallucination-debt-reduction': {
+        name: 'Hallucination Debt Reduction for Agents',
+        description: 'Mitigate verification burden, retry inflation curves, and synthetic QA growth by eliminating probabilistic assumptions in agentic workflows.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/4gM8wI9f04ng8xLb8c2B20G',
+    },
+    'skill_ai-engineering-economics': {
+        name: 'AI Engineering Economics Models',
+        description: 'Map and optimize synthetic COGS, orchestration cost curves, and governance drag expansion.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/9B63coezk1b415j4JO2B20H',
+    },
+    'skill_mcp-governance': {
+        name: 'MCP Governance for Claude Code',
+        description: 'Establish enterprise-grade access and runtime limits for Model Context Protocol systems to prevent unconstrained server execution and data exfiltration.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/eVq28k3UGg5Y8xLfos2B20I',
+    },
+    'skill_deterministic-agentic-engineering': {
+        name: 'Deterministic Agentic Engineering for Claude',
+        description: 'The unified flagship Orchestrator and Admissibility Engine for deterministic agentic engineering.',
+        price: 29900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/7sY9AMbn80705lz5NS2B20R',
+    },
+    'skill_verification-burden-collapse': {
+        name: 'Claude Verification Burden Collapse Governance System',
+        description: 'Zero-trust validation pipelines for autonomous outputs.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_repository-drift-prevention': {
+        name: 'Cursor Repository Drift Prevention',
+        description: 'Continuous divergence detection and deterministic alignment protocols.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_agentic-change-management': {
+        name: 'Agentic Infrastructure Change Management',
+        description: 'Cryptographic CAB approvals for autonomous infrastructure mutations.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_context-window-compression': {
+        name: 'Claude Context Window Compression',
+        description: 'Semantic prioritization and truncation for LLM token economy.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_autonomous-execution-safety': {
+        name: 'Claude Autonomous Execution Safety',
+        description: 'Shell command whitelisting and blast-radius containment.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_tool-permission-governance': {
+        name: 'Agent Tool Permission Governance',
+        description: 'Dynamic MCP tool provisioning based on rigorous task manifests.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_ai-cost-containment': {
+        name: 'AI Agent Cost Containment',
+        description: 'Real-time USD burn tracking with financial circuit breakers.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_orchestration-entropy': {
+        name: 'Orchestration Entropy Governance',
+        description: 'Govern multi-agent workflow instability and runaway chains.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_retry-inflation-control': {
+        name: 'Claude Retry Inflation Controls',
+        description: 'Stop recursive retry loops from destroying margins and execution stability.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_context-engineering-system': {
+        name: 'Context Engineering Architecture System',
+        description: 'Recursive context chunking, semantic caching layers, memory tiering, and deterministic data filtering for consistent agent reasoning.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_spec-driven-development-system': {
+        name: 'Spec-Driven Development Framework',
+        description: 'Structured, machine-readable specifications as executable contracts for AI coding agents.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_eval-driven-development-system': {
+        name: 'Eval-Driven Development Pipeline',
+        description: 'Automated evaluation pipeline benchmarking AI outputs against ground truth datasets before production.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_margin-engineering-system': {
+        name: 'AI Margin Engineering System',
+        description: 'Feature-level P&L instrumentation and margin floor enforcement to prevent AI Margin Collapse.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_ai-finops-instrumentation': {
+        name: 'Feature-Level AI FinOps Instrumentation',
+        description: 'Real-time, feature-level cost allocation for AI inference and token burn attribution.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
+    },
+    'skill_ai-liability-assessment': {
+        name: 'AI Liability Gradient Assessment',
+        description: 'Risk assessment framework mapping AI liability gradients and EU AI Act regulatory exposure.',
+        price: 9900,
+        mode: 'payment',
+        category: 'guide',
+        paymentLink: 'https://buy.stripe.com/28E8wI1My8DwcO19042B20v',
     },
 };
