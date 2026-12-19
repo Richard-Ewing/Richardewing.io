@@ -11,27 +11,29 @@ import {
 } from '@/components/editorial';
 import { ArrowRight, CheckCircle2, ShieldAlert, Cpu, Sparkles } from 'lucide-react';
 
+export const dynamic = 'force-static';
+
 export const metadata: Metadata = {
-  title: 'AI Unit Economics Calculator & P&L Model',
+  title: 'AI Unit Economics Calculator (Free P&L)',
   description:
-    'Calculate cost per AI query, find where power users turn $30 SaaS seats unprofitable, and test seat vs credit pricing in our free live P&L calculator.',
+    'Calculate cost per AI query, spot where heavy users turn $30 SaaS seats negative, and test seat vs credit pricing in this free live P&L model.',
   alternates: {
     canonical: 'https://www.richardewing.io/ai-unit-economics',
   },
   openGraph: {
-    title: 'AI Unit Economics Calculator & P&L Model | Richard Ewing',
+    title: 'AI Unit Economics Calculator (Free P&L) | Richard Ewing',
     description:
-      'Calculate cost per AI query, find where power users turn $30 SaaS seats unprofitable, and test seat vs credit pricing in our free live P&L calculator.',
+      'Calculate cost per AI query, spot where heavy users turn $30 SaaS seats negative, and test seat vs credit pricing in this free live P&L model.',
     url: 'https://www.richardewing.io/ai-unit-economics',
     type: 'website',
-    images: [{ url: 'https://www.richardewing.io/api/og?title=AI+Unit+Economics+Calculator+%26+P%26L+Model&category=Topical+Authority+Hub' }],
+    images: [{ url: 'https://www.richardewing.io/api/og?title=AI+Unit+Economics+Calculator+%28Free+P%26L%29&category=Topical+Authority+Hub' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Unit Economics Calculator & P&L Model | Richard Ewing',
+    title: 'AI Unit Economics Calculator (Free P&L) | Richard Ewing',
     description:
-      'Calculate cost per AI query, find where power users turn $30 SaaS seats unprofitable, and test seat vs credit pricing in our free live P&L calculator.',
-    images: ['https://www.richardewing.io/api/og?title=AI+Unit+Economics+Calculator+%26+P%26L+Model&category=Topical+Authority+Hub'],
+      'Calculate cost per AI query, spot where heavy users turn $30 SaaS seats negative, and test seat vs credit pricing in this free live P&L model.',
+    images: ['https://www.richardewing.io/api/og?title=AI+Unit+Economics+Calculator+%28Free+P%26L%29&category=Topical+Authority+Hub'],
   },
 };
 
@@ -159,14 +161,17 @@ export default function AIUnitEconomicsPage() {
 
         <div className="mt-8 max-w-3xl mx-auto rounded-2xl bg-white border border-[#24332b]/15 p-5 text-left shadow-xs">
           <p itemProp="description" className="font-sans text-sm text-[#3d4942] leading-relaxed mb-3">
-            <strong>Executive Definition:</strong> AI unit economics measures gross profit per customer and per AI query after subtracting model API fees, retrieval compute, and human error-correction payroll from recurring subscription or credit revenue.
+            <strong>Direct Answer:</strong> AI unit economics calculates gross profit per customer and per prompt by subtracting model API fees, retrieval compute, and human cleanup payroll from recurring subscription or credit revenue so flat-rate power users never turn accounts cash-negative.
           </p>
           <div className="flex flex-wrap gap-4 text-xs font-mono">
-            <Link href="/glossary/ai-unit-economics" className="text-[#162e26] font-bold underline underline-offset-4 hover:text-[#b77a35]">
-              Read the AI Unit Economics Definition &amp; Formula →
+            <a href="#calculator" className="text-[#162e26] font-bold underline underline-offset-4 hover:text-[#b77a35]">
+              Run Free AI P&amp;L Calculator -&gt;
+            </a>
+            <Link href="/vault/curriculum/tracks/engineering-economics/1-1" className="text-[#162e26] font-bold underline underline-offset-4 hover:text-[#b77a35]">
+              Start Module 1-1: Engineering Economics -&gt;
             </Link>
-            <Link href="/glossary/calculating-roai" className="text-[#162e26] font-bold underline underline-offset-4 hover:text-[#b77a35]">
-              Compare with Return on AI Investment (ROAI) →
+            <Link href="/glossary/ai-unit-economics" className="text-[#162e26] font-bold underline underline-offset-4 hover:text-[#b77a35]">
+              Read AI Unit Economics Formula -&gt;
             </Link>
           </div>
         </div>

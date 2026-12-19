@@ -2,41 +2,17 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { clerkClient } from '@clerk/nextjs/server';
-import { supabaseAdmin } from '@/lib/supabase';
-import { PRODUCTS, NAMED_TRACK_NUMBER_MAP } from '@/lib/products';
+import {
+    getMinimumExpectedCents,
+    isPaidOrValidCouponSession,
+    parseCheckoutClientReference,
+    provisionPaidSessionForClerkUser,
+    resolveUnambiguousProductFromPaymentLink,
+} from '@/app/lib/stripe-entitlements';
 
 export const dynamic = 'force-dynamic';
 
-const AI_ADVISOR_PRICE_IDS = new Set([
-    'price_1Tb4CF5swlCTzLiTNiK2Tsoh',
-    'price_1Tb4CF5swlCTzLiTwEzkPBTO',
-]);
-
-function generateSecureHex(byteLength = 6): string {
-    const bytes = new Uint8Array(byteLength);
-    globalThis.crypto.getRandomValues(bytes);
-    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-}
-
-function getMinimumExpectedCents(specificItemId: string): number {
-    if (Object.prototype.hasOwnProperty.call(PRODUCTS, specificItemId)) {
-        return PRODUCTS[specificItemId].price;
-    }
-    if (specificItemId.startsWith('enterprise_')) {
-        const baseId = specificItemId.replace(/^enterprise_/, '');
-        if (Object.prototype.hasOwnProperty.call(PRODUCTS, baseId)) {
-            return PRODUCTS[baseId].price;
-        }
-        return Number.POSITIVE_INFINITY;
-    }
-    if (/^module_\d+-\d+$/.test(specificItemId)) {
-        return PRODUCTS.single_module.price;
-    }
-    if (/^module_track_\d+$/.test(specificItemId)) {
-        return PRODUCTS.single_track.price;
-    }
-    return Number.POSITIVE_INFINITY;
-}
+const VALID_CLERK_USER_ID_RE = /^user_[a-zA-Z0-9]+$/;
 
 export async function POST(req: Request) {
     const stripeKey = process.env.STRIPE_SECRET_KEY?.trim();
@@ -66,247 +42,91 @@ export async function POST(req: Request) {
 
     const session = event.data.object as Stripe.Checkout.Session;
 
-    // Handle successful checkouts
+    // Handle successful checkouts (authenticated Clerk users and guest buyers)
     if (event.type === 'checkout.session.completed') {
-        const hasValidCouponZero =
-            session.payment_status === 'no_payment_required' &&
-            (session.total_details?.amount_discount ?? 0) > 0;
-
-        if (session.payment_status !== 'paid' && !hasValidCouponZero) {
-            console.warn(`Checkout session ${session.id} completed with status ${session.payment_status}; skipping entitlement grant.`);
+        if (!isPaidOrValidCouponSession(session)) {
+            console.warn(
+                `Checkout session ${session.id} completed with status ${session.payment_status}; skipping entitlement grant.`
+            );
             return new NextResponse('Awaiting payment settlement', { status: 200 });
         }
 
-        // We pass the Clerk UserID via standard Stripe client_reference_id, optionally with a specific item ID
-        const rawReferenceId = session.client_reference_id;
+        const parsedRef = parseCheckoutClientReference(session.client_reference_id);
 
-        if (rawReferenceId) {
-            const parts = rawReferenceId.split(/::|--/);
-            const userId = parts[0]?.trim();
-            const rawSpecificItemId = parts.length > 1 ? parts[1]?.trim() : null;
-            const specificItemId =
-                rawSpecificItemId && /^[a-zA-Z0-9_-]{1,80}$/.test(rawSpecificItemId)
-                    ? rawSpecificItemId
+        try {
+            const client = await clerkClient();
+            let targetUserId: string | null =
+                parsedRef.clerkUserId && VALID_CLERK_USER_ID_RE.test(parsedRef.clerkUserId)
+                    ? parsedRef.clerkUserId
                     : null;
 
-            if (!userId || !/^user_[a-zA-Z0-9]+$/.test(userId)) {
-                console.warn('Invalid Clerk userId format in client_reference_id.');
-                return new NextResponse('Webhook processed', { status: 200 });
-            }
+            if (!targetUserId) {
+                const buyerEmail =
+                    session.customer_details?.email?.trim().toLowerCase() ||
+                    session.customer_email?.trim().toLowerCase() ||
+                    '';
 
-            try {
-                const isSubscription = session.mode === 'subscription';
-                const client = await clerkClient();
-
-                if (isSubscription) {
-                    const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
-                    const quantity = lineItems.data.reduce((total, item) => total + (item.quantity || 1), 0);
-                    const isTeamPurchase = quantity > 1;
-
-                    if (session.subscription) {
-                        try {
-                            await stripe.subscriptions.update(session.subscription as string, {
-                                metadata: { clerkUserId: userId }
-                            });
-                        } catch (e) {
-                            console.error('Failed to attach metadata to Stripe Subscription', e);
-                        }
-                    }
-
-                    let hasAiAdvisorItem =
-                        specificItemId === 'ai_advisor_monthly' ||
-                        specificItemId === 'ai_advisor_yearly';
-                    let hasVaultOrRetainerItem = false;
-
-                    for (const item of lineItems.data) {
-                        const isAdvisorLine =
-                            (item.price?.id && AI_ADVISOR_PRICE_IDS.has(item.price.id)) ||
-                            Boolean(item.description?.toLowerCase().includes('ai integration advisor'));
-                        if (isAdvisorLine) {
-                            hasAiAdvisorItem = true;
-                        } else {
-                            hasVaultOrRetainerItem = true;
-                        }
-                    }
-
-                    const metadataPayload: Record<string, unknown> = {
-                        subscription_status: 'active',
-                    };
-
-                    if (hasVaultOrRetainerItem || !hasAiAdvisorItem) {
-                        metadataPayload.has_yearly_subscription = true;
-                    }
-
-                    if (hasAiAdvisorItem) {
-                        metadataPayload.has_ai_advisor_access = true;
-                        console.log(`AI Advisor access granted to ${userId}`);
-                    }
-
-                    if (isTeamPurchase && (hasVaultOrRetainerItem || !hasAiAdvisorItem)) {
-                        const uniqueSuffix = generateSecureHex(6);
-                        const inviteCode = `REQ-${userId}-${uniqueSuffix}`;
-
-                        metadataPayload.is_team_admin = true;
-                        metadataPayload.team_seats_total = quantity;
-                        metadataPayload.team_invite_code = inviteCode;
-                        metadataPayload.team_members_claimed = [];
-
-                        console.log(`Enterprise B2B License activated: ${quantity} seats granted to ${userId}`);
-                    }
-
-                    await client.users.updateUserMetadata(userId, {
-                        publicMetadata: metadataPayload
+                if (buyerEmail) {
+                    const userList = await client.users.getUserList({
+                        emailAddress: [buyerEmail],
+                        limit: 5,
                     });
-                } else {
-                    // One-off purchase handling (Guides/Diagnostics/Modules/Skills)
-                    const userObj = await client.users.getUser(userId);
-                    const existingUnlockedItems = Array.isArray(userObj.publicMetadata.unlocked_items)
-                        ? (userObj.publicMetadata.unlocked_items as string[])
-                        : [];
-                    const existingUnlockedAssets = Array.isArray(userObj.publicMetadata.unlocked_assets)
-                        ? (userObj.publicMetadata.unlocked_assets as string[])
-                        : [];
-
-                    const updatedUnlockedItems = [...existingUnlockedItems];
-                    const updatedUnlockedAssets = [...existingUnlockedAssets];
-
-                    // Compare pre-discount Stripe subtotal/total against product catalog price to block client_reference_id tier spoofing
-                    const effectivePaidCents = Math.max(
-                        session.amount_total ?? 0,
-                        session.amount_subtotal ?? 0
+                    const verifiedMatch = (userList.data || []).find(
+                        (candidate) =>
+                            VALID_CLERK_USER_ID_RE.test(candidate.id) &&
+                            (candidate.emailAddresses || []).some(
+                                (entry) =>
+                                    entry.emailAddress?.trim().toLowerCase() === buyerEmail &&
+                                    entry.verification?.status === 'verified'
+                            )
                     );
-
-                    let verifiedSpecificItemId: string | null = null;
-                    if (specificItemId) {
-                        const minRequiredCents = getMinimumExpectedCents(specificItemId);
-                        if (effectivePaidCents >= minRequiredCents) {
-                            verifiedSpecificItemId = specificItemId;
-                        } else {
-                            console.warn(
-                                `Blocked client_reference_id price mismatch for ${userId}: claimed ${specificItemId} (min ${minRequiredCents}c) on ${effectivePaidCents}c checkout.`
-                            );
-                        }
-                    }
-
-                    if (verifiedSpecificItemId) {
-                        if (verifiedSpecificItemId.startsWith('skill_')) {
-                            const assetSlug = verifiedSpecificItemId.replace('skill_', '');
-                            if (assetSlug && !existingUnlockedAssets.includes(assetSlug)) {
-                                updatedUnlockedAssets.push(assetSlug);
-                            }
-                        } else if (!existingUnlockedItems.includes(verifiedSpecificItemId)) {
-                            updatedUnlockedItems.push(verifiedSpecificItemId);
-                        }
-                        if (Object.prototype.hasOwnProperty.call(NAMED_TRACK_NUMBER_MAP, verifiedSpecificItemId)) {
-                            const canonicalTrackKey = `module_track_${NAMED_TRACK_NUMBER_MAP[verifiedSpecificItemId]}`;
-                            if (!updatedUnlockedItems.includes(canonicalTrackKey)) {
-                                updatedUnlockedItems.push(canonicalTrackKey);
-                            }
-                        }
-                        if (verifiedSpecificItemId === 'module_bundle_3') {
-                            for (const trackKey of ['module_track_1', 'module_track_2', 'module_track_3']) {
-                                if (!updatedUnlockedItems.includes(trackKey)) {
-                                    updatedUnlockedItems.push(trackKey);
-                                }
-                            }
-                        }
-                    }
-
-                    const oneOffMetadata: Record<string, unknown> = {
-                        unlocked_items: updatedUnlockedItems,
-                        unlocked_assets: updatedUnlockedAssets,
-                    };
-
-                    const payToRevealSku = session.metadata?.payToRevealSku?.trim();
-                    const isPayToRevealSku = Boolean(
-                        payToRevealSku ||
-                        (verifiedSpecificItemId &&
-                            ['vibe_scan_29', 'vibe_scan_49', 'dept_playbook_39', 'dept_playbook_79'].includes(
-                                verifiedSpecificItemId
-                            ))
-                    );
-
-                    if (effectivePaidCents >= 2900 && !isPayToRevealSku) {
-                        oneOffMetadata.has_premium_guide_access = true;
-                    }
-
-                    if (
-                        verifiedSpecificItemId === 'all_access_pass' ||
-                        verifiedSpecificItemId === 'full_curriculum'
-                    ) {
-                        oneOffMetadata.has_yearly_subscription = true;
-                        oneOffMetadata.subscription_status = 'active';
-                    }
-
-                    if (
-                        verifiedSpecificItemId === 'team_license_pass' ||
-                        verifiedSpecificItemId === 'enterprise_team_license_pass' ||
-                        verifiedSpecificItemId === 'enterprise_curriculum_license' ||
-                        verifiedSpecificItemId === 'enterprise_enterprise_curriculum_license'
-                    ) {
-                        const uniqueSuffix = generateSecureHex(6);
-                        oneOffMetadata.has_yearly_subscription = true;
-                        oneOffMetadata.subscription_status = 'active';
-                        oneOffMetadata.is_team_admin = true;
-                        oneOffMetadata.team_seats_total = 10;
-                        oneOffMetadata.team_invite_code = `REQ-${userId}-${uniqueSuffix}`;
-                        oneOffMetadata.team_members_claimed = Array.isArray(userObj.publicMetadata.team_members_claimed)
-                            ? userObj.publicMetadata.team_members_claimed
-                            : [];
-                    }
-
-                    await client.users.updateUserMetadata(userId, {
-                        publicMetadata: oneOffMetadata
-                    });
-
-                    // Auto-Queue Curriculum in Vault
-                    if (verifiedSpecificItemId) {
-                        let startModule = null;
-
-                        if (Object.prototype.hasOwnProperty.call(NAMED_TRACK_NUMBER_MAP, verifiedSpecificItemId)) {
-                            startModule = `${NAMED_TRACK_NUMBER_MAP[verifiedSpecificItemId]}-1`;
-                        } else if (
-                            verifiedSpecificItemId === 'module_bundle_3' ||
-                            verifiedSpecificItemId === 'practitioner_certification' ||
-                            verifiedSpecificItemId === 'full_curriculum' ||
-                            verifiedSpecificItemId === 'all_access_pass'
-                        ) {
-                            startModule = '1-1';
-                        } else if (verifiedSpecificItemId.startsWith('module_track_')) {
-                            const trackNum = verifiedSpecificItemId.replace('module_track_', '');
-                            if (/^\d+$/.test(trackNum)) startModule = `${trackNum}-1`;
-                        } else if (verifiedSpecificItemId.startsWith('module_')) {
-                            const trackNum = verifiedSpecificItemId.replace('module_', '');
-                            if (/^\d+$/.test(trackNum)) startModule = `${trackNum}-1`;
-                            else if (/^\d+-\d+$/.test(trackNum)) startModule = trackNum;
-                        }
-
-                        if (startModule) {
-                            try {
-                                await supabaseAdmin.from('user_content_progress').upsert({
-                                    user_id: userId,
-                                    content_id: startModule,
-                                    content_type: 'module',
-                                    progress_percentage: 0,
-                                    is_completed: false,
-                                    last_accessed: new Date().toISOString()
-                                }, {
-                                    onConflict: 'user_id,content_id'
-                                });
-                                console.log(`Auto-queued module ${startModule} for user ${userId} in Vault.`);
-                            } catch (error) {
-                                console.error('Failed to auto-queue curriculum progress in Supabase:', error);
-                            }
-                        }
+                    if (verifiedMatch?.id) {
+                        targetUserId = verifiedMatch.id;
                     }
                 }
-                console.log(`Successfully provisioned access for Clerk User: ${userId} (Item: ${specificItemId || 'Subscription'})`);
-            } catch (error) {
-                console.error('Failed to update Clerk user metadata:', error);
-                return new NextResponse('Error updating user metadata', { status: 500 });
             }
-        } else {
-            console.warn('Checkout completed but no client_reference_id (Clerk User ID) was provided.');
+
+            if (!targetUserId) {
+                console.log(
+                    `Checkout session ${session.id} settled without a matching Clerk user (ref kind: ${parsedRef.kind}); queued for claim-on-login.`
+                );
+                return new NextResponse('Queued for claim-on-login', { status: 200 });
+            }
+
+            const specificItemId =
+                parsedRef.specificItemId ??
+                (await resolveUnambiguousProductFromPaymentLink(session.payment_link, stripe));
+
+            const effectivePaidCents = Math.max(
+                session.amount_total ?? 0,
+                session.amount_subtotal ?? 0
+            );
+            if (specificItemId && effectivePaidCents < getMinimumExpectedCents(specificItemId)) {
+                console.warn(
+                    `Webhook price-floor guard flagged ${specificItemId} on session ${session.id} (${effectivePaidCents}c paid).`
+                );
+            }
+
+            const result = await provisionPaidSessionForClerkUser({
+                client,
+                userId: targetUserId,
+                session,
+                specificItemId,
+                stripe,
+            });
+
+            if (result.alreadyClaimed) {
+                console.log(
+                    `Checkout session ${session.id} already claimed for Clerk User: ${targetUserId}; skipped duplicate grant.`
+                );
+            } else {
+                console.log(
+                    `Successfully provisioned access for Clerk User: ${targetUserId} (Item: ${specificItemId || 'Subscription'}, Session: ${session.id})`
+                );
+            }
+        } catch (error) {
+            console.error('Failed to update Clerk user metadata:', error);
+            return new NextResponse('Error updating user metadata', { status: 500 });
         }
     }
 
@@ -329,8 +149,8 @@ export async function POST(req: Request) {
                         has_ai_advisor_access: false,
                         is_team_admin: false,
                         team_invite_code: null,
-                        subscription_status: 'canceled'
-                    }
+                        subscription_status: 'canceled',
+                    },
                 });
 
                 for (const memberId of claimedMembers) {
@@ -340,8 +160,8 @@ export async function POST(req: Request) {
                             await client.users.updateUserMetadata(memberId, {
                                 publicMetadata: {
                                     has_yearly_subscription: false,
-                                    subscription_status: 'canceled'
-                                }
+                                    subscription_status: 'canceled',
+                                },
                             });
                         }
                     } catch (memberErr) {

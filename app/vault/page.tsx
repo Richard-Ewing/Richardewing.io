@@ -3,6 +3,7 @@ import { currentUser } from '@clerk/nextjs/server';
 import Link from 'next/link';
 import Image from 'next/image';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
+import VaultPurchaseClaimer from '@/app/components/client/VaultPurchaseClaimer';
 import { BookOpen, ShieldCheck, ChevronRight, Lock, Download, Zap, Database, TrendingUp, Presentation, Clock, Activity } from 'lucide-react';
 import { supabaseAdmin } from '@/lib/supabase';
 import VaultProgressFlywheel from '@/components/VaultProgressFlywheel';
@@ -26,15 +27,29 @@ export const metadata = {
     },
 };
 
-export default async function VaultPage() {
+export default async function VaultPage({
+    searchParams,
+}: {
+    searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
     const user = await currentUser();
 
     if (!user) {
         redirect('/sign-in?redirect_url=/vault');
     }
 
+    const resolvedSearchParams = searchParams ? await searchParams : {};
+    const welcomeParam = Array.isArray(resolvedSearchParams?.welcome)
+        ? resolvedSearchParams.welcome[0]
+        : resolvedSearchParams?.welcome;
+
     const hasPremium = user.publicMetadata?.has_premium_guide_access === true || user.publicMetadata?.has_yearly_subscription === true;
     const hasSubscription = user.publicMetadata?.has_yearly_subscription === true;
+    const unlockedItems = Array.isArray(user.publicMetadata?.unlocked_items)
+        ? (user.publicMetadata.unlocked_items as string[])
+        : [];
+    const shouldAttemptPurchaseClaim =
+        welcomeParam === 'true' || (!hasPremium && unlockedItems.length === 0);
 
     // Parallel fetch required data
     const [
@@ -97,6 +112,7 @@ export default async function VaultPage() {
 
     return (
         <main className="min-h-screen pt-32 pb-24 px-6">
+            {shouldAttemptPurchaseClaim && <VaultPurchaseClaimer />}
             <div className="max-w-5xl mx-auto">
                 {/* INTELLIGENCE BRIEFING / CONTEXT ENGINE */}
                 <div className="mb-12">

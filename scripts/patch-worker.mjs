@@ -476,7 +476,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         (!__rwIsEnterprise && __rwSafeProd === "single_module" && __rwSafeModuleId)
                             ? \`module_\${__rwSafeModuleId}\`
                             : (__rwIsEnterprise ? \`enterprise_\${__rwSafeProd}\` : __rwSafeProd);
-                    const __rwRef = \`guest--\${__rwSafeSource}--\${__rwGuestItem}\`.slice(0, 200);
+                    const __rwRef = \`hg--\${__rwSafeSource}--\${__rwGuestItem}\`.slice(0, 200);
                     __rwStripeUrl.searchParams.set("client_reference_id", __rwRef);
                 }
                 return new Response(null, {

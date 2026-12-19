@@ -92,7 +92,7 @@ export async function GET(
                 : safeProductId;
         stripeUrl.searchParams.set(
             'client_reference_id',
-            `guest--${rawSource}--${guestItem}`.slice(0, 200)
+            `hg--${rawSource}--${guestItem}`.slice(0, 200)
         );
     }
 
