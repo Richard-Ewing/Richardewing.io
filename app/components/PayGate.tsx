@@ -4,7 +4,7 @@ import React from 'react';
 import { useUser } from '@clerk/nextjs';
 import { Lock, BookOpen, Zap, ShieldCheck } from 'lucide-react';
 import CheckoutButton from './client/CheckoutButton';
-import { PRODUCTS } from '@/lib/products';
+import { PRODUCTS, NAMED_TRACK_NUMBER_MAP } from '@/lib/products';
 import CurriculumSalesPreview from './CurriculumSalesPreview';
 
 interface PayGateProps {
@@ -30,12 +30,20 @@ export default function PayGate({ moduleTitle, moduleId, trackName, totalLessons
     const unlockedItems = (metadata.unlocked_items as string[]) || [];
     const trackNumber = moduleId.split('-')[0];
 
+    const hasNamedTrackUnlock = unlockedItems.some(
+        (item) =>
+            Object.prototype.hasOwnProperty.call(NAMED_TRACK_NUMBER_MAP, item) &&
+            String(NAMED_TRACK_NUMBER_MAP[item]) === trackNumber
+    );
+
     const isClientUnlocked = isLoaded && !!user && (
         hasSubscription ||
+        unlockedItems.includes('practitioner_certification') ||
         unlockedItems.includes(`module_${moduleId}`) ||
         unlockedItems.includes(`module_track_${trackNumber}`) ||
         unlockedItems.includes(`module_${trackNumber}`) ||
-        (trackNumber === '1' && (unlockedItems.includes('single_track') || unlockedItems.includes('module_engineering')))
+        (['1', '2', '3'].includes(trackNumber) && unlockedItems.includes('module_bundle_3')) ||
+        hasNamedTrackUnlock
     );
 
     const effectiveAccess = hasAccess || isClientUnlocked;

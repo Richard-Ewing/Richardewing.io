@@ -29,7 +29,10 @@ function loadEnvFile(fullPath) {
 function loadRepoEnv() {
   const merged = {};
   for (const rel of ['.env.production.local', '.env.local']) {
-    Object.assign(merged, loadEnvFile(path.join(rootDir, rel)));
+    const parsed = loadEnvFile(path.join(rootDir, rel));
+    for (const [k, v] of Object.entries(parsed)) {
+      if (stripQuotes(v)) merged[k] = v;
+    }
   }
   return merged;
 }
@@ -1089,53 +1092,108 @@ async function runAudit() {
 
   console.log('\n--- PILLAR 8: STRIPE SALES & REVENUE (LIVE API) ---');
   try {
-    const stripeKey = process.env.STRIPE_SECRET_KEY || repoEnv.STRIPE_SECRET_KEY;
+    const stripeKey = stripQuotes(process.env.STRIPE_SECRET_KEY) || stripQuotes(repoEnv.STRIPE_SECRET_KEY);
     if (stripeKey) {
       const sHeaders = { Authorization: `Bearer ${stripeKey}` };
-      const balance = await fetch('https://api.stripe.com/v1/balance', { headers: sHeaders, signal: AbortSignal.timeout(8000) }).then(r => r.json());
-      const sessions = await fetch('https://api.stripe.com/v1/checkout/sessions?limit=50', { headers: sHeaders, signal: AbortSignal.timeout(8000) }).then(r => r.json());
-      const paid = (sessions.data || []).filter(s => s.payment_status === 'paid');
-      console.log(`  Available Balance: ${(balance.available || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
-      console.log(`  Pending Balance  : ${(balance.pending || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
-      console.log(`  Recent Checkouts : ${(sessions.data || []).length} sessions (${paid.length} paid)`);
-      const HMAC_GATE_CUTOFF_SEC = Math.floor(Date.parse('2026-12-15T04:00:00Z') / 1000);
-      const postGateSessions = (sessions.data || []).filter(s => (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
-      const preGateSessions = (sessions.data || []).filter(s => (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
-      const postGatePaid = postGateSessions.filter(s => s.payment_status === 'paid');
-      console.log(`  Post-HMAC Gate   : ${postGateSessions.length} human sessions since 2026-12-15 (${postGatePaid.length} paid) | Pre-Gate Legacy: ${preGateSessions.length} sessions`);
-      if (postGateSessions.length > 0) {
-        const postSourceCounts = new Map();
-        for (const s of postGateSessions) {
+      const fetchStripeJson = async url => {
+        const res = await fetch(url, { headers: sHeaders, signal: AbortSignal.timeout(8000) });
+        const json = await res.json().catch(() => null);
+        if (!res.ok || !json || json.error) {
+          throw new Error(json?.error?.message || `HTTP ${res.status}`);
+        }
+        return json;
+      };
+      const [balSettled, sessSettled, piSettled] = await Promise.allSettled([
+        fetchStripeJson('https://api.stripe.com/v1/balance'),
+        fetchStripeJson('https://api.stripe.com/v1/checkout/sessions?limit=100'),
+        fetchStripeJson('https://api.stripe.com/v1/payment_intents?limit=15'),
+      ]);
+
+      if (balSettled.status === 'fulfilled') {
+        const balance = balSettled.value;
+        console.log(`  Available Balance: ${(balance.available || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
+        console.log(`  Pending Balance  : ${(balance.pending || []).map(b => `${(b.amount / 100).toFixed(2)} ${b.currency.toUpperCase()}`).join(', ') || '$0.00'}`);
+      } else {
+        console.log(`  Available Balance: [unavailable] (${balSettled.reason?.message || 'request failed'})`);
+      }
+
+      let declinedCountLabel = '[unavailable]';
+      let declinedSignalLabel = 'Payment intents query failed';
+      if (piSettled.status === 'fulfilled') {
+        const intentList = Array.isArray(piSettled.value?.data) ? piSettled.value.data : [];
+        const declinedIntents = intentList.filter(pi => Boolean(pi.last_payment_error));
+        const latestDeclineErr = declinedIntents[0]?.last_payment_error || null;
+        const latestDeclineCode = latestDeclineErr
+          ? String(latestDeclineErr.decline_code || latestDeclineErr.code || 'unknown').slice(0, 32)
+          : 'none';
+        declinedCountLabel = String(declinedIntents.length);
+        declinedSignalLabel = `Latest code: ${latestDeclineCode}`;
+      }
+
+      if (sessSettled.status !== 'fulfilled') {
+        console.log(`  Recent Checkouts : [unavailable] (${sessSettled.reason?.message || 'request failed'})`);
+        console.log(`  Declined / Failed Card Attempts: ${declinedCountLabel} (${declinedSignalLabel})`);
+      } else {
+        const sessionList = Array.isArray(sessSettled.value?.data) ? sessSettled.value.data : [];
+        const HMAC_GATE_CUTOFF_SEC = Math.floor(Date.parse('2026-12-15T04:00:00Z') / 1000);
+        const paid = sessionList.filter(s => s.payment_status === 'paid');
+        const unpaid = sessionList.filter(s => s.payment_status !== 'paid');
+        const humanEmailCartDrops = unpaid.filter(s => Boolean(s.customer_details?.email));
+        const unpaidNoEmail = unpaid.filter(s => !s.customer_details?.email);
+        const hmacUnpaidPostShield = unpaidNoEmail.filter(s => Boolean(s.client_reference_id) && (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
+        const preShieldRefDrops = unpaidNoEmail.filter(s => Boolean(s.client_reference_id) && (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
+        const unshieldedRawBotHits = unpaidNoEmail.filter(s => !s.client_reference_id);
+
+        console.log(`  Recent Checkouts : ${sessionList.length} sessions (${paid.length} paid)`);
+        const postGateSessions = sessionList.filter(s => (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
+        const postGateHmacSigned = postGateSessions.filter(s => Boolean(s.client_reference_id));
+        const postGateUnshielded = postGateSessions.filter(s => !s.client_reference_id);
+        const preGateSessions = sessionList.filter(s => (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
+        const postGatePaid = postGateSessions.filter(s => s.payment_status === 'paid');
+        console.log(`  Post-HMAC Gate   : ${postGateSessions.length} total since 2026-12-15 (${postGateHmacSigned.length} HMAC-signed, ${postGateUnshielded.length} unshielded, ${postGatePaid.length} paid) | Pre-Gate Legacy: ${preGateSessions.length}`);
+        console.log('\n  [Checkout Attribution Split (Last 100 Sessions)]');
+        console.log('  | Segment | Count | Signal |');
+        console.log('  |---|---|---|');
+        console.log(`  | Paid Checkouts | ${paid.length} | Settled live revenue |`);
+        console.log(`  | Human Email Cart Drops | ${humanEmailCartDrops.length} | Unpaid with buyer email |`);
+        console.log(`  | HMAC Unpaid (Post-Shield, No Email) | ${hmacUnpaidPostShield.length} | Post-shield signed ref, unpaid |`);
+        console.log(`  | Pre-Shield Ref Drops (No Email) | ${preShieldRefDrops.length} | Legacy signed ref, unpaid |`);
+        console.log(`  | Unshielded Raw-Link Bot Hits | ${unshieldedRawBotHits.length} | No ref, no email, unpaid |`);
+        console.log(`  | Declined / Failed Card Attempts | ${declinedCountLabel} | ${declinedSignalLabel} |`);
+        if (postGateSessions.length > 0) {
+          const postSourceCounts = new Map();
+          for (const s of postGateSessions) {
+            const ref = s.client_reference_id || '';
+            const parts = ref.split('--');
+            const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
+            postSourceCounts.set(src, (postSourceCounts.get(src) || 0) + 1);
+          }
+          const topPostSrc = [...postSourceCounts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(' | ');
+          console.log(`  Post-HMAC Sources: ${topPostSrc}`);
+        }
+        const sourceCounts = new Map();
+        for (const s of sessionList) {
           const ref = s.client_reference_id || '';
           const parts = ref.split('--');
           const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
-          postSourceCounts.set(src, (postSourceCounts.get(src) || 0) + 1);
+          sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
         }
-        const topPostSrc = [...postSourceCounts.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 8)
-          .map(([k, v]) => `${k}: ${v}`)
-          .join(' | ');
-        console.log(`  Post-HMAC Sources: ${topPostSrc}`);
-      }
-      const sourceCounts = new Map();
-      for (const s of sessions.data || []) {
-        const ref = s.client_reference_id || '';
-        const parts = ref.split('--');
-        const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
-        sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
-      }
-      if (sourceCounts.size > 0) {
-        const topSrc = [...sourceCounts.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 8)
-          .map(([k, v]) => `${k}: ${v}`)
-          .join(' | ');
-        console.log(`  Checkout Sources : ${topSrc}`);
-      }
-      for (const p of paid.slice(0, 10)) {
-        const refTag = p.client_reference_id ? ` | ref: ${p.client_reference_id}` : '';
-        console.log(`    - Paid Session: $${((p.amount_total || 0) / 100).toFixed(2)} ${(p.currency || 'usd').toUpperCase()} | ${new Date((p.created || 0) * 1000).toISOString()}${refTag}`);
+        if (sourceCounts.size > 0) {
+          const topSrc = [...sourceCounts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(' | ');
+          console.log(`  Checkout Sources : ${topSrc}`);
+        }
+        for (const p of paid.slice(0, 10)) {
+          const refTag = p.client_reference_id ? ` | ref: ${p.client_reference_id}` : '';
+          console.log(`    - Paid Session: $${((p.amount_total || 0) / 100).toFixed(2)} ${(p.currency || 'usd').toUpperCase()} | ${new Date((p.created || 0) * 1000).toISOString()}${refTag}`);
+        }
       }
     }
   } catch (e) {

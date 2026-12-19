@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { clerkClient } from '@clerk/nextjs/server';
 import { supabaseAdmin } from '@/lib/supabase';
-import { PRODUCTS } from '@/lib/products';
+import { PRODUCTS, NAMED_TRACK_NUMBER_MAP } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,23 +19,23 @@ function generateSecureHex(byteLength = 6): string {
 }
 
 function getMinimumExpectedCents(specificItemId: string): number {
-    if (PRODUCTS[specificItemId]) {
-        return Math.floor(PRODUCTS[specificItemId].price * 0.5);
+    if (Object.prototype.hasOwnProperty.call(PRODUCTS, specificItemId)) {
+        return PRODUCTS[specificItemId].price;
     }
     if (specificItemId.startsWith('enterprise_')) {
         const baseId = specificItemId.replace(/^enterprise_/, '');
-        return Math.floor((PRODUCTS[baseId]?.price || 150000) * 0.5);
-    }
-    if (specificItemId.startsWith('module_')) {
-        if (/^module_\d+-\d+$/.test(specificItemId)) {
-            return Math.floor((PRODUCTS.single_module?.price || 2900) * 0.5);
+        if (Object.prototype.hasOwnProperty.call(PRODUCTS, baseId)) {
+            return PRODUCTS[baseId].price;
         }
-        return Math.floor(PRODUCTS.single_track.price * 0.5);
+        return Number.POSITIVE_INFINITY;
     }
-    if (specificItemId.startsWith('skill_')) {
-        return 1900;
+    if (/^module_\d+-\d+$/.test(specificItemId)) {
+        return PRODUCTS.single_module.price;
     }
-    return 2900;
+    if (/^module_track_\d+$/.test(specificItemId)) {
+        return PRODUCTS.single_track.price;
+    }
+    return Number.POSITIVE_INFINITY;
 }
 
 export async function POST(req: Request) {
@@ -197,11 +197,18 @@ export async function POST(req: Request) {
                         } else if (!existingUnlockedItems.includes(verifiedSpecificItemId)) {
                             updatedUnlockedItems.push(verifiedSpecificItemId);
                         }
-                        if (
-                            (verifiedSpecificItemId === 'single_track' || verifiedSpecificItemId === 'module_engineering') &&
-                            !updatedUnlockedItems.includes('module_track_1')
-                        ) {
-                            updatedUnlockedItems.push('module_track_1');
+                        if (Object.prototype.hasOwnProperty.call(NAMED_TRACK_NUMBER_MAP, verifiedSpecificItemId)) {
+                            const canonicalTrackKey = `module_track_${NAMED_TRACK_NUMBER_MAP[verifiedSpecificItemId]}`;
+                            if (!updatedUnlockedItems.includes(canonicalTrackKey)) {
+                                updatedUnlockedItems.push(canonicalTrackKey);
+                            }
+                        }
+                        if (verifiedSpecificItemId === 'module_bundle_3') {
+                            for (const trackKey of ['module_track_1', 'module_track_2', 'module_track_3']) {
+                                if (!updatedUnlockedItems.includes(trackKey)) {
+                                    updatedUnlockedItems.push(trackKey);
+                                }
+                            }
                         }
                     }
 
@@ -256,11 +263,16 @@ export async function POST(req: Request) {
                     if (verifiedSpecificItemId) {
                         let startModule = null;
 
-                        if (verifiedSpecificItemId === 'module_engineering' || verifiedSpecificItemId === 'single_track') startModule = '1-1';
-                        else if (verifiedSpecificItemId === 'module_ai_economics') startModule = '2-1';
-                        else if (verifiedSpecificItemId === 'module_rd_capital') startModule = '3-1';
-                        else if (verifiedSpecificItemId === 'full_curriculum' || verifiedSpecificItemId === 'all_access_pass') startModule = '1-1';
-                        else if (verifiedSpecificItemId.startsWith('module_track_')) {
+                        if (Object.prototype.hasOwnProperty.call(NAMED_TRACK_NUMBER_MAP, verifiedSpecificItemId)) {
+                            startModule = `${NAMED_TRACK_NUMBER_MAP[verifiedSpecificItemId]}-1`;
+                        } else if (
+                            verifiedSpecificItemId === 'module_bundle_3' ||
+                            verifiedSpecificItemId === 'practitioner_certification' ||
+                            verifiedSpecificItemId === 'full_curriculum' ||
+                            verifiedSpecificItemId === 'all_access_pass'
+                        ) {
+                            startModule = '1-1';
+                        } else if (verifiedSpecificItemId.startsWith('module_track_')) {
                             const trackNum = verifiedSpecificItemId.replace('module_track_', '');
                             if (/^\d+$/.test(trackNum)) startModule = `${trackNum}-1`;
                         } else if (verifiedSpecificItemId.startsWith('module_')) {

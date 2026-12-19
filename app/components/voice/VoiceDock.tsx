@@ -1196,7 +1196,13 @@ export default function VoiceDock() {
                 <a
                   href={activeCard.link}
                   target={activeCard.link.startsWith('/') ? undefined : '_blank'}
-                  rel={activeCard.link.startsWith('/') ? undefined : 'noopener noreferrer'}
+                  rel={
+                    activeCard.link.startsWith('/api/buy/')
+                      ? 'nofollow'
+                      : activeCard.link.startsWith('/')
+                      ? undefined
+                      : 'noopener noreferrer'
+                  }
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white text-xs font-medium transition-opacity shadow-md"
                 >
                   <span>{activeCard.ctaText}</span>

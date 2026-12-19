@@ -30,7 +30,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$450',
     description: 'Rapid-fire triage: you describe your engineering bottleneck or vendor proposal, Richard gives a blunt verdict.',
     ctaText: 'Book Gut-Check Call',
-    link: 'https://buy.stripe.com/eVqbIU1My8Dw01f7W02B204',
+    link: '/api/buy/gut_check?source=voice-companion',
     badge: 'Fast Verdict'
   },
   strategy_session: {
@@ -40,7 +40,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$500',
     description: 'Full 1-hour working architecture review and roadmap evaluation with Richard Ewing.',
     ctaText: 'Book 60m Strategy Call',
-    link: 'https://buy.stripe.com/dRm6oAbn8bPIdS5gsw2B20j',
+    link: '/api/buy/strategy_session?source=voice-companion',
     badge: 'Deep Architecture'
   },
   insolvency_diagnostic: {
@@ -50,7 +50,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$2,500',
     description: '60-minute Capital Exposure Assessment plus formal Written Risk Exposure Report and 15-minute remediation follow-up.',
     ctaText: 'Commission Diagnostic',
-    link: 'https://buy.stripe.com/8x25kw62O9HA6pDb8c2B203',
+    link: '/api/buy/insolvency_diagnostic?source=voice-companion',
     badge: 'Executive Audit'
   },
   full_audit: {
@@ -60,7 +60,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$7,500',
     description: 'Complete 3-week forensic review of your R&D capital allocation and AI inference costs with board deliverable.',
     ctaText: 'Commission Full Audit',
-    link: 'https://buy.stripe.com/7sY14g76ScTM7tH2BG2B202',
+    link: '/api/buy/full_audit?source=voice-companion',
     badge: 'Forensic Audit'
   },
 
@@ -72,7 +72,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$199',
     description: 'Unlimited access to all diagnostic instruments (PDI, AUEB, APER, EV-SE) to audit velocity and model margins.',
     ctaText: 'Access Diagnostic Tools',
-    link: 'https://buy.stripe.com/9B6aEQ1My3jceW9b8c2B20D',
+    link: '/api/buy/tools_library_unlock?source=voice-companion',
     badge: 'Most Popular'
   },
   premium_bundle_ultimate: {
@@ -82,7 +82,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$399',
     description: 'Complete access to all 13 premium engineering economics playbooks and implementation rubrics.',
     ctaText: 'Get Playbooks Bundle',
-    link: 'https://buy.stripe.com/6oUfZa1My6vodS57W02B20y',
+    link: '/api/buy/premium_bundle_ultimate?source=voice-companion',
     badge: 'Playbooks'
   },
   pe_intelligence_tier: {
@@ -92,7 +92,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$999/yr',
     description: 'Unlimited M&A tech diligence exports, Q-PEP remediation roadmaps, and CISO risk telemetry dashboard access.',
     ctaText: 'Get PE Intelligence',
-    link: 'https://buy.stripe.com/4gM8wIgHs6vo15j3FK2B20B',
+    link: '/api/buy/pe_intelligence_tier?source=voice-companion',
     badge: 'PE / Diligence'
   },
 
@@ -104,7 +104,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$149',
     description: 'Lifetime access to any single curriculum track (AI Economics, Leadership, R&D Capital, or Architecture).',
     ctaText: 'Explore Single Track',
-    link: 'https://buy.stripe.com/00wfZa1Myf1U3dra482B20x',
+    link: '/api/buy/single_track?source=voice-companion',
     badge: 'Curriculum'
   },
   module_ai_economics: {
@@ -114,7 +114,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$149',
     description: 'Lifetime access to Track 2: 16 modules on token economics, inference dividends, and model margin defense.',
     ctaText: 'Start AI Economics',
-    link: 'https://buy.stripe.com/14A9AMaj44ng01f5NS2B20q',
+    link: '/api/buy/module_ai_economics?source=voice-companion',
     badge: 'AI Track'
   },
   module_rd_capital: {
@@ -124,7 +124,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$149',
     description: 'Lifetime access to Track 3: 15 modules on capital allocation, technical debt capitalization, and burn triage.',
     ctaText: 'Start R&D Capital',
-    link: 'https://buy.stripe.com/5kQdR2ezk3jc01f5NS2B20r',
+    link: '/api/buy/module_rd_capital?source=voice-companion',
     badge: 'Finance Track'
   },
   module_bundle_3: {
@@ -134,7 +134,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$349',
     description: 'Pick any 3 curriculum tracks with lifetime access to all included modules, rubrics, and exercises.',
     ctaText: 'Get 3-Track Bundle',
-    link: 'https://buy.stripe.com/eVq6oA76SaLE15jfos2B20t',
+    link: '/api/buy/module_bundle_3?source=voice-companion',
     badge: 'Bundle'
   },
   all_access_pass: {
@@ -144,7 +144,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$999',
     description: 'Instant lifetime access to all 23 authority tracks, 293 modules, 400+ lessons, and all diagnostic tools.',
     ctaText: 'Get All-Access Pass',
-    link: 'https://buy.stripe.com/9B600c8aW3jc3drdgk2B20z',
+    link: '/api/buy/all_access_pass?source=voice-companion',
     badge: 'Best Value'
   },
   team_license_pass: {
@@ -154,7 +154,7 @@ export const PAID_RESOURCES: Record<string, RecommendedCard> = {
     price: '$4,999',
     description: 'Corporate license provisioning 10 All-Access seats for engineering leadership, staff engineers, and PMs.',
     ctaText: 'Get Team License',
-    link: 'https://buy.stripe.com/4gMbIU4YK9HAeW9eko2B20A',
+    link: '/api/buy/team_license_pass?source=voice-companion',
     badge: 'Enterprise'
   }
 };
