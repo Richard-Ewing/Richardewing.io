@@ -82,7 +82,7 @@ export async function GET(
     if (isStripeTarget && !stripeUrl.searchParams.has('client_reference_id')) {
         stripeUrl.searchParams.set(
             'client_reference_id',
-            `guest--${rawSource}--enterprise_${safeProductId}`.slice(0, 200)
+            `hg--${rawSource}--enterprise_${safeProductId}`.slice(0, 200)
         );
     }
 

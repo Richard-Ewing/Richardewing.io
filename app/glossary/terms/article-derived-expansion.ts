@@ -155,13 +155,17 @@ export const articleDerivedTerms: GlossaryTerm[] = [
     {
         title: 'Model Right-Sizing',
         slug: 'model-right-sizing',
-        definition: `Model right-sizing is the practice of selecting the smallest, cheapest AI model that achieves acceptable accuracy for a given use case. It directly addresses the Cost of Predictivity curve  -  the exponential relationship between AI accuracy and inference cost.\n\n**The Right-Sizing Principle:**\n- Simple queries (classification, routing): Use a small, fast model (GPT-4o-mini, Claude Haiku)\n- Medium complexity (summarization, extraction): Use a mid-tier model\n- High complexity (reasoning, code generation): Use a frontier model\n- Critical decisions: Use a frontier model with verification layer\n\nA well-right-sized AI system can serve 80% of requests at 10-20% of the cost of using a single frontier model for everything.`,
-        whyItMatters: `Most AI products use a single large model for all requests  -  the equivalent of using a Ferrari to drive to the mailbox. This destroys gross margins unnecessarily.\n\nRichard Ewing's AUEB calculator (richardewing.io/tools/aueb) helps teams identify the optimal model for each use case by modeling the accuracy-cost tradeoff.`,
-        howToMeasure: 'Map each use case to accuracy requirements. Test model options at each tier. Calculate cost per request at each accuracy level. Select the model that meets accuracy requirements at minimum cost.',
+        definition: `Model right-sizing routes each production prompt to the smallest, lowest-cost model that meets task accuracy targets, cutting monthly LLM API bills 60% to 85% by reserving frontier reasoning models strictly for ambiguous edge cases.\n\nWhen I audit AI bills for a CFO or VP of Engineering, the single fastest cash recovery is almost always routing waste: teams send simple JSON formatting, ticket tagging, and document summaries to a flagship reasoning model costing 15x to 30x more than a compact model.\n\n**The Right-Sizing Routing Split:**\n- **Simple classification and routing (60% to 70% of traffic):** Fast small model under $0.20 per million tokens.\n- **Summarization and structured extraction (15% to 25%):** Mid-tier model with strict schema checks.\n- **Complex multi-step reasoning (10% to 15%):** Frontier reasoning model with hard token caps.\n\nPlug your current query volume and model mix into the free AI Unit Economics Calculator to quantify exact monthly savings, then open Module 1-1 for full margin defense architecture.`,
+        whyItMatters: `Defaulting every workflow to one flagship model burns gross margin faster than any cloud hosting line item. Routing 75% of routine prompts to smaller models restores software margins above 70% without degrading customer output quality.`,
+        howToMeasure: 'Tag every production prompt by feature ID, score 200 real examples across small, mid-tier, and frontier models, and calculate cost per accepted output at each accuracy threshold.',
         category: 'AI & Machine Learning',
         relatedTerms: ['cost-of-predictivity', 'gross-margin-preservation', 'ai-unit-economics', 'evergreen-ratio'],
+        relatedTools: [
+            { name: 'AI Unit Economics Calculator', url: '/ai-unit-economics' },
+            { name: 'AUEB Margin Benchmark', url: '/tools/aueb' }
+        ],
         faqs: [
-            { question: 'Won\'t using smaller models hurt quality?', answer: 'Only if accuracy requirements are mismatched. For classification and routing tasks, small models achieve 95%+ accuracy at 5% of the cost. For complex reasoning, frontier models are necessary  -  but these should be the exception, not the default.' },
+            { question: 'Will smaller models hurt customer output quality?', answer: 'Only when accuracy bars are untested. On classification, extraction, and routing workloads, compact models match frontier accuracy above 95% at roughly 5% to 15% of the token cost.' },
         ],
     },
     {

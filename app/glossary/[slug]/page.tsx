@@ -29,22 +29,22 @@ const GLOSSARY_SEO_OVERRIDES: Record<string, { title: string; description: strin
         description: 'Calculate Return on AI (ROAI) in 60 seconds. Compare token COGS, cleanup drag, and net margin payback using our free CFO spreadsheet formula.',
     },
     'ic-vs-management-track': {
-        title: 'IC vs Management Track: L5-L8 Pay Bands',
-        description: 'Compare Staff & Principal IC vs Engineering Manager pay bands ($200K-$700K+), L5-L8 promotion gates, and dual-ladder scope across tech teams.',
+        title: 'IC vs Management Track: L5-L8 Pay & Scope',
+        description: 'Compare Staff and Principal IC vs Engineering Manager pay bands ($200K to $700K+), L5 to L8 promotion gates, and dual-ladder scope in this field guide.',
         h1Override: 'IC Track vs. Engineering Management Track: Pay & Levels',
     },
     'engineering-levels': {
-        title: 'Software Engineer Levels: L3-L8 Pay 2026',
-        description: 'Compare L3 to L8 software engineer levels, Staff vs Principal scope, and $140K to $700K+ total compensation bands across top tech teams.',
+        title: 'Software Engineer Levels: L3-L8 Pay Bands',
+        description: 'Compare L3 to L8 software engineer levels, Staff vs Principal scope, and $140K to $700K+ total pay bands. Benchmark team output in our free calculator.',
         h1Override: 'Software Engineering Levels & Ranks (Level 1-4 and L3-L8)',
     },
     'ai-unit-economics': {
-        title: 'AI Unit Economics: Token COGS & Margins',
-        description: 'Model AI SaaS gross margins, P99 token burn, and per-seat collapse thresholds. Stress-test your AI pricing in the free interactive calculator.',
+        title: 'AI Unit Economics: Formula, COGS & Margin',
+        description: 'Calculate AI unit economics, P99 token burn, and per-seat margin collapse thresholds. Stress-test your SaaS AI pricing in our free live P&L calculator.',
     },
     'model-right-sizing': {
-        title: 'Model Right-Sizing: Cut LLM Inference Cost',
-        description: 'Cut LLM API spend 60% to 85% by routing routine classification and extraction tasks from frontier models to right-sized small language models.',
+        title: 'Model Right-Sizing: Cut LLM API Cost 70%',
+        description: 'Cut LLM inference spend 60% to 85% by routing routine classification and extraction tasks to small models. Model exact savings in our free calculator.',
     },
     'ai-cost-attribution': {
         title: 'AI Cost Attribution: Token COGS Per Tenant',
@@ -483,6 +483,20 @@ export default async function GlossaryTermPage({ params }: Props) {
                         <span className="text-[10px] font-mono font-bold text-[var(--gold,#b77a35)] uppercase tracking-widest">30-Second Executive Summary</span>
                     </div>
                     <p className="text-[var(--ink,#1e2924)] font-serif italic leading-relaxed text-lg sm:text-xl">&ldquo;{tldr}&rdquo;</p>
+                    <div className="mt-5 pt-4 border-t border-[var(--line,rgba(36,51,43,0.16))] flex flex-wrap gap-4 text-xs font-mono">
+                        <Link
+                            href={term.relatedTools?.[0]?.url || (term.category === 'AI & Machine Learning' ? '/ai-unit-economics' : '/tools/aper')}
+                            className="text-[var(--forest2,#162e26)] font-bold underline underline-offset-4 hover:text-[var(--gold,#b77a35)]"
+                        >
+                            Run Free {term.relatedTools?.[0]?.name || (term.category === 'AI & Machine Learning' ? 'AI Unit Economics Calculator' : 'APER Engineering Calculator')} -&gt;
+                        </Link>
+                        <Link
+                            href="/vault/curriculum/tracks/engineering-economics/1-1"
+                            className="text-[var(--forest2,#162e26)] font-bold underline underline-offset-4 hover:text-[var(--gold,#b77a35)]"
+                        >
+                            Start Module 1-1: Engineering Economics -&gt;
+                        </Link>
+                    </div>
                 </section>
 
                 {/* At a Glance */}

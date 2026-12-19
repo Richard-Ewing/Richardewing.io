@@ -1135,29 +1135,34 @@ async function runAudit() {
         console.log(`  Declined / Failed Card Attempts: ${declinedCountLabel} (${declinedSignalLabel})`);
       } else {
         const sessionList = Array.isArray(sessSettled.value?.data) ? sessSettled.value.data : [];
-        const HMAC_GATE_CUTOFF_SEC = Math.floor(Date.parse('2026-12-15T04:00:00Z') / 1000);
+        const postGateEpoch = Math.floor(Date.parse('2026-12-15T04:00:00Z') / 1000);
+        const isVerifiedHmacRef = s => {
+          const ref = String(s.client_reference_id || '');
+          return ref.startsWith('hg--') || (ref.startsWith('user_') && (s.created || 0) >= postGateEpoch);
+        };
         const paid = sessionList.filter(s => s.payment_status === 'paid');
         const unpaid = sessionList.filter(s => s.payment_status !== 'paid');
         const humanEmailCartDrops = unpaid.filter(s => Boolean(s.customer_details?.email));
         const unpaidNoEmail = unpaid.filter(s => !s.customer_details?.email);
-        const hmacUnpaidPostShield = unpaidNoEmail.filter(s => Boolean(s.client_reference_id) && (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
-        const preShieldRefDrops = unpaidNoEmail.filter(s => Boolean(s.client_reference_id) && (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
+        const verifiedHmacGateUnpaid = unpaidNoEmail.filter(s => isVerifiedHmacRef(s));
+        const cachedLegacyRefReplays = unpaidNoEmail.filter(s => Boolean(s.client_reference_id) && !isVerifiedHmacRef(s));
         const unshieldedRawBotHits = unpaidNoEmail.filter(s => !s.client_reference_id);
 
         console.log(`  Recent Checkouts : ${sessionList.length} sessions (${paid.length} paid)`);
-        const postGateSessions = sessionList.filter(s => (s.created || 0) >= HMAC_GATE_CUTOFF_SEC);
-        const postGateHmacSigned = postGateSessions.filter(s => Boolean(s.client_reference_id));
+        const postGateSessions = sessionList.filter(s => (s.created || 0) >= postGateEpoch);
+        const postGateHmacSigned = postGateSessions.filter(s => isVerifiedHmacRef(s));
+        const postGateLegacyRef = postGateSessions.filter(s => Boolean(s.client_reference_id) && !isVerifiedHmacRef(s));
         const postGateUnshielded = postGateSessions.filter(s => !s.client_reference_id);
-        const preGateSessions = sessionList.filter(s => (s.created || 0) < HMAC_GATE_CUTOFF_SEC);
+        const preGateSessions = sessionList.filter(s => (s.created || 0) < postGateEpoch);
         const postGatePaid = postGateSessions.filter(s => s.payment_status === 'paid');
-        console.log(`  Post-HMAC Gate   : ${postGateSessions.length} total since 2026-12-15 (${postGateHmacSigned.length} HMAC-signed, ${postGateUnshielded.length} unshielded, ${postGatePaid.length} paid) | Pre-Gate Legacy: ${preGateSessions.length}`);
+        console.log(`  Post-HMAC Gate   : ${postGateSessions.length} total since 2026-12-15 (${postGateHmacSigned.length} verified hg--/user_, ${postGateLegacyRef.length} legacy guest-- replays, ${postGateUnshielded.length} unshielded, ${postGatePaid.length} paid) | Pre-Gate Legacy: ${preGateSessions.length}`);
         console.log('\n  [Checkout Attribution Split (Last 100 Sessions)]');
         console.log('  | Segment | Count | Signal |');
         console.log('  |---|---|---|');
         console.log(`  | Paid Checkouts | ${paid.length} | Settled live revenue |`);
         console.log(`  | Human Email Cart Drops | ${humanEmailCartDrops.length} | Unpaid with buyer email |`);
-        console.log(`  | HMAC Unpaid (Post-Shield, No Email) | ${hmacUnpaidPostShield.length} | Post-shield signed ref, unpaid |`);
-        console.log(`  | Pre-Shield Ref Drops (No Email) | ${preShieldRefDrops.length} | Legacy signed ref, unpaid |`);
+        console.log(`  | Verified HMAC Gate Unpaid | ${verifiedHmacGateUnpaid.length} | Post-gate hg-- or user_ ref, unpaid |`);
+        console.log(`  | Cached Legacy Ref Replays | ${cachedLegacyRefReplays.length} | Legacy guest-- or pre-gate ref, unpaid |`);
         console.log(`  | Unshielded Raw-Link Bot Hits | ${unshieldedRawBotHits.length} | No ref, no email, unpaid |`);
         console.log(`  | Declined / Failed Card Attempts | ${declinedCountLabel} | ${declinedSignalLabel} |`);
         if (postGateSessions.length > 0) {
@@ -1165,7 +1170,7 @@ async function runAudit() {
           for (const s of postGateSessions) {
             const ref = s.client_reference_id || '';
             const parts = ref.split('--');
-            const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
+            const src = parts.length >= 2 && (parts[0] === 'hg' || parts[0] === 'guest') ? parts[1] : (ref || 'direct');
             postSourceCounts.set(src, (postSourceCounts.get(src) || 0) + 1);
           }
           const topPostSrc = [...postSourceCounts.entries()]
@@ -1179,7 +1184,7 @@ async function runAudit() {
         for (const s of sessionList) {
           const ref = s.client_reference_id || '';
           const parts = ref.split('--');
-          const src = parts.length >= 2 && parts[0] === 'guest' ? parts[1] : (ref || 'direct');
+          const src = parts.length >= 2 && (parts[0] === 'hg' || parts[0] === 'guest') ? parts[1] : (ref || 'direct');
           sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
         }
         if (sourceCounts.size > 0) {
