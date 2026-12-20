@@ -7,7 +7,6 @@ import FAQItem from '@/app/components/FAQItem';
 import { ScheduleDiagnosticBanner } from '@/components/schedule/schedule-diagnostic-banner';
 import ScheduleBookingWorkspace from '@/components/schedule/ScheduleBookingWorkspace';
 import AsyncDiagnosticCard from '@/components/schedule/AsyncDiagnosticCard';
-import { PRODUCTS } from '@/app/lib/products';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 
 export const metadata: Metadata = {
@@ -227,34 +226,31 @@ export default function SchedulePage() {
                   </span>
                 </div>
                 <h4 className="text-base font-serif font-bold text-[var(--ink)] mb-2">
-                  AI Unit Economics Operating Kit ($79)
+                  Start With the Operating Kits ($29 or $79)
                 </h4>
                 <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
-                  Need the frameworks right now? Get immediate access to copyable P&amp;L models, vendor audit checklists, and token margin spreadsheets without waiting for a scheduled call.
+                  Need the P&amp;L spreadsheets, AI pricing stress-testers, and vendor audit checklists today without waiting for a $450 call? Grab the Survival Kit or the Complete 13-Playbook System right now.
                 </p>
                 <div className="flex flex-col gap-2 pt-2 border-t border-[var(--line)]">
-                  {PRODUCTS.premium_guide_79?.paymentLink ? (
-                    <BuyRedirectButton
-                      href="/api/buy/premium_guide_79?source=schedule"
-                      className="button button-gold !text-xs !py-2.5 text-center flex items-center justify-center gap-1.5"
-                    >
-                      <span>Instant Checkout ($79)</span>
-                      <span aria-hidden="true">↗</span>
-                    </BuyRedirectButton>
-                  ) : (
-                    <Link
-                      href="/operating-kit"
-                      className="button button-gold !text-xs !py-2.5 text-center flex items-center justify-center gap-1.5"
-                    >
-                      <span>Instant Checkout ($79)</span>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  )}
+                  <BuyRedirectButton
+                    href="/api/buy/premium_guide_29?source=schedule"
+                    className="button button-gold !text-xs !py-2.5 text-center flex items-center justify-center gap-1.5"
+                  >
+                    <span>$29 Builder &amp; Operator Survival Kit</span>
+                    <span aria-hidden="true">↗</span>
+                  </BuyRedirectButton>
+                  <BuyRedirectButton
+                    href="/api/buy/premium_guide_79?source=schedule"
+                    className="button button-outline !text-xs !py-2.5 text-center flex items-center justify-center gap-1.5"
+                  >
+                    <span>$79 Complete 13-Playbook System</span>
+                    <span aria-hidden="true">↗</span>
+                  </BuyRedirectButton>
                   <Link
-                    href="/operating-kit"
+                    href="/vault/curriculum/tracks/engineering-economics/1-1"
                     className="text-xs text-[var(--muted)] hover:text-[var(--ink)] text-center transition-colors py-1 font-medium"
                   >
-                    View Operating Kit breakdown →
+                    Preview Track 1 Module 1-1 Free -&gt;
                   </Link>
                 </div>
               </div>

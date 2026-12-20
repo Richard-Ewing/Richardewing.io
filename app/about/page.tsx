@@ -6,26 +6,26 @@ import { personSchema } from '@/app/lib/schemas';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
+    absolute: 'Richard Ewing: AI Economist, Exogram Founder & Advisor',
   },
   description:
-    'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
+    'Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) leads fixed-scope AI cost audits, pricing, and R&D sprints.',
   alternates: {
     canonical: 'https://www.richardewing.io/about',
   },
   openGraph: {
-    title: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
+    title: 'Richard Ewing: AI Economist, Exogram Founder & Advisor',
     description:
-      'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
+      'Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) leads fixed-scope AI cost audits, pricing, and R&D sprints.',
     url: 'https://www.richardewing.io/about',
     type: 'profile',
     images: [{ url: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Richard Ewing: AI Economist, Founder & CFO Advisor',
+    title: 'Richard Ewing: AI Economist, Exogram Founder & Advisor',
     description:
-      'Work with Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) on fixed-scope AI cost audits, pricing, and R&D turnarounds.',
+      'Richard Ewing (MBA, $25M SaaS P&L, Exogram & CareerWin founder, CIO.com author) leads fixed-scope AI cost audits, pricing, and R&D sprints.',
     images: ['https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg'],
   },
 };

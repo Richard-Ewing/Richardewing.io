@@ -193,6 +193,22 @@ export async function resolveUnambiguousProductFromPaymentLink(
     return matchingProductIds.length === 1 ? matchingProductIds[0] : null;
 }
 
+export async function resolveSpecificItemFromSession(
+    session: Stripe.Checkout.Session,
+    stripe?: Stripe
+): Promise<string | null> {
+    const metaSpecific = validateSpecificItemId(session.metadata?.specific_item_id);
+    if (metaSpecific) return metaSpecific;
+
+    const metaProduct = validateSpecificItemId(session.metadata?.product_id);
+    if (metaProduct) return metaProduct;
+
+    const parsedRef = parseCheckoutClientReference(session.client_reference_id);
+    if (parsedRef.specificItemId) return parsedRef.specificItemId;
+
+    return resolveUnambiguousProductFromPaymentLink(session.payment_link, stripe);
+}
+
 export async function provisionPaidSessionForClerkUser({
     client,
     userId,
@@ -349,9 +365,18 @@ export async function provisionPaidSessionForClerkUser({
         let hasAiAdvisorItem = false;
         let hasVaultOrRetainerItem = false;
 
+        const isAdvisorMeta =
+            session.metadata?.product_id === 'ai_advisor_monthly' ||
+            session.metadata?.product_id === 'ai_advisor_yearly';
+        const isAdvisorMetaOrItem =
+            isAdvisorMeta ||
+            specificItemId === 'ai_advisor_monthly' ||
+            specificItemId === 'ai_advisor_yearly';
+
         if (lineItemData.length > 0) {
             for (const item of lineItemData) {
                 const isAdvisorLine =
+                    isAdvisorMeta ||
                     (item.price?.id && AI_ADVISOR_PRICE_IDS.has(item.price.id)) ||
                     Boolean(item.description?.toLowerCase().includes('ai integration advisor'));
                 if (isAdvisorLine) {
@@ -361,9 +386,7 @@ export async function provisionPaidSessionForClerkUser({
                 }
             }
         } else {
-            hasAiAdvisorItem =
-                specificItemId === 'ai_advisor_monthly' ||
-                specificItemId === 'ai_advisor_yearly';
+            hasAiAdvisorItem = isAdvisorMetaOrItem;
         }
 
         const metadataPayload: Record<string, unknown> = {

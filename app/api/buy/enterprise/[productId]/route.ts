@@ -9,8 +9,19 @@ import {
     sanitizeBuySeg,
     verifyBuyGateToken,
 } from '@/app/lib/buy-shield';
+import {
+    createEphemeralStripeCheckoutSession,
+    isInternalProductRoute,
+} from '@/app/lib/stripe-checkout-session';
 
 export const dynamic = 'force-dynamic';
+
+const NO_STORE_HEADERS = {
+    'Cache-Control': 'private, no-store',
+    'Cloudflare-CDN-Cache-Control': 'no-store',
+    'CDN-Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, follow',
+};
 
 export async function GET(
     request: Request,
@@ -25,16 +36,18 @@ export async function GET(
         ? PRODUCTS[productId]
         : undefined;
 
+    const reqUrl = new URL(request.url);
+    const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(reqUrl.host);
+    const isPreview = reqUrl.hostname.endsWith('.workers.dev');
+    const canonicalOrigin = isLocal || isPreview ? reqUrl.origin : 'https://www.richardewing.io';
+
     if (!product || !product.paymentLink) {
-        const fallbackRes = NextResponse.redirect(new URL('/vault/curriculum/tracks', request.url), 307);
-        fallbackRes.headers.set('Cache-Control', 'private, no-store');
-        fallbackRes.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
-        fallbackRes.headers.set('CDN-Cache-Control', 'no-store');
-        fallbackRes.headers.set('X-Robots-Tag', 'noindex, follow');
-        return fallbackRes;
+        return NextResponse.redirect(new URL('/vault/curriculum/tracks', canonicalOrigin), {
+            status: 307,
+            headers: { ...NO_STORE_HEADERS, 'X-RW-Buy-Shield': 'MISSING-307' },
+        });
     }
 
-    const reqUrl = new URL(request.url);
     const rawSource = sanitizeBuySeg(reqUrl.searchParams.get('source') || 'direct', 'direct', 40);
     const safeProductId = sanitizeBuySeg(productId, 'item', 60);
 
@@ -54,15 +67,29 @@ export async function GET(
         return buildBuyGateResponse(baseHref, tsMs, sig);
     }
 
-    const stripeUrl = new URL(product.paymentLink, request.url);
-    const isStripeTarget = stripeUrl.hostname.endsWith('stripe.com');
+    if (isInternalProductRoute(product.paymentLink)) {
+        return NextResponse.redirect(new URL(product.paymentLink, canonicalOrigin), {
+            status: 307,
+            headers: { ...NO_STORE_HEADERS, 'X-RW-Buy-Shield': 'INTERNAL-307' },
+        });
+    }
+
+    if (request.method.toUpperCase() === 'HEAD') {
+        return new NextResponse(null, {
+            status: 204,
+            headers: { ...NO_STORE_HEADERS, 'X-RW-Buy-Shield': 'HEAD-204' },
+        });
+    }
+
+    const specificItemId = `enterprise_${safeProductId}`;
+    let clerkUserId: string | null = null;
     const cookieHeader = (request.headers.get('cookie') || '').toLowerCase();
     const hasClerkCookie =
         cookieHeader.includes('__session') ||
         cookieHeader.includes('__clerk') ||
         /__client_uat=(?!0(?:;|$))[^;]+/.test(cookieHeader);
 
-    if (isStripeTarget && hasClerkCookie) {
+    if (hasClerkCookie) {
         try {
             const authResult = await Promise.race([
                 auth(),
@@ -71,26 +98,38 @@ export async function GET(
                 ),
             ]);
             if (authResult?.userId) {
-                const referenceId = `${authResult.userId}--enterprise_${safeProductId}`;
-                stripeUrl.searchParams.set('client_reference_id', referenceId.slice(0, 200));
+                clerkUserId = authResult.userId;
             }
         } catch {
-            // Proceed directly to Stripe guest checkout if Clerk lookup errors
+            // Proceed to guest checkout if Clerk lookup errors
         }
     }
 
-    if (isStripeTarget && !stripeUrl.searchParams.has('client_reference_id')) {
-        stripeUrl.searchParams.set(
-            'client_reference_id',
-            `hg--${rawSource}--enterprise_${safeProductId}`.slice(0, 200)
-        );
+    const clientReferenceId = clerkUserId
+        ? `${clerkUserId}--${specificItemId}`.slice(0, 200)
+        : `hg--${rawSource}--${specificItemId}`.slice(0, 200);
+
+    const stripeSecretKey = process.env.STRIPE_SECRET_KEY?.trim() || '';
+    const session = await createEphemeralStripeCheckoutSession({
+        stripeSecretKey,
+        productId,
+        product,
+        clientReferenceId,
+        specificItemId,
+        source: rawSource,
+        isEnterprise: true,
+        canonicalOrigin,
+    });
+
+    if (!session) {
+        return NextResponse.redirect(new URL('/vault/curriculum/tracks', canonicalOrigin), {
+            status: 307,
+            headers: { ...NO_STORE_HEADERS, 'X-RW-Buy-Shield': 'SESSION-ERR-307' },
+        });
     }
 
-    const redirectRes = NextResponse.redirect(stripeUrl, 307);
-    redirectRes.headers.set('Cache-Control', 'private, no-store');
-    redirectRes.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
-    redirectRes.headers.set('CDN-Cache-Control', 'no-store');
-    redirectRes.headers.set('X-Robots-Tag', 'noindex, follow');
-    redirectRes.headers.set('X-RW-Buy-Shield', 'NEXT-307');
-    return redirectRes;
+    return NextResponse.redirect(session.url, {
+        status: 303,
+        headers: { ...NO_STORE_HEADERS, 'X-RW-Buy-Shield': 'NEXT-SESSION-303' },
+    });
 }

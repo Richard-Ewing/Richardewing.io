@@ -5,7 +5,7 @@ import {
     isPaidOrValidCouponSession,
     parseCheckoutClientReference,
     provisionPaidSessionForClerkUser,
-    resolveUnambiguousProductFromPaymentLink,
+    resolveSpecificItemFromSession,
 } from '@/app/lib/stripe-entitlements';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,9 @@ const NO_STORE_HEADERS = {
     'CDN-Cache-Control': 'no-store',
 };
 
-export async function POST() {
+const VALID_STRIPE_SESSION_RE = /^cs_(?:live|test)_[a-zA-Z0-9]+$/;
+
+export async function POST(request: Request) {
     const user = await currentUser();
     if (!user) {
         return NextResponse.json(
@@ -34,6 +36,19 @@ export async function POST() {
         );
     }
 
+    let requestedSessionId = '';
+    try {
+        const body = (await request.json().catch(() => null)) as { sessionId?: unknown } | null;
+        if (typeof body?.sessionId === 'string') {
+            const candidate = body.sessionId.trim();
+            if (VALID_STRIPE_SESSION_RE.test(candidate)) {
+                requestedSessionId = candidate;
+            }
+        }
+    } catch {
+        // Optional JSON body
+    }
+
     const existingUnlockedItems = Array.isArray(user.publicMetadata?.unlocked_items)
         ? (user.publicMetadata.unlocked_items as string[])
         : [];
@@ -49,8 +64,9 @@ export async function POST() {
                 .map((entry) => entry.emailAddress.trim().toLowerCase())
         )
     );
+    const verifiedEmailSet = new Set(verifiedEmails);
 
-    if (verifiedEmails.length === 0) {
+    if (verifiedEmails.length === 0 && !requestedSessionId) {
         return NextResponse.json(
             { claimed: 0, unlockedItems: existingUnlockedItems },
             { status: 200, headers: NO_STORE_HEADERS }
@@ -67,6 +83,61 @@ export async function POST() {
         let claimed = 0;
         let unlockedItems = [...existingUnlockedItems];
 
+        const tryClaimSession = async (session: Stripe.Checkout.Session, requireEmailMatch: boolean) => {
+            if (!session.id || seenSessionIds.has(session.id)) {
+                return;
+            }
+            seenSessionIds.add(session.id);
+
+            if (!isPaidOrValidCouponSession(session)) {
+                return;
+            }
+
+            const parsedRef = parseCheckoutClientReference(session.client_reference_id);
+            if (parsedRef.clerkUserId && parsedRef.clerkUserId !== user.id) {
+                return;
+            }
+
+            if (requireEmailMatch) {
+                const sessionEmail = (
+                    session.customer_details?.email ||
+                    session.customer_email ||
+                    ''
+                )
+                    .trim()
+                    .toLowerCase();
+                const isOwnClerkRef = parsedRef.clerkUserId === user.id;
+                if (!isOwnClerkRef && (!sessionEmail || !verifiedEmailSet.has(sessionEmail))) {
+                    return;
+                }
+            }
+
+            const specificItemId = await resolveSpecificItemFromSession(session, stripe);
+            const provisionResult = await provisionPaidSessionForClerkUser({
+                client,
+                userId: user.id,
+                session,
+                specificItemId,
+                stripe,
+            });
+
+            if (provisionResult.claimed) {
+                claimed += 1;
+                unlockedItems = provisionResult.unlockedItems;
+            }
+        };
+
+        if (requestedSessionId) {
+            try {
+                const directSession = await stripe.checkout.sessions.retrieve(requestedSessionId, {
+                    expand: ['payment_link', 'subscription'],
+                });
+                await tryClaimSession(directSession, true);
+            } catch (retrieveErr) {
+                console.warn('Direct Stripe session lookup skipped:', retrieveErr);
+            }
+        }
+
         for (const email of verifiedEmails) {
             const sessionsPage = await stripe.checkout.sessions.list({
                 customer_details: { email },
@@ -75,36 +146,7 @@ export async function POST() {
             });
 
             for (const session of sessionsPage.data || []) {
-                if (!session.id || seenSessionIds.has(session.id)) {
-                    continue;
-                }
-                seenSessionIds.add(session.id);
-
-                if (!isPaidOrValidCouponSession(session)) {
-                    continue;
-                }
-
-                const parsedRef = parseCheckoutClientReference(session.client_reference_id);
-                if (parsedRef.clerkUserId && parsedRef.clerkUserId !== user.id) {
-                    continue;
-                }
-
-                const specificItemId =
-                    parsedRef.specificItemId ??
-                    (await resolveUnambiguousProductFromPaymentLink(session.payment_link, stripe));
-
-                const provisionResult = await provisionPaidSessionForClerkUser({
-                    client,
-                    userId: user.id,
-                    session,
-                    specificItemId,
-                    stripe,
-                });
-
-                if (provisionResult.claimed) {
-                    claimed += 1;
-                    unlockedItems = provisionResult.unlockedItems;
-                }
+                await tryClaimSession(session, false);
             }
         }
 

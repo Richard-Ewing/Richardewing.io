@@ -7,7 +7,7 @@ import {
     isPaidOrValidCouponSession,
     parseCheckoutClientReference,
     provisionPaidSessionForClerkUser,
-    resolveUnambiguousProductFromPaymentLink,
+    resolveSpecificItemFromSession,
 } from '@/app/lib/stripe-entitlements';
 
 export const dynamic = 'force-dynamic';
@@ -93,9 +93,7 @@ export async function POST(req: Request) {
                 return new NextResponse('Queued for claim-on-login', { status: 200 });
             }
 
-            const specificItemId =
-                parsedRef.specificItemId ??
-                (await resolveUnambiguousProductFromPaymentLink(session.payment_link, stripe));
+            const specificItemId = await resolveSpecificItemFromSession(session, stripe);
 
             const effectivePaidCents = Math.max(
                 session.amount_total ?? 0,

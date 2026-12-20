@@ -50,9 +50,9 @@ export function NewsletterForm({
                 onSuccess();
             }
 
-            // Redirect after letting reader see confirmation instructions
+            // Give reader plenty of time to click Open Gmail / Open Outlook confirm links
             if (redirectTo) {
-                const timer = setTimeout(() => router.push(redirectTo), 3500);
+                const timer = setTimeout(() => router.push(redirectTo), 15000);
                 return () => clearTimeout(timer);
             }
         }
@@ -75,12 +75,30 @@ export function NewsletterForm({
 
     if (state.succeeded) {
         return (
-            <div className={`p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center space-y-2 ${className}`}>
+            <div className={`p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center space-y-2.5 ${className}`}>
                 <CheckCircle className="w-8 h-8 text-emerald-900 font-extrabold font-semibold mx-auto" />
                 <h3 className="text-emerald-900 font-extrabold font-bold text-sm uppercase tracking-widest">Confirm Your Subscription</h3>
                 <p className="text-zinc-900 text-xs font-bold leading-relaxed">
-                    Almost done: open the confirmation email sent to your inbox (check Promotions or Spam) and click Confirm Subscription so executive briefings deliver.
+                    Click the confirmation button in your inbox within 60 seconds so your first briefing delivers (check Promotions or Spam if needed).
                 </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <a
+                        href="https://mail.google.com/mail/u/0/#search/from%3Arichardewing+OR+beehiiv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#162e26] text-white text-xs font-bold hover:bg-emerald-900 transition-colors"
+                    >
+                        Open Gmail -&gt;
+                    </a>
+                    <a
+                        href="https://outlook.live.com/mail/0/inbox"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-zinc-900 text-xs font-bold hover:border-zinc-900 transition-colors"
+                    >
+                        Open Outlook -&gt;
+                    </a>
+                </div>
                 <Link
                     href="/schedule?type=15min&source=newsletter-confirm"
                     className="inline-flex items-center gap-1 text-xs font-bold text-[#162e26] underline hover:text-emerald-800"
