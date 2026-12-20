@@ -32,16 +32,33 @@ export default async function VaultPage({
 }: {
     searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-    const user = await currentUser();
-
-    if (!user) {
-        redirect('/sign-in?redirect_url=/vault');
-    }
-
     const resolvedSearchParams = searchParams ? await searchParams : {};
     const welcomeParam = Array.isArray(resolvedSearchParams?.welcome)
         ? resolvedSearchParams.welcome[0]
         : resolvedSearchParams?.welcome;
+    const checkoutParam = Array.isArray(resolvedSearchParams?.checkout)
+        ? resolvedSearchParams.checkout[0]
+        : resolvedSearchParams?.checkout;
+    const rawSessionId = Array.isArray(resolvedSearchParams?.session_id)
+        ? resolvedSearchParams.session_id[0]
+        : resolvedSearchParams?.session_id;
+    const safeSessionId =
+        typeof rawSessionId === 'string' && /^cs_(?:live|test)_[a-zA-Z0-9]+$/.test(rawSessionId.trim())
+            ? rawSessionId.trim()
+            : undefined;
+
+    const user = await currentUser();
+
+    if (!user) {
+        if (checkoutParam === 'success') {
+            const returnParams = new URLSearchParams({ checkout: 'success', welcome: 'true' });
+            if (safeSessionId) {
+                returnParams.set('session_id', safeSessionId);
+            }
+            redirect(`/sign-in?redirect_url=${encodeURIComponent(`/vault?${returnParams.toString()}`)}`);
+        }
+        redirect('/sign-in?redirect_url=/vault');
+    }
 
     const hasPremium = user.publicMetadata?.has_premium_guide_access === true || user.publicMetadata?.has_yearly_subscription === true;
     const hasSubscription = user.publicMetadata?.has_yearly_subscription === true;
@@ -49,7 +66,9 @@ export default async function VaultPage({
         ? (user.publicMetadata.unlocked_items as string[])
         : [];
     const shouldAttemptPurchaseClaim =
-        welcomeParam === 'true' || (!hasPremium && unlockedItems.length === 0);
+        welcomeParam === 'true' ||
+        checkoutParam === 'success' ||
+        (!hasPremium && unlockedItems.length === 0);
 
     // Parallel fetch required data
     const [
@@ -112,7 +131,12 @@ export default async function VaultPage({
 
     return (
         <main className="min-h-screen pt-32 pb-24 px-6">
-            {shouldAttemptPurchaseClaim && <VaultPurchaseClaimer />}
+            {shouldAttemptPurchaseClaim && (
+                <VaultPurchaseClaimer
+                    sessionId={safeSessionId}
+                    showSuccessBanner={checkoutParam === 'success'}
+                />
+            )}
             <div className="max-w-5xl mx-auto">
                 {/* INTELLIGENCE BRIEFING / CONTEXT ENGINE */}
                 <div className="mb-12">

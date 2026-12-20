@@ -32,8 +32,8 @@ const BLOG_SEO_OVERRIDES: Record<string, { title: string; description?: string }
         description: 'Balance senior architects, ML engineers, and product operators so AI headcount expands gross margin instead of creating coordination drag.',
     },
     'sre-team-economics': {
-        title: 'SRE Team Economics: Optimal Ratio & Cost',
-        description: 'Benchmark SRE-to-service ratios (1:10 to 1:20), spot 40% to 60% over-hiring traps, and tie reliability budgets directly to downtime cost.',
+        title: 'SRE Team Economics: Ratios & Cost (2027)',
+        description: 'Benchmark SRE-to-service ratios (1:10 to 1:20), spot 40% to 60% over-hiring traps, and tie reliability headcount budgets to real downtime cost.',
     },
     'the-transaction-that-succeeds': {
         title: 'The Transaction That Succeeds: AI Risk',

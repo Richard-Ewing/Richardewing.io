@@ -37,6 +37,10 @@ const CONCEPT_SEO_OVERRIDES: Record<string, { title?: string; description?: stri
   'cloud-repatriation': { title: 'Cloud Repatriation & Infra Economics' },
   'platform-engineering': { title: 'Platform Engineering & DevEx Economics' },
   'section-174-capitalization': { title: 'Section 174 Software Capitalization' },
+  'zombie-code': {
+    title: 'Zombie Code: Audit Hidden Maintenance Drag',
+    description: 'Detect zombie code, dead features, and silent maintenance drag consuming 40%+ of R&D payroll. Measure your Product Debt Index in our free tool.',
+  },
 };
 
 export async function generateMetadata({ params }: ConceptPageProps): Promise<Metadata> {

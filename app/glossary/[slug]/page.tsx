@@ -29,13 +29,13 @@ const GLOSSARY_SEO_OVERRIDES: Record<string, { title: string; description: strin
         description: 'Calculate Return on AI (ROAI) in 60 seconds. Compare token COGS, cleanup drag, and net margin payback using our free CFO spreadsheet formula.',
     },
     'ic-vs-management-track': {
-        title: 'IC vs Management Track: L5-L8 Pay & Scope',
-        description: 'Compare Staff and Principal IC vs Engineering Manager pay bands ($200K to $700K+), L5 to L8 promotion gates, and dual-ladder scope in this field guide.',
+        title: 'IC vs Management Track: L5-L8 Pay (2027)',
+        description: 'Compare Staff and Principal IC vs Engineering Manager pay ($200K to $700K+), L5 to L8 promotion gates, and real career trade-offs in this guide.',
         h1Override: 'IC Track vs. Engineering Management Track: Pay & Levels',
     },
     'engineering-levels': {
-        title: 'Software Engineer Levels: L3-L8 Pay Bands',
-        description: 'Compare L3 to L8 software engineer levels, Staff vs Principal scope, and $140K to $700K+ total pay bands. Benchmark team output in our free calculator.',
+        title: 'Software Engineer Levels: L3-L8 Pay (2027)',
+        description: 'Compare L3 to L8 software engineer levels, Staff vs Principal scope, and $140K to $700K+ total pay bands. Benchmark team output free today.',
         h1Override: 'Software Engineering Levels & Ranks (Level 1-4 and L3-L8)',
     },
     'ai-unit-economics': {
@@ -43,8 +43,8 @@ const GLOSSARY_SEO_OVERRIDES: Record<string, { title: string; description: strin
         description: 'Calculate AI unit economics, P99 token burn, and per-seat margin collapse thresholds. Stress-test your SaaS AI pricing in our free live P&L calculator.',
     },
     'model-right-sizing': {
-        title: 'Model Right-Sizing: Cut LLM API Cost 70%',
-        description: 'Cut LLM inference spend 60% to 85% by routing routine classification and extraction tasks to small models. Model exact savings in our free calculator.',
+        title: 'Model Right-Sizing: Cut LLM API Bills 70%',
+        description: 'Cut LLM inference bills 60% to 85% by routing routine classification and extraction calls to small models. Model exact savings free today.',
     },
     'ai-cost-attribution': {
         title: 'AI Cost Attribution: Token COGS Per Tenant',

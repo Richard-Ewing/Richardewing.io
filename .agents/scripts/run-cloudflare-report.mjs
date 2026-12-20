@@ -1103,10 +1103,11 @@ async function runAudit() {
         }
         return json;
       };
-      const [balSettled, sessSettled, piSettled] = await Promise.allSettled([
+      const [balSettled, sessSettled, piSettled, plSettled] = await Promise.allSettled([
         fetchStripeJson('https://api.stripe.com/v1/balance'),
         fetchStripeJson('https://api.stripe.com/v1/checkout/sessions?limit=100'),
         fetchStripeJson('https://api.stripe.com/v1/payment_intents?limit=15'),
+        fetchStripeJson('https://api.stripe.com/v1/payment_links?active=true&limit=100'),
       ]);
 
       if (balSettled.status === 'fulfilled') {
@@ -1165,12 +1166,17 @@ async function runAudit() {
         console.log(`  | Cached Legacy Ref Replays | ${cachedLegacyRefReplays.length} | Legacy guest-- or pre-gate ref, unpaid |`);
         console.log(`  | Unshielded Raw-Link Bot Hits | ${unshieldedRawBotHits.length} | No ref, no email, unpaid |`);
         console.log(`  | Declined / Failed Card Attempts | ${declinedCountLabel} | ${declinedSignalLabel} |`);
+        if (plSettled.status === 'fulfilled') {
+          const activeLinks = Array.isArray(plSettled.value?.data) ? plSettled.value.data : [];
+          console.log(`  Active Public Payment Links: ${activeLinks.length} (${activeLinks.length === 0 ? '100% Ephemeral HMAC Sessions' : 'public buy.stripe.com links active'})`);
+        }
         if (postGateSessions.length > 0) {
           const postSourceCounts = new Map();
           for (const s of postGateSessions) {
+            const metaSrc = s.metadata?.source;
             const ref = s.client_reference_id || '';
             const parts = ref.split('--');
-            const src = parts.length >= 2 && (parts[0] === 'hg' || parts[0] === 'guest') ? parts[1] : (ref || 'direct');
+            const src = metaSrc || (parts.length >= 2 && (parts[0] === 'hg' || parts[0] === 'guest') ? parts[1] : (ref || 'direct'));
             postSourceCounts.set(src, (postSourceCounts.get(src) || 0) + 1);
           }
           const topPostSrc = [...postSourceCounts.entries()]

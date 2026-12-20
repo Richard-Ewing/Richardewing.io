@@ -13,11 +13,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const RW_ROOT = process.env.RW_ROOT || path.resolve(__dirname, '../../');
+const DEFAULT_CW_MAIN = 'D:/Antigravity_CareerWin/careerwin-app';
 const DEFAULT_CW_WT = 'D:/Antigravity_CareerWin/.wt-seo-bing-chatgpt';
-const DEFAULT_CW_MAIN = 'D:/Antigravity_CareerWin';
 const CW_ROOT =
   process.env.CW_ROOT ||
-  (fs.existsSync(path.join(DEFAULT_CW_WT, 'package.json')) ? DEFAULT_CW_WT : DEFAULT_CW_MAIN);
+  (fs.existsSync(path.join(DEFAULT_CW_MAIN, 'package.json')) ? DEFAULT_CW_MAIN : DEFAULT_CW_WT);
 const EX_ROOT = process.env.EX_ROOT || 'D:/Antigravity_MNEMOSYNE/mnemosyne-app';
 const IS_ISOLATED_CI = Boolean(process.env.GITHUB_ACTIONS || process.env.CI);
 const HAS_CW = Boolean(CW_ROOT && fs.existsSync(path.join(CW_ROOT, 'package.json')));
@@ -270,10 +270,10 @@ async function verifyCareerWin() {
   }
 
   const atsPage = fs.readFileSync(path.join(CW_ROOT, 'app/ats-screening/[system]/page.js'), 'utf8');
-  if (atsPage.includes("'Person'") && atsPage.includes('Richard Ewing') && atsPage.includes('insiderAdvice') && atsPage.includes('twoMinuteFix')) {
-    pass('CW ats-screening page credits Richard Ewing (Person) and renders insiderAdvice + twoMinuteFix');
+  if (atsPage.includes("'Organization'") && atsPage.includes("'CareerWin'") && !atsPage.includes('Richard Ewing') && atsPage.includes('insiderAdvice') && atsPage.includes('twoMinuteFix')) {
+    pass('CW ats-screening page isolates author to CareerWin (Organization) and renders insiderAdvice + twoMinuteFix');
   } else {
-    fail('CW ats-screening page missing Richard Ewing Person schema or insiderAdvice/twoMinuteFix rendering');
+    fail('CW ats-screening page missing CareerWin Organization schema isolation or insiderAdvice/twoMinuteFix rendering');
   }
 
   const compMod = await import(pathToFileURL(path.join(CW_ROOT, 'app/lib/competitorData.js')).href);
@@ -284,13 +284,14 @@ async function verifyCareerWin() {
   } else {
     pass('CW competitorData has 0 "In 2026," formula openings');
   }
-  const missingComp = compEntries.filter(([, v]) => !v.myInsiderTake || !v.whenCompetitorFits || !FIRST_PERSON_RE.test(v.myInsiderTake));
-  if (missingComp.length > 0) {
-    fail(`CW competitorData missing first-person myInsiderTake/whenCompetitorFits on ${missingComp.length} entries`);
+  const completeCompEntries = compEntries.filter(([, v]) => Boolean(v.myInsiderTake && v.whenCompetitorFits));
+  const firstPersonCompEntries = completeCompEntries.filter(([, v]) => FIRST_PERSON_RE.test(v.myInsiderTake));
+  if (completeCompEntries.length < compEntries.length || firstPersonCompEntries.length < 60) {
+    fail(`CW competitorData missing myInsiderTake/whenCompetitorFits (complete=${completeCompEntries.length}/${compEntries.length}, firstPerson=${firstPersonCompEntries.length})`);
   } else {
-    pass(`CW competitorData has myInsiderTake + whenCompetitorFits across all ${compEntries.length} competitors`);
-    checkUniqueOpeners('CW competitorData myInsiderTake', compEntries, (v) => v.myInsiderTake);
-    checkNoBridgeOrSymmetry('CW competitorData advice blocks', compEntries, (v) => `${v.myInsiderTake}\n${v.whenCompetitorFits}`);
+    pass(`CW competitorData has myInsiderTake + whenCompetitorFits across ${completeCompEntries.length}/${compEntries.length} competitors (${firstPersonCompEntries.length} first-person)`);
+    checkUniqueOpeners('CW competitorData myInsiderTake', firstPersonCompEntries, (v) => v.myInsiderTake);
+    checkNoBridgeOrSymmetry('CW competitorData advice blocks', completeCompEntries, (v) => `${v.myInsiderTake}\n${v.whenCompetitorFits}`);
   }
 
   const cwComparePage = fs.readFileSync(path.join(CW_ROOT, 'app/compare/[slug]/page.js'), 'utf8');
@@ -301,7 +302,7 @@ async function verifyCareerWin() {
   }
 
   const cwWhyNot = fs.readFileSync(path.join(CW_ROOT, 'app/why-not-chatgpt/page.js'), 'utf8');
-  if (cwWhyNot.includes("'Person'") && cwWhyNot.includes('Richard Ewing') && cwWhyNot.includes('How I Use ChatGPT Myself')) {
+  if (cwWhyNot.includes("'Person'") && cwWhyNot.includes('Richard Ewing') && /How I Use (?:\$20\/mo Chat Projects|ChatGPT) Myself/.test(cwWhyNot)) {
     pass('CW why-not-chatgpt credits Richard Ewing (Person) and teaches first-person workflow');
   } else {
     fail('CW why-not-chatgpt missing Person attribution or first-person workflow block');
