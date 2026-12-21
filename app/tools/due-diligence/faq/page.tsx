@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-    { q: 'What is the AI Unit Economics Benchmark (AUEB)?', a: 'AUEB is a framework for calculating the true unit economics of AI-powered features and products. It goes beyond simple API costs to include inference compute costs, data pipeline costs, model training amortization, monitoring and observability overhead, human-in-the-loop costs, and error correction expenses.', color: 'cyan' },
-    { q: 'Why is AUEB important for AI products?', a: 'Most AI products lose money at the feature level because teams only account for API costs (e.g., OpenAI billing) without factoring in the full cost stack. AUEB reveals the true cost per AI interaction, helping teams price correctly, identify cost reduction opportunities, and make informed build-vs-buy decisions.', color: 'violet' },
-    { q: 'How do I calculate AI cost per interaction?', a: 'Use our free AUEB Calculator. Input your monthly AI API spend, infrastructure costs, data processing costs, team time allocated to AI, and monthly AI interaction volume. The calculator produces cost-per-interaction, gross margin analysis, and break-even calculations.', color: 'emerald' },
-    { q: 'What is a healthy AI gross margin?', a: 'Target AI feature gross margins: above 70% is excellent and sustainable at scale. 50-70% is healthy with room for optimization. 30-50% is a warning sign that needs cost reduction strategy. Below 30% is critical and may mean losing money on every interaction. These benchmarks apply to AI features in production, not research.', color: 'amber' },
-    { q: 'How do I reduce AI inference costs?', a: 'Top cost reduction strategies: model distillation (use smaller models for simple tasks), prompt caching (cache repeated prompt patterns), batching (group requests for efficiency), model routing (route easy queries to cheaper models), and response caching (cache identical queries). Typical savings: 30-60% with these optimizations.', color: 'rose' },
-    { q: 'Should I build or buy AI capabilities?', a: 'AUEB helps answer this. Calculate your cost-per-interaction using API providers vs estimated self-hosted costs. Factor in team hiring costs, GPU/infrastructure, maintenance burden, iteration speed, and switching costs. Generally, buy first to validate product-market fit, then consider building when monthly spend exceeds $50K-100K.', color: 'cyan' },
-    { q: 'Is the AUEB Calculator free?', a: 'Yes. The AUEB Calculator is completely free with no account required. It provides instant AI unit economics analysis with industry benchmarks and cost optimization recommendations.', color: 'violet' },
-    { q: 'How does AUEB account for model improvements?', a: 'AUEB includes a model refresh factor that amortizes the cost of periodic model upgrades, fine-tuning, and eval suite maintenance across your interaction volume. This ensures your unit economics reflect the true ongoing investment, not just point-in-time API costs.', color: 'emerald' },
+    { q: 'What does the 3-week forensic technical due diligence audit cover?', a: 'The audit inspects codebase maintainability, cloud and LLM infrastructure unit economics, engineering team concentration, CI/CD release risk, security boundaries, and R&D capitalization accuracy. Every finding is translated into dollar-denominated Day-100 stabilization CapEx and purchase price adjustments.', color: 'cyan' },
+    { q: 'How is this different from a traditional Big 4 or generalist IT diligence checklist?', a: 'Traditional checklists verify software licenses and SOC 2 PDFs while missing negative-margin AI wrappers, unverified AI-generated code debt, and hidden maintenance backlogs. A Product Economist audit inspects actual code churn, inference billing curves, and engineering capacity ratios before you sign an LOI.', color: 'violet' },
+    { q: 'What repository and billing access is required from the target company?', a: 'We require read-only access to the primary Git repositories, cloud billing exports (AWS, GCP, or Azure), LLM API usage logs, issue tracker velocity history, and engineering payroll allocation schedules. Zero production write access or customer PII exports are needed.', color: 'emerald' },
+    { q: 'How do you price AI margin and inference liability in an M&A deal?', a: 'We separate fixed SaaS hosting costs from variable per-request inference, retry overhead, and human verification labor. If a target sells flat-rate seats on top of uncapped frontier model calls, we calculate exact gross margin decay at 2x and 5x customer adoption so the Investment Committee can adjust the valuation multiple.', color: 'amber' },
+    { q: 'What deliverables does the Investment Committee receive?', a: 'You receive a written Executive Risk Memorandum, a dollar-quantified Product Debt Index (PDI) and Day-100 CapEx remediation schedule, an AI unit economics stress-test workbook, and a live briefing with your Deal Team, Operating Partners, and acquirer CFO.', color: 'rose' },
+    { q: 'Can this audit evaluate IRS Section 174 R&D tax exposure before close?', a: 'Yes. We reconcile Git commit history and sprint ticket tags against historical financial statements to flag misclassified maintenance OpEx versus capitalizable software development, preventing unexpected post-close cash tax liabilities.', color: 'cyan' },
+    { q: 'When in the deal process should PE and CorpDev teams engage?', a: 'Run the free PE Software and AI Due Diligence Audit calculator during initial CIM review, then commission a full forensic audit during confirmatory diligence (typically 3 to 4 weeks before signing or close) when data room access opens.', color: 'violet' },
+    { q: 'Is the online Technical Due Diligence Audit calculator free to run?', a: 'Yes. The online diagnostic at /tools/due-diligence is completely free with no account required and gives you an immediate pre-LOI valuation adjustment estimate.', color: 'emerald' },
 ];
 
 const colorStyles: Record<string, string> = {
@@ -27,7 +27,7 @@ const colorStyles: Record<string, string> = {
     rose: 'border-rose-500/20 bg-rose-500/5',
 };
 
-export default function AuebFaqPage() {
+export default function DueDiligenceFaqPage() {
     const faqSchema = {
         '@context': 'https://schema.org', '@type': 'FAQPage',
         mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -37,8 +37,8 @@ export default function AuebFaqPage() {
         itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.richardewing.io' },
             { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.richardewing.io/tools' },
-            { '@type': 'ListItem', position: 3, name: 'AUEB Calculator', item: 'https://www.richardewing.io/tools/aueb' },
-            { '@type': 'ListItem', position: 4, name: 'FAQ', item: 'https://www.richardewing.io/tools/aueb/faq' },
+            { '@type': 'ListItem', position: 3, name: 'PE Technical Due Diligence', item: 'https://www.richardewing.io/tools/due-diligence' },
+            { '@type': 'ListItem', position: 4, name: 'FAQ', item: 'https://www.richardewing.io/tools/due-diligence/faq' },
         ],
     };
 
@@ -50,13 +50,13 @@ export default function AuebFaqPage() {
                 <div className="max-w-4xl mx-auto">
                     <div className="mb-6 flex items-center gap-2 text-xs font-bold font-medium font-mono text-zinc-950 font-bold uppercase tracking-widest">
                         <Link href="/tools" className="hover:text-cyan-900 font-extrabold font-semibold">Tools</Link><span>/</span>
-                        <Link href="/tools/aueb" className="hover:text-cyan-900 font-extrabold font-semibold">AUEB</Link><span>/</span>
+                        <Link href="/tools/due-diligence" className="hover:text-cyan-900 font-extrabold font-semibold">Technical Due Diligence</Link><span>/</span>
                         <span className="text-cyan-900 font-extrabold font-semibold font-bold">FAQ</span>
                     </div>
                     <h1 className="text-4xl sm:text-5xl font-grotesk font-bold text-zinc-950 mb-6">
-                        AUEB{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">FAQ</span>
+                        Technical Due Diligence{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">FAQ</span>
                     </h1>
-                    <p className="text-lg text-zinc-900 mb-12 max-w-2xl">Everything you need to know about measuring AI unit economics and feature profitability.</p>
+                    <p className="text-lg text-zinc-900 mb-12 max-w-2xl">Direct answers for Private Equity Operating Partners, CorpDev Directors, and CFOs pricing software debt and AI margin risk before close.</p>
                     <div className="space-y-6 mb-16">
                         {faqs.map((faq, i) => (
                             <div key={i} className={`rounded-2xl border p-8 ${colorStyles[faq.color]}`}>
@@ -66,9 +66,9 @@ export default function AuebFaqPage() {
                         ))}
                     </div>
                     <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-8 mb-16">
-                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-4">Try the AUEB Calculator</h2>
-                        <p className="text-zinc-950 mb-6">Calculate your AI unit economics in under 5 minutes. No account required.</p>
-                        <Link href="/tools/aueb" className="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold font-bold hover:opacity-90 transition-opacity">Launch AUEB Calculator &rarr;</Link>
+                        <h2 className="text-2xl font-grotesk font-bold text-zinc-950 mb-4">Run the PE Technical Due Diligence Audit</h2>
+                        <p className="text-zinc-950 mb-6">Estimate Day-100 stabilization CapEx and valuation impairment in under 5 minutes. No account required.</p>
+                        <Link href="/tools/due-diligence" className="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold font-bold hover:opacity-90 transition-opacity">Launch Due Diligence Audit &rarr;</Link>
                     </div>
                 </div>
             

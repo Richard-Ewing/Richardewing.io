@@ -182,6 +182,7 @@ const exactRedirects: Record<string, string> = {
   '/refund-policy': '/legal#refunds',
   '/legal-hub': '/legal',
   '/robots': '/robots.txt',
+  '/sitemap/xml': '/sitemap.xml',
 
   // Exogram, Partnerships, Brand, & Commercial Aliases
   '/exogram/proving-ground': '/exogram/demo',
@@ -289,6 +290,7 @@ const exactRedirects: Record<string, string> = {
   '/compare/agentic-engineering': '/runtime-architecture',
   '/case-studies/unauthorized-crm-retention-discount': '/case-studies/runtime-incidents',
   '/concepts/rented-intelligence-vs-owned-capital': '/glossary/ai-capital-allocation-ratio',
+  '/concepts/code-review-bottleneck': '/tools/code-review-bottleneck-calc',
   '/concepts/engineering-bottleneck-illusion': '/glossary/engineering-bottleneck-illusion',
   '/concepts/ai-cogs': '/glossary/ai-cogs',
   '/concepts/variable-cost-of-intelligence': '/glossary/variable-cost-of-intelligence',

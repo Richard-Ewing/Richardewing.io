@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import AdvisoryCTA from '@/components/AdvisoryCTA';
-import { failures } from '@/lib/content/failures';
+import { FAILURES } from '@/lib/content/skills';
 
 export const metadata = {
-    alternates: { canonical: 'https://www.richardewing.io/failures' },
+  alternates: { canonical: 'https://www.richardewing.io/failures' },
   title: 'AI Failure Modes & Remediation Index',
-  description: 'Catalog of nine common enterprise AI failure modes, from billing shocks to governance drift, with remediation steps. Protect software reliability today.',
+  description: 'Catalog of 15 enterprise AI failure modes, from context rot to billing shocks, with concrete governance remediation steps for engineering leaders.',
 };
 
 export default function FailuresIndexPage() {
@@ -30,21 +30,21 @@ export default function FailuresIndexPage() {
       {/* Grid */}
       <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {failures.map((failure) => (
+          {FAILURES.map((failure) => (
             <Link 
-              key={failure.id} 
+              key={failure.slug} 
               href={`/failures/${failure.slug}`}
-              className="group block bg-white border border-zinc-300 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all hover:border-rose-300 relative overflow-hidden"
+              className="group block bg-white border border-zinc-300 rounded-2xl p-8 shadow-sm hover:shadow-md transition-colors hover:border-rose-300 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-1 bg-zinc-200 group-hover:bg-rose-500 transition-colors"></div>
               <h3 className="text-2xl font-bold text-zinc-950 mb-2 font-grotesk group-hover:text-rose-600 transition-colors">
                 {failure.title}
               </h3>
-              <p className="text-xs font-mono font-semibold text-zinc-500 uppercase tracking-widest mb-4">
-                {failure.subtitle}
+              <p className="text-xs font-mono font-semibold text-zinc-600 uppercase tracking-widest mb-4">
+                {failure.economicImpact}
               </p>
               <p className="text-zinc-600 leading-relaxed mb-6 line-clamp-3 text-sm">
-                {failure.description}
+                {failure.definition}
               </p>
               <div className="flex items-center text-rose-700 font-semibold text-sm group-hover:text-rose-800">
                 View Remediation Protocol
@@ -56,6 +56,10 @@ export default function FailuresIndexPage() {
           ))}
         </div>
       </section>
+
+      <div className="max-w-5xl mx-auto px-6">
+        <AdvisoryCTA variant="tool-result" />
+      </div>
     </main>
   );
 }

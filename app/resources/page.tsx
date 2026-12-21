@@ -31,6 +31,8 @@ const resourceSections = [
         items: [
             { name: 'Publications Catalog (174+ Works)', description: 'Full catalog across CIO.com, Built In, Beehiiv, and LinkedIn', href: '/research/publications' },
             { name: 'Canonical Concepts (140+ Frameworks)', description: 'The intellectual operating system of Richard Ewing research', href: '/concepts' },
+            { name: 'The Product Economist Manifesto', description: 'Core operating principles behind capital-disciplined AI engineering', href: '/manifesto' },
+            { name: 'AI Failure Modes Database', description: 'Catalog of 15 enterprise AI failure signatures and remediation protocols', href: '/failures' },
             { name: 'The AI Economist Newsletter', description: 'Weekly executive briefings on AI unit economics and governance', href: '/newsletter' },
             { name: 'Production AI Governance Framework', description: 'The 5-tier isometric stack for pricing and governing AI', href: '/framework' },
         ],
@@ -52,6 +54,9 @@ const resourceSections = [
             { name: 'The $29 Operating Kit', description: '5 working P&L spreadsheets, board deck templates, and workspace access', href: '/operating-kit' },
             { name: 'Pricing & Sprints Directory', description: 'Transparent engagement options from 48-hour teardowns to 21-day builds', href: '/pricing-sprints' },
             { name: 'Executive Advisory Tracks', description: 'Strategic advisory for CEOs, CFOs, and product leaders', href: '/advisory' },
+            { name: 'Client Outcomes & Testimonials', description: 'Verified turnaround results from CTOs, CFOs, and PE operating partners', href: '/testimonials' },
+            { name: 'AI Economics Courses Directory', description: 'Curated executive training tracks across AI FinOps and governance', href: '/resources/ai-courses' },
+            { name: 'Newsletter Sponsorship & Partner Program', description: 'Sponsor The AI Economist newsletter, creator placements, and executive speaking', href: '/partner' },
             { name: 'Speaking & Keynotes', description: 'Keynotes and workshops on AI economics and engineering productivity', href: '/speaking' },
         ],
     },

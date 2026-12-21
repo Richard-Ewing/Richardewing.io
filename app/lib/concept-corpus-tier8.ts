@@ -1596,7 +1596,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       {
         role: 'Director of Engineering',
         takeaway: 'Establish shared economic metrics like feature margin contribution rather than relying on isolated uptime and story point metrics.',
-        recommendedNextSlug: 'code-review-bottleneck'
+        recommendedNextSlug: 'supervisory-review-queue'
       },
       {
         role: 'Group Product Manager (GPM)',
@@ -2411,7 +2411,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
     ],
     relatedConceptSlugs: [
       { slug: 'inference-economics', relationship: 'supports' },
-      { slug: 'inference-economics', relationship: 'extends' },
+      { slug: 'slm-repatriation', relationship: 'extends' },
       { slug: 'ai-margin-squeeze', relationship: 'correlates_with' }
     ],
     openQuestions: ['How can parameter-efficient fine-tuning (LoRA, QLoRA) on SLMs match the broad general reasoning of frontier models for complex multi-hop tasks?'],
@@ -2889,7 +2889,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       { id: 'ev-sfo-2', title: 'The Engineering Bottleneck Illusion: What Copilot Adoption Taught Us', url: 'https://www.linkedin.com/pulse/engineering-bottleneck-illusion-what-copilot-adoption-richard-ewing-f5qhc/', publisher: 'LinkedIn', type: 'Industry Benchmark', strength: 5 as const, role: 'Supports' as const, date: 'September 2026' }
     ],
     relatedConceptSlugs: [
-      { slug: 'code-review-bottleneck', relationship: 'supports' },
+      { slug: 'supervisory-review-queue', relationship: 'supports' },
       { slug: 'vibe-coding', relationship: 'extends' },
       { slug: 'failure-cost-asymmetry', relationship: 'predicts' },
       { slug: 'product-economist', relationship: 'requires' }
@@ -2939,7 +2939,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
     graphRelations: {
       prerequisites: [{ slug: 'vibe-coding', title: 'Vibe Coding Debt' }],
       applications: ['AI agent governance', 'Engineering SDLC capacity planning', 'Product roadmap discovery'],
-      contrastingConcepts: [{ slug: 'code-review-bottleneck', title: 'Engineering Bottleneck Illusion', distinction: 'Overproduction Volume vs Downstream Bottleneck Shift' }]
+      contrastingConcepts: [{ slug: 'supervisory-review-queue', title: 'Supervisory Review Queue', distinction: 'Overproduction Volume vs Downstream Bottleneck Shift' }]
     },
     whatChanges: {
       engineering: 'Teams enforce mechanical compiler gates and strict PR rate limits rather than celebrating raw code generation volume.',
@@ -2958,7 +2958,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       {
         role: 'VP of Engineering',
         takeaway: 'Cap autonomous pull request generation with mechanical compiler gates and review quotas to prevent senior engineer burnout.',
-        recommendedNextSlug: 'code-review-bottleneck'
+        recommendedNextSlug: 'supervisory-review-queue'
       },
       {
         role: 'Chief Product Officer (CPO)',
@@ -3306,7 +3306,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       { slug: 'systems-governor', relationship: 'supports' },
       { slug: 'deterministic-execution-control', relationship: 'extends' },
       { slug: 'ai-liability-gradient', relationship: 'refines' },
-      { slug: 'explainability-vs-recoverability', relationship: 'depends_on' }
+      { slug: 'agent-kill-switch', relationship: 'depends_on' }
     ],
     openQuestions: ['How can cross-platform transactional undo mechanisms be standardized when agents operate across heterogeneous SaaS APIs (Slack, Salesforce, Google Drive)?'],
     knownLimitations: ['Confirmation controls vary significantly between first-party cloud provider workspaces and custom third-party MCP server integrations.'],
@@ -3436,7 +3436,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
     ],
     relatedConceptSlugs: [
       { slug: 'software-factory-overproduction', relationship: 'supports' },
-      { slug: 'code-review-bottleneck', relationship: 'extends' },
+      { slug: 'probabilistic-supervision-failure', relationship: 'extends' },
       { slug: 'deterministic-execution-control', relationship: 'depends_on' },
       { slug: 'vibe-coding', relationship: 'refines' }
     ],
@@ -3477,7 +3477,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       }
     ],
     graphRelations: {
-      prerequisites: [{ slug: 'code-review-bottleneck', title: 'Engineering Bottleneck Illusion' }],
+      prerequisites: [{ slug: 'probabilistic-supervision-failure', title: 'Probabilistic Supervision Failure' }],
       applications: ['AI Workflow Delegation Sizing', 'PR Review Capacity Planning', 'CI/CD Automated Gate Design'],
       contrastingConcepts: [{ slug: 'software-factory-overproduction', title: 'Software Factory Overproduction', distinction: 'Individual Supervisory Burden vs Macro Factory Volume' }]
     },
@@ -3498,7 +3498,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       {
         role: 'Engineering Manager (EM)',
         takeaway: 'Restrict agentic pull requests to bounded tasks with mechanical pass-fail criteria; ban open-ended agentic architectural refactors.',
-        recommendedNextSlug: 'code-review-bottleneck'
+        recommendedNextSlug: 'probabilistic-supervision-failure'
       },
       {
         role: 'Startup Founder',
@@ -3781,7 +3781,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       {
         role: 'VP of Engineering',
         takeaway: 'Transition engineering teams from prompt tuning to writing rigorous schema validators and automated test harnesses.',
-        recommendedNextSlug: 'governed-execution'
+        recommendedNextSlug: 'deterministic-execution-control'
       },
       {
         role: 'Engineering Manager (EM)',
@@ -4040,7 +4040,7 @@ export const TIER8_CONCEPTS: ConceptNode[] = [
       {
         role: 'Chief Technology Officer (CTO)',
         takeaway: 'Audit your engineering stack against the 4 questions: specifically verify whether AI code generation is inflating review queues.',
-        recommendedNextSlug: 'code-review-bottleneck'
+        recommendedNextSlug: 'supervisory-review-queue'
       },
       {
         role: 'Chief Product Officer (CPO)',

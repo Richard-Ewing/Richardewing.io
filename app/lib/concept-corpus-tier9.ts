@@ -227,7 +227,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       applications: ['Autonomous Agent Sandboxing', 'Local Offline Development', 'Enterprise Token FinOps'],
       contrastingConcepts: [
         {
-          slug: 'ai-tokenomics',
+          slug: 'ai-tokenomics-cogs',
           title: 'AI Tokenomics',
           distinction: 'AI Tokenomics analyzes billing rates and pricing tiers; Hybrid Cloud-Local Architecture provides the physical system topology to eliminate token waste.'
         }
@@ -260,7 +260,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     ],
     relatedConceptSlugs: [
       { slug: 'deterministic-execution-control', relationship: 'supports' },
-      { slug: 'ai-tokenomics', relationship: 'extends' },
+      { slug: 'ai-tokenomics-cogs', relationship: 'extends' },
       { slug: 'supervisory-review-queue', relationship: 'implements' }
     ],
     openQuestions: ['What quantization formats preserve complex TypeScript AST type reasoning on 16GB developer laptops?'],
@@ -864,9 +864,9 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       applications: ['Vendor Contract Due Diligence', 'Board AI Evaluation', 'Pilot Sunset Planning'],
       contrastingConcepts: [
         {
-          slug: 'math-of-ruin',
-          title: 'Math of Ruin',
-          distinction: 'Math of Ruin models the mathematical inflection point where maintenance OpEx exceeds revenue; Reality Check is the interactive diagnostic tool that detects that inflection in live systems.'
+          slug: 'ai-margin-squeeze',
+          title: 'The AI Margin Squeeze',
+          distinction: 'The AI Margin Squeeze models the mathematical inflection point where variable inference and maintenance OpEx compress gross margins below SaaS thresholds; Reality Check is the interactive diagnostic tool that detects that inflection in live systems.'
         }
       ]
     },
@@ -898,7 +898,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     relatedConceptSlugs: [
       { slug: 'ai-hype-cycle-exhaustion', relationship: 'supports' },
       { slug: 'cpo-feature-margin-floor', relationship: 'extends' },
-      { slug: 'math-of-ruin', relationship: 'implements' }
+      { slug: 'ai-margin-squeeze', relationship: 'implements' }
     ],
     openQuestions: ['At what scale does internal model fine-tuning beat prompt-engineered vendor SaaS in production reliability?'],
     knownLimitations: ['Requires leadership willingness to confront uncomfortable financial truths and cancel pet projects.'],

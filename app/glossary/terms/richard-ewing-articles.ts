@@ -524,7 +524,7 @@ export const richardEwingArticleTerms: GlossaryTerm[] = [
         ],
         relatedTerms: ['deterministic-execution-control', 'ai-tokenomics', 'supervisory-review-queue', 'systems-governor'],
         relatedArticles: [
-            { title: 'Google Antigravity 2.0: Architecting the Hybrid Cloud-Local Agent Engine', url: 'https://www.richardewing.io/architecture' }
+            { title: 'Google Antigravity 2.0: Architecting the Hybrid Cloud-Local Agent Engine', url: 'https://www.richardewing.io/runtime-architecture' }
         ]
     },
     {

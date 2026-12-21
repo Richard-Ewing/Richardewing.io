@@ -167,6 +167,8 @@ export default function ArticlesPage() {
               <li><Link href="/for-cfos" className="hover:underline">CFO Governance Briefing ↗</Link></li>
               <li><Link href="/for-ctos" className="hover:underline">CTO Governance Briefing ↗</Link></li>
               <li><Link href="/compare/ai-guardrails-platforms" className="hover:underline">AI Guardrails Comparison ↗</Link></li>
+              <li><Link href="/articles/recap/built-in" className="hover:underline">Built In Column Archive ↗</Link></li>
+              <li><Link href="/articles/recap/hackernoon" className="hover:underline">HackerNoon Archive ↗</Link></li>
             </ul>
           </div>
         </div>
