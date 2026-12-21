@@ -63,7 +63,7 @@ export const RESEARCH_CORPUS: CorpusArticle[] = [
   {
     id: 'google-antigravity-hybrid-cloud-local-architecture',
     title: 'Google Antigravity 2.0: Architecting the Hybrid Cloud-Local Agent Engine',
-    url: 'https://www.richardewing.io/architecture',
+    url: 'https://www.richardewing.io/runtime-architecture',
     publisher: 'CIO.com',
     domain: 'Engineering Leadership',
     type: 'Executable',

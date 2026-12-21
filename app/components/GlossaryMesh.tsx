@@ -35,7 +35,7 @@ const failurePages = [
     { slug: 'hallucination-debt', title: 'Hallucination Debt', keywords: ['hallucination', 'confidence', 'accuracy', 'truth', 'verification'] },
     { slug: 'retry-inflation', title: 'Retry Inflation', keywords: ['retry', 'loop', 'cost', 'token', 'escalation'] },
     { slug: 'autonomous-execution-risk', title: 'Autonomous Execution Risk', keywords: ['agent', 'execution', 'permission', 'autonomous', 'kill switch'] },
-    { slug: 'orchestration-debt', title: 'Orchestration Debt', keywords: ['orchestration', 'pipeline', 'workflow', 'integration'] },
+    { slug: 'orchestration-entropy', title: 'Orchestration Entropy', keywords: ['orchestration', 'pipeline', 'workflow', 'integration'] },
 ];
 
 // Static mapping: tool pages
@@ -141,7 +141,7 @@ export default function GlossaryMesh({ termSlug, termTitle, termCategory, relate
                             <Link
                                 key={item.slug}
                                 href={`/compare/${item.slug}`}
-                                className="block p-3 rounded-lg border border-zinc-100 hover:border-violet-200 hover:bg-violet-50/30 transition-all group"
+                                className="block p-3 rounded-lg border border-zinc-100 hover:border-violet-200 hover:bg-violet-50/30 transition-colors group"
                             >
                                 <span className="text-sm font-semibold text-zinc-800 group-hover:text-violet-700 transition-colors">
                                     {item.title}
@@ -163,7 +163,7 @@ export default function GlossaryMesh({ termSlug, termTitle, termCategory, relate
                             <Link
                                 key={item.slug}
                                 href={`/failures/${item.slug}`}
-                                className="block p-3 rounded-lg border border-zinc-100 hover:border-rose-200 hover:bg-rose-50/30 transition-all group"
+                                className="block p-3 rounded-lg border border-zinc-100 hover:border-rose-200 hover:bg-rose-50/30 transition-colors group"
                             >
                                 <span className="text-sm font-semibold text-zinc-800 group-hover:text-rose-700 transition-colors">
                                     {item.title}
@@ -187,7 +187,7 @@ export default function GlossaryMesh({ termSlug, termTitle, termCategory, relate
                                 href={article.url}
                                 target={article.url.startsWith('/') ? undefined : '_blank'}
                                 rel={article.url.startsWith('/') ? undefined : 'noopener noreferrer'}
-                                className="block p-3 rounded-lg border border-zinc-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all group"
+                                className="block p-3 rounded-lg border border-zinc-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-colors group"
                             >
                                 <span className="text-sm font-semibold text-zinc-800 group-hover:text-emerald-700 transition-colors">
                                     {article.title}
@@ -209,7 +209,7 @@ export default function GlossaryMesh({ termSlug, termTitle, termCategory, relate
                             <Link
                                 key={item.slug}
                                 href={item.slug}
-                                className="block p-3 rounded-lg border border-zinc-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all group"
+                                className="block p-3 rounded-lg border border-zinc-100 hover:border-blue-200 hover:bg-blue-50/30 transition-colors group"
                             >
                                 <span className="text-sm font-semibold text-zinc-800 group-hover:text-blue-700 transition-colors">
                                     {item.name}
@@ -233,7 +233,7 @@ export default function GlossaryMesh({ termSlug, termTitle, termCategory, relate
                                 <Link
                                     key={item.slug}
                                     href={`/concepts/${item.slug}`}
-                                    className="block p-3 rounded-lg border border-zinc-100 hover:border-amber-200 hover:bg-amber-50/30 transition-all group"
+                                    className="block p-3 rounded-lg border border-zinc-100 hover:border-amber-200 hover:bg-amber-50/30 transition-colors group"
                                 >
                                     <span className="text-sm font-semibold text-zinc-800 group-hover:text-amber-700 transition-colors">
                                         {displayTitle}

@@ -1700,7 +1700,7 @@ export const frameworks = [
             'Benchmark developer iteration speed and monthly token consumption via Antigravity metrics'
         ],
         relatedArticles: [
-            { title: 'Google Antigravity 2.0: Architecting the Hybrid Cloud-Local Agent Engine', publication: 'CIO.com', date: 'Oct 2026', url: 'https://www.richardewing.io/architecture' }
+            { title: 'Google Antigravity 2.0: Architecting the Hybrid Cloud-Local Agent Engine', publication: 'CIO.com', date: 'Oct 2026', url: 'https://www.richardewing.io/runtime-architecture' }
         ],
         relatedTool: { name: 'SLM vs API Arbitrage Simulator', url: '/tools/slm-vs-api' }
     },

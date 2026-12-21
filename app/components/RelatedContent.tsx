@@ -52,9 +52,10 @@ export default function RelatedContent({ currentSlug, type, count = 3 }: Related
                             item.type === 'comparison' ? `/compare/${item.slug}` :
                             item.type === 'blog' ? `/blog/${item.slug}` :
                             item.type === 'glossary' ? `/glossary/${item.slug}` :
+                            item.type === 'framework' ? `/articles/frameworks/${item.slug}` :
                             '/vault/curriculum/tracks'
                         }
-                        className="group p-5 rounded-xl border border-zinc-400 bg-white hover:bg-white/5 transition-all"
+                        className="group p-5 rounded-xl border border-zinc-400 bg-white hover:bg-white/5 transition-colors"
                     >
                         <span className="text-xs font-bold font-medium font-mono text-purple-900 font-extrabold font-semibold uppercase tracking-widest mb-2 block">
                             {item.type}

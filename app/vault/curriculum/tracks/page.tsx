@@ -267,7 +267,7 @@ export default function CurriculumTracksPage() {
                                     Start Free Before You Buy
                                 </h2>
                                 <p className="text-sm text-zinc-700 leading-relaxed font-sans">
-                                    Read Track 1 Module 1.1 ({tracks[0]?.modules[0]?.name || '1.1 Engineering Productivity Metrics'}) in full with zero login or paywall. Once you verify the financial rigor, unlock a single module, one complete track, or all {totalTrackCount} tracks.
+                                    Read Track 1 Module 1.1 ({tracks[0]?.modules[0]?.name || '1.1 Engineering Productivity Metrics'}) in full with zero login or paywall. Once you verify the financial rigor, buy a single module, one complete track, or all {totalTrackCount} tracks.
                                 </p>
                             </div>
                             <div className="shrink-0">
@@ -410,6 +410,30 @@ export default function CurriculumTracksPage() {
                             </div>
                         </div>
                     </CurriculumDirectoryGrid>
+
+                    {/* STANDALONE EXECUTIVE LEADERSHIP SPECIALS */}
+                    <section className="mt-14 rounded-2xl bg-white border border-[var(--line)] p-6 sm:p-8 shadow-sm">
+                        <p className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--gold)] mb-2">
+                            Executive Leadership Deep-Dives
+                        </p>
+                        <h2 className="text-2xl font-serif font-medium text-[var(--ink)] mb-4">
+                            Standalone Leadership Frameworks
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <Link href="/vault/curriculum/tracks/leadership-double-diamond" className="p-4 rounded-xl border border-[var(--line)] bg-[#FAF8F3] hover:border-[var(--forest)] transition-colors">
+                                <div className="font-serif font-semibold text-base text-[var(--ink)] mb-1">Leadership Double Diamond</div>
+                                <p className="text-xs text-[var(--muted)]">Executive career trajectory from IC execution to P&amp;L ownership.</p>
+                            </Link>
+                            <Link href="/vault/curriculum/tracks/leadership-problem-continuum" className="p-4 rounded-xl border border-[var(--line)] bg-[#FAF8F3] hover:border-[var(--forest)] transition-colors">
+                                <div className="font-serif font-semibold text-base text-[var(--ink)] mb-1">Intelligence Problem-Solving Continuum</div>
+                                <p className="text-xs text-[var(--muted)]">Navigating organizational friction across Identification, Mitigation, and Prevention.</p>
+                            </Link>
+                            <Link href="/vault/curriculum/tracks/leadership-autonomy-escalation" className="p-4 rounded-xl border border-[var(--line)] bg-[#FAF8F3] hover:border-[var(--forest)] transition-colors">
+                                <div className="font-serif font-semibold text-base text-[var(--ink)] mb-1">Four Tiers of Autonomy &amp; Escalation</div>
+                                <p className="text-xs text-[var(--muted)]">Evaluating team ownership maturity across Reporter, Solver, Communicator, and Architect tiers.</p>
+                            </Link>
+                        </div>
+                    </section>
 
                     {/* BOTTOM CTA */}
                     <div className="mt-20 pt-16 border-t border-[var(--line)]">

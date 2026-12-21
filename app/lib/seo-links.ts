@@ -1,7 +1,7 @@
 export interface SeoLink {
     slug: string;
     title: string;
-    type: 'advisory' | 'comparison' | 'blog' | 'glossary';
+    type: 'advisory' | 'comparison' | 'blog' | 'glossary' | 'framework';
 }
 
 export const allSeoLinks: SeoLink[] = [
@@ -110,7 +110,7 @@ export const allSeoLinks: SeoLink[] = [
     { slug: "pe-due-diligence-red-flags", title: "Pe Due Diligence Red Flags", type: "blog" },
     { slug: "geo-why-traditional-seo-is-dead-for-b2b-saas", title: "Geo Why Traditional Seo Is Dead For B2b Saas", type: "blog" },
     { slug: "the-rise-of-shadow-agents-why-your-next-data-breach-will-be-automated", title: "The Rise Of Shadow Agents Why Your Next Data Breach Will Be Automated", type: "blog" },
-    { slug: "technical-insolvency-date", title: "Technical Insolvency Date", type: "blog" },
+    { slug: "technical-insolvency-date", title: "Technical Insolvency Date", type: "framework" },
     { slug: "engineering-culture-economics", title: "Engineering Culture Economics", type: "blog" },
     { slug: "fine-tuning-roi-analysis", title: "Fine Tuning Roi Analysis", type: "blog" },
     { slug: "engineering-management-span", title: "Engineering Management Span", type: "blog" },
