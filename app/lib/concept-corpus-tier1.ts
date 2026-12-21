@@ -102,7 +102,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
     canonicalQuote: 'AI Agent Sprawl turns isolated automation wins into systemic architectural liabilities.',
     positionStatement: 'Autonomous agents must be registered, monitored, and governed through a central control plane. Without orchestration, agent sprawl leads to compounding technical debt and API rate limit exhaustion.',
     canonicalReadingOrder: [
-      { step: 1, title: 'Managing AI Sprawl', publisher: 'Governance Weekly', type: 'Analysis', url: '/challenges/agent-sprawl' }
+      { step: 1, title: 'Managing AI Sprawl', publisher: 'Governance Weekly', type: 'Analysis', url: '/challenges/ai-operational-chaos' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Agent Proliferation', publisher: 'Industry Meta', date: '2024', summary: 'Rapid increase in single task agents across departments.' }
@@ -411,7 +411,7 @@ export const TIER1_CONCEPTS: ConceptNode[] = [
     canonicalQuote: 'Agentic engineering shifts the developer focus from writing functional logic to designing boundaries and governance rules for autonomous systems.',
     positionStatement: 'Successful agentic engineering relies on deterministic governance. We must treat AI agents not as infallible human replacements, but as high variance functions that require strict code level supervision and proxy gates.',
     canonicalReadingOrder: [
-      { step: 1, title: 'Principles of Agentic Systems', publisher: 'Architecture Weekly', type: 'Framework', url: '/compare/agentic-engineering' }
+      { step: 1, title: 'Principles of Agentic Systems', publisher: 'Architecture Weekly', type: 'Framework', url: '/runtime-architecture' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Shift to Autonomous Systems', publisher: 'Industry Meta', date: '2024', summary: 'Transition from co-pilot tools to fully autonomous agents.' }

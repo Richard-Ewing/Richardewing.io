@@ -167,7 +167,6 @@ export default function ToolGate({ children, toolName = "This Diagnostic", toolS
         <div className="w-full bg-white/40 border border-zinc-400 rounded-3xl text-zinc-950 flex flex-col items-center justify-center p-8 md:p-12 relative overflow-hidden my-8 shadow-2xl backdrop-blur-sm shrink-0">
             {/* Background effects */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.05),transparent_70%)] pointer-events-none" />
-            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}

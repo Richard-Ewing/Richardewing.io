@@ -269,7 +269,6 @@ export default function HallucinationTaxTool() {
 
     return (
         <main className="min-h-screen bg-white pt-28 pb-20 selection:bg-purple-500/30 font-grotesk">
-            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] pointer-events-none mix-blend-overlay" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* --- HEADER --- */}

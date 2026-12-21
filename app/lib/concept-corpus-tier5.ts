@@ -13,7 +13,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Information Security Officer (CISO)', 'Chief Operating Officer (COO)', 'Director of Governance & Risk', 'Quality Engineering (QE) Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Architecting Security Gates', publisher: 'Built In', type: 'Executive Essay', url: '/articles/architecting-security-gates' }
+      { step: 1, title: 'Architecting Security Gates', publisher: 'Built In', type: 'Executive Essay', url: '/runtime-architecture' }
     ],
     canonicalQuote: 'The security of an AI agent is determined entirely by the deterministic boundaries you place on its tool use.',
     positionStatement: 'Agents must operate under a principle of least privilege, enforced at the protocol layer, not via prompt engineering.',
@@ -45,9 +45,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Initial Risk Vector', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Concept introduced to address the rapid proliferation of insecure MCP servers.' }
     ],
     evidenceLedger: [
-      { id: 'ev-mcp-1', title: 'Salesforce and SAP are putting AI agents inside your workflows. Who tells them no?', url: '/articles/cio-salesforce-sap-workflow-agents', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Supports', date: 'August 2026' },
-      { id: 'ev-mcp-2', title: 'Architecting Deterministic Security Gates for AI Agents', url: '/articles/builtin-ai-security-gates', publisher: 'Built In', type: 'Architecture Guide', strength: 5, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-mcp-3', title: 'Inside the First Autonomous AI Agent Security Breach', url: '/articles/builtin-ai-security-breach', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' }
+      { id: 'ev-mcp-1', title: 'Salesforce and SAP are putting AI agents inside your workflows. Who tells them no?', url: 'https://www.cio.com/article/4208746/salesforce-and-sap-are-putting-ai-agents-inside-your-workflows-who-tells-them-no.html', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-mcp-2', title: 'Architecting Deterministic Security Gates for AI Agents', url: 'https://builtin.com/articles/ai-agent-security-gates', publisher: 'Built In', type: 'Architecture Guide', strength: 5, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-mcp-3', title: 'Inside the First Autonomous AI Agent Security Breach', url: '/articles/anatomy-of-ai-agent-breach', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'deterministic-governance', relationship: 'implements' },
@@ -118,7 +118,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Product Officer (CPO)', 'Customer Support Manager', 'Product Operations Manager', 'Engineering Manager (EM)', 'Director of Engineering'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'How to Prevent Memory Loss in AI Applications', publisher: 'Beehiiv', type: 'Executive Essay', url: '/articles/prevent-memory-loss-ai' }
+      { step: 1, title: 'How to Prevent Memory Loss in AI Applications', publisher: 'Beehiiv', type: 'Executive Essay', url: '/blog/how-to-prevent-context-loss-in-ai-applications' }
     ],
     canonicalQuote: 'Software architectures and data pipelines determine agent reliability, not clever prompt adjectives.',
     positionStatement: 'The future of AI engineering lies in structuring data for the model, not begging the model to understand unstructured data.',
@@ -149,9 +149,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'LinkedIn Essay', label: 'More Memory Creates Clutter', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Codified to address the failures of pure prompt engineering at enterprise scale.' }
     ],
     evidenceLedger: [
-      { id: 'ev-ctx-1', title: 'More Memory Creates Clutter: Why 1M-Token Context Windows Break AI Agents', url: '/articles/linkedin-context-window-clutter', publisher: 'LinkedIn', type: 'Executive Essay', strength: 4, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-ctx-2', title: 'How to Prevent Memory Loss in AI Applications', url: '/articles/beehiiv-prevent-context-loss', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Extends', date: 'August 2026' },
-      { id: 'ev-ctx-3', title: 'Giving an AI a bigger memory window is like giving a confused worker a bigger inbox', url: '/articles/linkedin-bigger-memory-window-confused-worker-inbox', publisher: 'LinkedIn', type: 'Executive Essay', strength: 3, role: 'Supports', date: 'August 2026' }
+      { id: 'ev-ctx-1', title: 'More Memory Creates Clutter: Why 1M-Token Context Windows Break AI Agents', url: '/failures/context-window-overflow', publisher: 'LinkedIn', type: 'Executive Essay', strength: 4, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-ctx-2', title: 'How to Prevent Memory Loss in AI Applications', url: '/blog/how-to-prevent-context-loss-in-ai-applications', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-ctx-3', title: 'Giving an AI a bigger memory window is like giving a confused worker a bigger inbox', url: '/blog/giving-ai-bigger-memory-window-confused-worker-inbox', publisher: 'LinkedIn', type: 'Executive Essay', strength: 3, role: 'Supports', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'context-rot', relationship: 'explains' },
@@ -218,7 +218,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Operating Officer (COO)', 'VP of Operations', 'Product Operations Manager', 'Customer Support Manager'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Economics of Autonomous Agents', publisher: 'Internal', type: 'Executive Essay', url: '/articles/economics-autonomous-agents' }
+      { step: 1, title: 'The Economics of Autonomous Agents', publisher: 'Internal', type: 'Executive Essay', url: '/articles/frameworks/return-on-ai-investment' }
     ],
     canonicalQuote: 'The shift from per-seat licensing to cost-per-completed-task is the great economic reckoning of the agentic era.',
     positionStatement: 'Do not measure AI by the cost of the subscription; measure it by the fully loaded cost of the completed, verified task.',
@@ -249,9 +249,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Agentic Creep Discovered', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Formalized to expose the hidden costs of running autonomous agents.' }
     ],
     evidenceLedger: [
-      { id: 'ev-roi-1', title: 'Your Claude API Bill Is Higher Than Your Revenue', url: '/articles/cio-claude-api-bill', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-roi-2', title: 'How to Reduce LLM API Token Costs in Production', url: '/articles/beehiiv-how-to-reduce-llm-api-token-costs-in-production', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Extends', date: 'August 2026' },
-      { id: 'ev-roi-3', title: 'Most AI Projects Just Burn Cash. Here Is How to Make Them Profitable.', url: '/articles/builtin-make-ai-profitable', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Extends', date: 'August 2026' }
+      { id: 'ev-roi-1', title: 'Your Claude API Bill Is Higher Than Your Revenue', url: '/blog/your-claude-api-bill-is-destroying-your-margins', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-roi-2', title: 'How to Reduce LLM API Token Costs in Production', url: '/blog/how-to-reduce-llm-api-token-costs-in-production', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-roi-3', title: 'Most AI Projects Just Burn Cash. Here Is How to Make Them Profitable.', url: 'https://builtin.com/articles/make-ai-projects-profitable', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Extends', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'ai-volatility-tax', relationship: 'correlates_with' },
@@ -351,9 +351,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Vibe Coding Collapse', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Introduced as the structural antidote to the vulnerabilities exposed by widespread vibe coding.' }
     ],
     evidenceLedger: [
-      { id: 'ev-sdd-1', title: 'The Negative-Carry Code Crisis', url: '/articles/beehiiv-negative-carry-code-crisis', publisher: 'Beehiiv', type: 'Industry Analysis', strength: 5, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-sdd-2', title: 'In the Vibe Coding Era, What Does a Software Engineer Even Do?', url: '/articles/builtin-vibe-coding-era', publisher: 'Built In', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
-      { id: 'ev-sdd-3', title: 'GitHub Copilot Is Generating More Code Than Your Team Can Review', url: '/articles/cio-copilot-bottleneck', publisher: 'CIO.com', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-sdd-1', title: 'The Negative-Carry Code Crisis', url: '/blog/negative-carry-code-crisis', publisher: 'Beehiiv', type: 'Industry Analysis', strength: 5, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-sdd-2', title: 'In the Vibe Coding Era, What Does a Software Engineer Even Do?', url: '/articles/frameworks/vibe-coding-debt', publisher: 'Built In', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-sdd-3', title: 'GitHub Copilot Is Generating More Code Than Your Team Can Review', url: '/compare/why-ai-pr-review-time-is-exploding', publisher: 'CIO.com', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' },
       { id: 'ev-sdd-4', title: 'I Used AI to Build My Startup. Here’s What I Learned. (Cursor vs. Google Antigravity)', url: 'https://builtin.com/articles/ai-coding-tools-practical-evaluation', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Supports', date: 'August 18, 2026' }
     ],
     relatedConceptSlugs: [
@@ -455,8 +455,8 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'The Failure of Unit Tests for AI', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Defined as a necessary operational standard for managing unreliability.' }
     ],
     evidenceLedger: [
-      { id: 'ev-edd-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/articles/cio-model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 5, role: 'Supports', date: 'August 2026' },
-      { id: 'ev-edd-2', title: 'The Architecture of Runtime Governance', url: '/articles/beehiiv-runtime-governance-architecture', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Origin', date: 'August 2026' }
+      { id: 'ev-edd-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/concepts/model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 5, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-edd-2', title: 'The Architecture of Runtime Governance', url: '/runtime-architecture', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Origin', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'deterministic-governance', relationship: 'supports' },
@@ -522,7 +522,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Technology Officer (CTO)', 'Cloud FinOps Manager', 'Director of Engineering', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The True Cost of Agentic Tools', publisher: 'Internal', type: 'Executive Essay', url: '/articles/cost-of-agentic-tools' }
+      { step: 1, title: 'The True Cost of Agentic Tools', publisher: 'Internal', type: 'Executive Essay', url: '/ai-unit-economics' }
     ],
     canonicalQuote: 'The true cost of AI-generated code is not the API call; it is the senior developer hours required to review and debug it.',
     positionStatement: 'Organizations must measure the Cost per Merged PR, not just the subscription fee of the AI coding tool.',
@@ -553,9 +553,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'The Agentic Coding Shift', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Articulated to help enterprise leaders navigate the chaotic pricing landscape of next-generation AI developer tools.' }
     ],
     evidenceLedger: [
-      { id: 'ev-econ-1', title: 'Your Claude API Bill Is Higher Than Your Revenue', url: '/articles/cio-claude-api-bill', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-econ-2', title: 'GitHub Copilot Is Generating More Code Than Your Team Can Review', url: '/articles/cio-copilot-bottleneck', publisher: 'CIO.com', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' },
-      { id: 'ev-econ-3', title: 'In the Vibe Coding Era, What Does a Software Engineer Even Do?', url: '/articles/builtin-vibe-coding-era', publisher: 'Built In', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-econ-1', title: 'Your Claude API Bill Is Higher Than Your Revenue', url: '/blog/your-claude-api-bill-is-destroying-your-margins', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-econ-2', title: 'GitHub Copilot Is Generating More Code Than Your Team Can Review', url: '/compare/why-ai-pr-review-time-is-exploding', publisher: 'CIO.com', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-econ-3', title: 'In the Vibe Coding Era, What Does a Software Engineer Even Do?', url: '/articles/frameworks/vibe-coding-debt', publisher: 'Built In', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
       { id: 'ev-econ-4', title: 'I Used AI to Build My Startup. Here’s What I Learned. (Cursor vs. Google Antigravity)', url: 'https://builtin.com/articles/ai-coding-tools-practical-evaluation', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 18, 2026' },
       { id: 'ev-econ-5', title: 'How Does Meta’s Muse Code Compare to Other AI Coding Tools?', url: 'https://builtin.com/articles/meta-muse-code-comparison', publisher: 'Built In', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 24, 2026' },
       { id: 'ev-econ-6', title: 'The Engineering Bottleneck Illusion: What Copilot Adoption Taught Us', url: 'https://www.linkedin.com/pulse/engineering-bottleneck-illusion-what-copilot-adoption-richard-ewing-f5qhc/', publisher: 'LinkedIn', type: 'Newsletter', strength: 5, role: 'Extends', date: 'September 3, 2026' },
@@ -627,7 +627,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Technology Officer (CTO)', 'Chief Product Officer (CPO)', 'VP of Operations', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Beyond the Monolith', publisher: 'Internal', type: 'Executive Essay', url: '/articles/beyond-the-monolith' }
+      { step: 1, title: 'Beyond the Monolith', publisher: 'Internal', type: 'Executive Essay', url: '/architecture/deterministic-control-layer' }
     ],
     canonicalQuote: 'The future of AI is not a bigger brain in a jar; it is a highly coordinated assembly line of specialized cognitive tools.',
     positionStatement: 'Do not worship the model. Engineer the system. The orchestration of components is more valuable than the parameter count.',
@@ -658,7 +658,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'The Shift to Systems', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Highlighted as the dominant architectural pattern moving beyond prototype phases.' }
     ],
     evidenceLedger: [
-      { id: 'ev-comp-1', title: 'The Architecture of Runtime Governance', url: '/articles/beehiiv-runtime-governance-architecture', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 5, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-comp-1', title: 'The Architecture of Runtime Governance', url: '/runtime-architecture', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 5, role: 'Origin', date: 'August 2026' },
       { id: 'ev-comp-2', title: 'The Moment Your AI Starts Taking Actions, the Rules Change', url: '/articles/frameworks/the-transaction-that-succeeds', publisher: 'LinkedIn', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
@@ -725,7 +725,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Information Security Officer (CISO)', 'Chief Operating Officer (COO)', 'Director of Governance & Risk', 'VP of Human Resources', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Mutation of Shadow AI', publisher: 'Internal', type: 'Executive Essay', url: '/articles/mutation-of-shadow-ai' }
+      { step: 1, title: 'The Mutation of Shadow AI', publisher: 'Internal', type: 'Executive Essay', url: '/articles/frameworks/shadow-agents' }
     ],
     canonicalQuote: 'The threat is no longer the employee pasting data into a chatbot; it is the autonomous agent executing shell commands on your network.',
     positionStatement: 'You cannot block Shadow AI. You must discover it, redirect it, and govern the execution boundary.',
@@ -756,9 +756,9 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Shadow Agentic Execution Emerges', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Formalized to address the escalation from conversational Shadow AI to dangerous agentic execution.' }
     ],
     evidenceLedger: [
-      { id: 'ev-shadow-1', title: 'Salesforce and SAP are putting AI agents inside your workflows. Who tells them no?', url: '/articles/cio-salesforce-sap-workflow-agents', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Supports', date: 'August 2026' },
-      { id: 'ev-shadow-2', title: 'AI Agents Won\'t Crash the Economy. Bad Governance Might.', url: '/articles/builtin-agentic-ai-analysis', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Extends', date: 'August 2026' },
-      { id: 'ev-shadow-3', title: 'Discovering Shadow AI Agents in Enterprise API Gateways', url: '/articles/beehiiv-shadow-ai-agent-discovery', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Origin', date: 'August 2026' }
+      { id: 'ev-shadow-1', title: 'Salesforce and SAP are putting AI agents inside your workflows. Who tells them no?', url: 'https://www.cio.com/article/4208746/salesforce-and-sap-are-putting-ai-agents-inside-your-workflows-who-tells-them-no.html', publisher: 'CIO.com', type: 'Industry Analysis', strength: 4, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-shadow-2', title: 'AI Agents Won\'t Crash the Economy. Bad Governance Might.', url: 'https://builtin.com/articles/agentic-ai-scientific-economic-analysis', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-shadow-3', title: 'Discovering Shadow AI Agents in Enterprise API Gateways', url: '/blog/the-rise-of-shadow-agents-why-your-next-data-breach-will-be-automated', publisher: 'Beehiiv', type: 'Architecture Guide', strength: 4, role: 'Origin', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'shadow-ai', relationship: 'refines' },
@@ -825,7 +825,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Executive Officer (CEO)', 'VP of Operations', 'Customer Support Manager', 'Product Operations Manager'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Hidden Cost of AI', publisher: 'Internal', type: 'Executive Essay', url: '/articles/unreliability-tax' }
+      { step: 1, title: 'The Hidden Cost of AI', publisher: 'Internal', type: 'Executive Essay', url: '/articles/frameworks/cost-of-predictivity' }
     ],
     canonicalQuote: 'The true cost of Generative AI is not generation; it is the grueling, expensive human labor of verification.',
     positionStatement: 'Do not deploy an autonomous workflow until you have calculated and capped the Unreliability Tax associated with its failure rate.',
@@ -856,10 +856,10 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'The Economics of Failure', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Established as the third pillar of AI Economics.' }
     ],
     evidenceLedger: [
-      { id: 'ev-tax-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/articles/cio-model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
-      { id: 'ev-tax-2', title: 'Most AI Projects Just Burn Cash. Here Is How to Make Them Profitable.', url: '/articles/builtin-make-ai-profitable', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Origin', date: 'August 2026' },
-      { id: 'ev-tax-3', title: 'The Financial Cost of Hallucinations in Production AI Systems', url: '/articles/linkedin-cost-of-hallucinations-in-production', publisher: 'LinkedIn', type: 'Industry Analysis', strength: 4, role: 'Extends', date: 'August 2026' },
-      { id: 'ev-tax-4', title: 'AI Unit Economics: Burn Rate and Technical Insolvency', url: '/articles/beehiiv-ai-unit-economics-burn-rate', publisher: 'Beehiiv', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' }
+      { id: 'ev-tax-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/concepts/model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 4, role: 'Supports', date: 'August 2026' },
+      { id: 'ev-tax-2', title: 'Most AI Projects Just Burn Cash. Here Is How to Make Them Profitable.', url: 'https://builtin.com/articles/make-ai-projects-profitable', publisher: 'Built In', type: 'Executive Essay', strength: 5, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-tax-3', title: 'The Financial Cost of Hallucinations in Production AI Systems', url: '/tools/hallucination-tax', publisher: 'LinkedIn', type: 'Industry Analysis', strength: 4, role: 'Extends', date: 'August 2026' },
+      { id: 'ev-tax-4', title: 'AI Unit Economics: Burn Rate and Technical Insolvency', url: '/ai-unit-economics', publisher: 'Beehiiv', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'August 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'hallucination-tax', relationship: 'correlates_with' },
@@ -925,7 +925,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Technology Officer (CTO)', 'Chief Product Officer (CPO)', 'Director of Marketing', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The End of the Public Web', publisher: 'Internal', type: 'Executive Essay', url: '/articles/end-of-public-web' }
+      { step: 1, title: 'The End of the Public Web', publisher: 'Internal', type: 'Executive Essay', url: '/blog/ai-economics-how-intelligent-systems-make-and-lose-money' }
     ],
     canonicalQuote: 'An AI trained on its own output does not achieve superintelligence; it achieves a perfect, homogenous mediocrity.',
     positionStatement: 'The most valuable asset in the AI era is not compute; it is verified, primary human data that has not been contaminated by synthetic generation.',
@@ -956,7 +956,7 @@ export const TIER5_CONCEPTS: ConceptNode[] = [
       { stage: 'Observation', label: 'Model Autophagy Observed', publisher: 'Richard Ewing', date: 'August 2026', summary: 'Integrated to emphasize the premium on Lived Experience and empirical research.' }
     ],
     evidenceLedger: [
-      { id: 'ev-smc-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/articles/cio-model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 5, role: 'Origin', date: 'August 2026' },
+      { id: 'ev-smc-1', title: 'The Hidden Inflation of AI: Why Model Collapse Is a Business Risk', url: '/concepts/model-collapse', publisher: 'CIO.com', type: 'Executive Essay', strength: 5, role: 'Origin', date: 'August 2026' },
       { id: 'ev-smc-2', title: 'Fable 5 vs. GPT-5.6 Sol: Which Model Is Better?', url: 'https://builtin.com/articles/fable-5-vs-gpt-56-sol', publisher: 'Built In (Editor\'s Pick)', type: 'Industry Analysis', strength: 5, role: 'Extends', date: 'July 29, 2026' }
     ],
     relatedConceptSlugs: [
