@@ -621,6 +621,11 @@ const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
     badgeLabel: 'Price Card Stress Test',
     description: 'Pick a working session below. Bring the public AI pricing model you are considering plus your median and top-10% customer usage bills so we can lock in profitable ceilings in 14 days.',
   },
+  'toolkit_success_upsell': {
+    title: 'Post-Toolkit Executive Working Session ($450)',
+    badgeLabel: 'Toolkit Owner Fast-Track',
+    description: 'You already have the playbooks. Pick a working session below and bring your top margin leak or pricing bottleneck so we can apply the operating math directly to your P&L in 60 minutes.',
+  },
 };
 
 function formatLeakDisplay(rawLeak: string | null): string | null {

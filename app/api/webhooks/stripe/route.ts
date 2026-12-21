@@ -1,7 +1,9 @@
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { Resend } from 'resend';
 import { clerkClient } from '@clerk/nextjs/server';
+import { PRODUCTS } from '@/lib/products';
 import {
     getMinimumExpectedCents,
     isPaidOrValidCouponSession,
@@ -9,6 +11,10 @@ import {
     provisionPaidSessionForClerkUser,
     resolveSpecificItemFromSession,
 } from '@/app/lib/stripe-entitlements';
+import {
+    mintDownloadToken,
+    resolveDigitalProductDownloadScope,
+} from '@/app/lib/download-token';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +58,97 @@ export async function POST(req: Request) {
         }
 
         const parsedRef = parseCheckoutClientReference(session.client_reference_id);
+        const buyerEmail =
+            session.customer_details?.email?.trim().toLowerCase() ||
+            session.customer_email?.trim().toLowerCase() ||
+            '';
+        const effectivePaidCents = Math.max(
+            session.amount_total ?? 0,
+            session.amount_subtotal ?? 0
+        );
+
+        let resolvedSpecificItemId: string | null = null;
+        try {
+            resolvedSpecificItemId = await resolveSpecificItemFromSession(session, stripe);
+        } catch (resolveErr) {
+            console.warn('Could not resolve specific item before fulfillment email:', resolveErr);
+        }
+
+        // Instant zero-login digital fulfillment email (fires for BOTH guest buyers and Clerk users)
+        const productKeyForEmail =
+            session.metadata?.product_id ||
+            session.metadata?.specific_item_id ||
+            resolvedSpecificItemId ||
+            parsedRef.specificItemId ||
+            '';
+        const minExpectedCents = productKeyForEmail ? getMinimumExpectedCents(productKeyForEmail) : 0;
+        const meetsPriceFloor = !minExpectedCents || effectivePaidCents >= minExpectedCents;
+        const dlScope = meetsPriceFloor
+            ? resolveDigitalProductDownloadScope(productKeyForEmail, effectivePaidCents)
+            : null;
+        if (buyerEmail && dlScope && process.env.RESEND_API_KEY) {
+            try {
+                const dlToken = await mintDownloadToken(dlScope, 30 * 86400);
+                if (dlToken) {
+                    const productName =
+                        (productKeyForEmail && Object.prototype.hasOwnProperty.call(PRODUCTS, productKeyForEmail)
+                            ? PRODUCTS[productKeyForEmail].name
+                            : null) || 'The Builder, PM & Operator Survival Kit';
+                    const isAiIntegrationOrder =
+                        productKeyForEmail === 'ai_integration_starter' ||
+                        productKeyForEmail === 'ai_integration_complete';
+                    const accessCenterUrl = isAiIntegrationOrder
+                        ? 'https://www.richardewing.io/ai-integration/system/download'
+                        : `https://www.richardewing.io/toolkit-success?dl=${encodeURIComponent(dlToken)}`;
+                    const directZipPath =
+                        productKeyForEmail === 'ai_integration_complete'
+                            ? '/downloads/ai-integration-complete.zip'
+                            : productKeyForEmail === 'ai_integration_starter'
+                                ? '/downloads/ai-integration-starter.zip'
+                                : '/downloads/Product_and_AI_Economist_Operating_Kit.zip';
+                    const directZipUrl = `https://www.richardewing.io${directZipPath}?dl=${encodeURIComponent(dlToken)}`;
+                    const resend = new Resend(process.env.RESEND_API_KEY);
+                    const mailRes = await resend.emails.send(
+                        {
+                            from: 'Richard Ewing <briefings@updates.richardewing.io>',
+                            to: [buyerEmail],
+                            bcc: ['richardewing@exogram.ai'],
+                            replyTo: 'richardewing@exogram.ai',
+                            subject: `Your Download Is Ready: ${productName}`,
+                            text: [
+                                `Thank you for your order of ${productName}.`,
+                                '',
+                                isAiIntegrationOrder
+                                    ? 'Your AI Integration System package is ready below.'
+                                    : 'No account login is required to access your files.',
+                                '',
+                                `1. Open Your Download Center:`,
+                                accessCenterUrl,
+                                '',
+                                `2. Direct Master ZIP Download:`,
+                                directZipUrl,
+                                '',
+                                `3. Launch Your Live Browser P&L Workspace:`,
+                                'https://www.richardewing.io/workspace',
+                                '',
+                                'Your signed download link stays active for 30 days. Reply directly to this email anytime if you need a fresh link or want help applying the models.',
+                                '',
+                                'Richard Ewing',
+                                'https://www.richardewing.io',
+                            ].join('\n'),
+                        },
+                        { idempotencyKey: `stripe-fulfill-${session.id}` }
+                    );
+                    if (mailRes.error) {
+                        console.warn('[Stripe Webhook] Fulfillment email warning:', mailRes.error);
+                    } else {
+                        console.log(`[Stripe Webhook] Sent instant fulfillment email for session ${session.id}`);
+                    }
+                }
+            } catch (mailErr) {
+                console.warn('[Stripe Webhook] Fulfillment email dispatch exception:', mailErr);
+            }
+        }
 
         try {
             const client = await clerkClient();
@@ -60,45 +157,34 @@ export async function POST(req: Request) {
                     ? parsedRef.clerkUserId
                     : null;
 
-            if (!targetUserId) {
-                const buyerEmail =
-                    session.customer_details?.email?.trim().toLowerCase() ||
-                    session.customer_email?.trim().toLowerCase() ||
-                    '';
-
-                if (buyerEmail) {
-                    const userList = await client.users.getUserList({
-                        emailAddress: [buyerEmail],
-                        limit: 5,
-                    });
-                    const verifiedMatch = (userList.data || []).find(
-                        (candidate) =>
-                            VALID_CLERK_USER_ID_RE.test(candidate.id) &&
-                            (candidate.emailAddresses || []).some(
-                                (entry) =>
-                                    entry.emailAddress?.trim().toLowerCase() === buyerEmail &&
-                                    entry.verification?.status === 'verified'
-                            )
-                    );
-                    if (verifiedMatch?.id) {
-                        targetUserId = verifiedMatch.id;
-                    }
+            if (!targetUserId && buyerEmail) {
+                const userList = await client.users.getUserList({
+                    emailAddress: [buyerEmail],
+                    limit: 5,
+                });
+                const verifiedMatch = (userList.data || []).find(
+                    (candidate) =>
+                        VALID_CLERK_USER_ID_RE.test(candidate.id) &&
+                        (candidate.emailAddresses || []).some(
+                            (entry) =>
+                                entry.emailAddress?.trim().toLowerCase() === buyerEmail &&
+                                entry.verification?.status === 'verified'
+                        )
+                );
+                if (verifiedMatch?.id) {
+                    targetUserId = verifiedMatch.id;
                 }
             }
 
             if (!targetUserId) {
                 console.log(
-                    `Checkout session ${session.id} settled without a matching Clerk user (ref kind: ${parsedRef.kind}); queued for claim-on-login.`
+                    `Checkout session ${session.id} settled without a matching Clerk user (ref kind: ${parsedRef.kind}); instant download link sent & queued for optional claim.`
                 );
-                return new NextResponse('Queued for claim-on-login', { status: 200 });
+                return new NextResponse('Fulfilled via email & queued for optional claim', { status: 200 });
             }
 
-            const specificItemId = await resolveSpecificItemFromSession(session, stripe);
+            const specificItemId = resolvedSpecificItemId;
 
-            const effectivePaidCents = Math.max(
-                session.amount_total ?? 0,
-                session.amount_subtotal ?? 0
-            );
             if (specificItemId && effectivePaidCents < getMinimumExpectedCents(specificItemId)) {
                 console.warn(
                     `Webhook price-floor guard flagged ${specificItemId} on session ${session.id} (${effectivePaidCents}c paid).`
