@@ -160,8 +160,36 @@ export default function SchedulePage() {
           </Suspense>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-            {/* Left: Cal.com Embed & Async Fallback */}
-            <div className="lg:col-span-8 space-y-8 flex flex-col">
+            {/* Left: Above-Calendar $29 Instant Win Bar, Cal.com Embed & Async Fallback */}
+            <div className="lg:col-span-8 space-y-6 flex flex-col">
+              <div className="rounded-2xl border-2 border-[#1f3b2c]/25 bg-[#FAF8F2] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1 max-w-xl">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#1f3b2c]">
+                    Not Ready For A $450 Call? Fix The Math Tonight
+                  </div>
+                  <div className="font-serif text-lg font-bold text-[var(--ink)] leading-snug">
+                    The Builder, PM &amp; Operator Survival Kit ($29 Instant ZIP)
+                  </div>
+                  <p className="text-xs text-[var(--muted)] m-0 leading-relaxed">
+                    All 5 editable P&amp;L and AI pricing Excel models, SPEC.md templates, 12-slide CFO board deck, and live /workspace studio. Zero account login required.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 shrink-0 min-w-[205px]">
+                  <BuyRedirectButton
+                    href="/api/buy/premium_guide_29?source=schedule_above_cal"
+                    className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#1f3b2c] hover:bg-[#162e26] text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-xs"
+                  >
+                    Instant ZIP Download ($29) -&gt;
+                  </BuyRedirectButton>
+                  <BuyRedirectButton
+                    href="/api/buy/premium_guide_79?source=schedule_above_cal_79"
+                    className="w-full inline-flex items-center justify-center px-3 py-2 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-900 font-bold text-[11px] uppercase tracking-wider transition-colors"
+                  >
+                    + All 13 Playbooks ($79)
+                  </BuyRedirectButton>
+                </div>
+              </div>
+
               <Suspense
                 fallback={
                   <div className="bg-white border border-[var(--line)] rounded-2xl p-4 sm:p-6 shadow-sm min-h-[660px] flex flex-col relative overflow-hidden">

@@ -1365,6 +1365,7 @@ async function runAudit() {
           safeTable('oauth_refresh_tokens', '/rest/v1/oauth_refresh_tokens?select=user_id,created_at&order=created_at.desc'),
         ]);
 
+        const isFamilyVipExogram = email => String(email || '').trim().toLowerCase() === 'khendz15@gmail.com';
         const isExcludedExogram = email => {
           const e = String(email || '').toLowerCase();
           return (
@@ -1413,6 +1414,7 @@ async function runAudit() {
         for (const o of oauthTokens) bump(o.user_id, 'oauth', o.created_at);
 
         let excludedCount = 0;
+        const familyVipUsers = [];
         const extUsers = [];
         for (const u of authUsers) {
           if (isExcludedExogram(u.email)) {
@@ -1420,8 +1422,9 @@ async function runAudit() {
             continue;
           }
           const uid = String(u.id);
-          const tier = String(tierByUid.get(uid) || 'free');
-          const isPaid = tier.toLowerCase() !== 'free' && tier.toLowerCase() !== 'none' && tier !== '';
+          const isVip = isFamilyVipExogram(u.email);
+          const tier = isVip ? 'family_vip' : String(tierByUid.get(uid) || 'free');
+          const isPaid = !isVip && tier.toLowerCase() !== 'free' && tier.toLowerCase() !== 'none' && tier !== '';
           const st = statsByUid.get(uid) || { msgs: 0, mems: 0, ledger: 0, api: 0, oauth: 0, latestMs: 0 };
           const apiTotal = st.api + st.oauth;
           const totalActions = st.msgs + st.mems + st.ledger + apiTotal;
@@ -1429,7 +1432,7 @@ async function runAudit() {
           if (totalActions > 0) {
             status = st.latestMs >= cutoff14d ? 'ACTIVE (<14d)' : 'USED & DORMANT (>=14d)';
           }
-          extUsers.push({
+          const rec = {
             email: u.email || uid,
             createdMs: toMs(u.created_at),
             tier,
@@ -1441,7 +1444,12 @@ async function runAudit() {
             api: apiTotal,
             totalActions,
             latestMs: st.latestMs,
-          });
+          };
+          if (isVip) {
+            familyVipUsers.push(rec);
+            continue;
+          }
+          extUsers.push(rec);
         }
 
         const freeCount = extUsers.filter(u => !u.isPaid).length;
@@ -1449,7 +1457,10 @@ async function runAudit() {
         const activeCount = extUsers.filter(u => u.status === 'ACTIVE (<14d)').length;
         const dormantCount = extUsers.filter(u => u.status === 'USED & DORMANT (>=14d)').length;
         const abandonedCount = extUsers.filter(u => u.status === 'ABANDONED (0 actions)').length;
-        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic) | Free: ${freeCount} | Paid: ${paidCount}`);
+        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic, ${familyVipUsers.length} family_vip) | Free: ${freeCount} | Paid: ${paidCount}`);
+        if (familyVipUsers.length > 0) {
+          console.log(`    Family VIP       : ${familyVipUsers.map(v => `${v.email} (${tierByUid.get(String(authUsers.find(a => a.email === v.email)?.id || '')) || 'enterprise'})`).join(', ')}`);
+        }
         console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED (0 actions): ${abandonedCount}`);
 
         const engaged = extUsers.filter(u => u.totalActions > 0).sort((a, b) => b.latestMs - a.latestMs || b.totalActions - a.totalActions);
@@ -1491,13 +1502,14 @@ async function runAudit() {
           supaFetchAuthUsers(cwUrl, cwKey),
           safeTable('users', '/rest/v1/users?select=*'),
           safeTable('beta_trial_invites', '/rest/v1/beta_trial_invites?select=invited_email,status,invite_type,created_at'),
-          safeTable('assets', '/rest/v1/assets?select=user_id,created_at&order=created_at.desc'),
+          safeTable('assets', '/rest/v1/assets?select=user_id,asset_type,created_at&order=created_at.desc'),
           safeTable('job_targets', '/rest/v1/job_targets?select=user_id,created_at&order=created_at.desc'),
           safeTable('resume_review_runs', '/rest/v1/resume_review_runs?select=user_id,created_at&order=created_at.desc'),
           safeTable('llm_usage_ledger', '/rest/v1/llm_usage_ledger?select=user_id,created_at&order=created_at.desc'),
           safeTable('user_screener_memory', '/rest/v1/user_screener_memory?select=user_id,updated_at&order=updated_at.desc'),
         ]);
 
+        const isFamilyVipCareerWin = email => String(email || '').trim().toLowerCase() === 'khendz15@gmail.com';
         const isExcludedCareerWin = email => {
           const e = String(email || '').toLowerCase();
           return (
@@ -1566,25 +1578,34 @@ async function runAudit() {
         const ensure = uid => {
           const k = String(uid);
           if (!statsByUid.has(k)) {
-            statsByUid.set(k, { kits: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 });
+            statsByUid.set(k, { kits: 0, prepAssets: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 });
           }
           return statsByUid.get(k);
         };
-        const bump = (uid, field, ts) => {
+        const bump = (uid, field, ts, updateLatest = true) => {
           if (uid == null) return;
           const st = ensure(uid);
           st[field] += 1;
-          const ms = toMs(ts);
-          if (ms > st.latestMs) st.latestMs = ms;
+          if (updateLatest) {
+            const ms = toMs(ts);
+            if (ms > st.latestMs) st.latestMs = ms;
+          }
         };
 
-        for (const a of assets) bump(a.user_id, 'kits', a.created_at);
-        for (const j of jobTargets) bump(j.user_id, 'jobs', j.created_at);
-        for (const r of reviewRuns) bump(r.user_id, 'aiRuns', r.created_at);
-        for (const l of llmLedger) bump(l.user_id, 'aiRuns', l.created_at);
-        for (const s of screenerMem) bump(s.user_id, 'screeners', s.updated_at);
+        for (const a of assets) {
+          if (a.asset_type === 'tailored_resume') {
+            bump(a.user_id, 'kits', a.created_at, true);
+          } else {
+            bump(a.user_id, 'prepAssets', a.created_at, false);
+          }
+        }
+        for (const j of jobTargets) bump(j.user_id, 'jobs', j.created_at, false);
+        for (const r of reviewRuns) bump(r.user_id, 'aiRuns', r.created_at, true);
+        for (const l of llmLedger) bump(l.user_id, 'aiRuns', l.created_at, true);
+        for (const s of screenerMem) bump(s.user_id, 'screeners', s.updated_at, true);
 
         let excludedCount = 0;
+        const familyVipUsers = [];
         const extUsers = [];
         for (const u of authUsers) {
           if (isExcludedCareerWin(u.email)) {
@@ -1593,8 +1614,10 @@ async function runAudit() {
           }
           const uid = String(u.id);
           const prof = profileByUid.get(uid) || {};
+          const isVip = isFamilyVipCareerWin(u.email);
           const { tier, isPaid } = detectCwTier(prof);
           const resumeChars = String(prof?.master_resume_text || '').trim().length;
+          const resumeWords = resumeChars > 0 ? Math.max(1, Math.round(resumeChars / 6.5)) : 0;
           const wizDone = Boolean(prof?.wizard_completed);
           const firstTouchPath = extractFirstTouchPath(prof?.career_narrative);
           const emailLower = String(u.email || prof?.email || '').trim().toLowerCase();
@@ -1607,24 +1630,25 @@ async function runAudit() {
             lowerPlan.includes('trial') ||
             (Boolean(prof?.plan_expires_at) && !hasActiveStripeSub);
           const isBetaEntry = firstTouchPath.toLowerCase().startsWith('/beta');
-          const isFoundingBeta = !hasActiveStripeSub && (isBetaInvited || isBetaPlan || isBetaEntry);
-          const isPaidChannel = !isFoundingBeta && isPaid;
-          const displayTier = isFoundingBeta ? 'beta' : tier;
-          const st = statsByUid.get(uid) || { kits: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 };
+          const isFoundingBeta = !isVip && !hasActiveStripeSub && (isBetaInvited || isBetaPlan || isBetaEntry);
+          const isPaidChannel = !isVip && !isFoundingBeta && isPaid;
+          const displayTier = isVip ? 'family_vip' : isFoundingBeta ? 'beta' : tier;
+          const st = statsByUid.get(uid) || { kits: 0, prepAssets: 0, jobs: 0, aiRuns: 0, screeners: 0, latestMs: 0 };
           let latestMs = st.latestMs;
           if (resumeChars > 0 && latestMs === 0) {
             latestMs = Math.max(toMs(prof?.updated_at), toMs(u.last_sign_in_at), toMs(u.created_at));
           }
-          const totalActions = (resumeChars > 0 ? 1 : 0) + st.kits + st.jobs + st.aiRuns + st.screeners;
+          const totalActions = (resumeChars > 0 ? 1 : 0) + st.kits + st.aiRuns + st.screeners;
           let status = 'ABANDONED (0 actions)';
           if (totalActions > 0) {
             status = latestMs >= cutoff14d ? 'ACTIVE (<14d)' : 'USED & DORMANT (>=14d)';
           }
-          extUsers.push({
+          const rec = {
             email: u.email || uid,
             emailLower,
             createdMs: toMs(u.created_at),
             tier: displayTier,
+            rawPlan: tier,
             isPaid: isPaidChannel,
             isFoundingBeta,
             isPaidChannel,
@@ -1632,13 +1656,20 @@ async function runAudit() {
             firstTouchPath,
             status,
             resumeChars,
+            resumeWords,
             kits: st.kits,
+            prepAssets: st.prepAssets,
             jobs: st.jobs,
             aiRuns: st.aiRuns,
             screeners: st.screeners,
             totalActions,
             latestMs,
-          });
+          };
+          if (isVip) {
+            familyVipUsers.push(rec);
+            continue;
+          }
+          extUsers.push(rec);
         }
 
         const paidChannelCount = extUsers.filter(u => u.isPaidChannel).length;
@@ -1666,7 +1697,10 @@ async function runAudit() {
         const betaClaimedTotal = betaClaimedUnifiedEmails.size;
         const betaPendingInvites = betaPendingUnifiedEmails.size;
         const foundingBetaTotal = betaClaimedTotal + betaPendingInvites;
-        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic) | Free: ${freeCount} | Paid: ${paidCount}`);
+        console.log(`    Summary          : Total External: ${extUsers.length} (filtered ${excludedCount} internal/synthetic, ${familyVipUsers.length} family_vip) | Free: ${freeCount} | Paid: ${paidCount}`);
+        if (familyVipUsers.length > 0) {
+          console.log(`    Family VIP       : ${familyVipUsers.map(v => `${v.email} (${v.rawPlan})`).join(', ')}`);
+        }
         console.log(`    Lifecycle        : ACTIVE (<14d): ${activeCount} | USED & DORMANT (>=14d): ${dormantCount} | ABANDONED (0 actions): ${abandonedCount}`);
         console.log(`    Channel Split : Standard Free: ${standardFreeCount} | Founding Beta (/beta): ${foundingBetaTotal} (claimed: ${betaClaimedTotal}, pending: ${betaPendingInvites}) | Paid: ${paidChannelCount}`);
 
@@ -1675,12 +1709,12 @@ async function runAudit() {
         if (engaged.length > 0) {
           console.log('    Active / Engaged External Users:');
           for (const u of engaged.slice(0, 15)) {
-            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
+            console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeWords} words kits:${u.kits} prep:${u.prepAssets} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
           }
         }
         console.log('    Newest 10 External Signups:');
         for (const u of newest10) {
-          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeChars}c kits:${u.kits} jobs:${u.jobs} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
+          console.log(`      - ${u.email.padEnd(34)} | ${u.tier.padEnd(6)} | ${u.status.padEnd(23)} | resume:${u.resumeWords} words kits:${u.kits} prep:${u.prepAssets} ai:${u.aiRuns} scr:${u.screeners} | wiz:${u.wizDone ? 'done' : 'open'} entry:${u.firstTouchPath} | joined:${fmtDate(u.createdMs)}`);
         }
       }
     } catch (e) {

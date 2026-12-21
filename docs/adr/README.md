@@ -77,6 +77,7 @@ Negative/Considerations:
 | [ADR-0030](ADR-0030-gemini-4-hybrid-hydrogen-neon-and-llm-perimeter-caps.md) | Hybrid Gemini 4 Hydrogen and Neon Routing, Anonymous LLM Perimeter Caps, and Living Benchmark Refresh | Accepted | @richardewing, Code Architect, Security Auditor, SEO Architect, QA Auditor | 2026-12-13 |
 | [ADR-0031](ADR-0031-guest-stripe-entitlement-claim-and-hmac-guest-attribution.md) | Guest Stripe Entitlement Claim-on-Login and HMAC Guest Attribution | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-19 |
 | [ADR-0032](ADR-0032-ephemeral-hmac-stripe-checkout-sessions.md) | Ephemeral HMAC-Gated Stripe Checkout Sessions and Public Payment Link Retirement | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-20 |
+| [ADR-0033](ADR-0033-zero-friction-digital-fulfillment-and-signed-downloads.md) | Zero-Friction Digital Fulfillment, 1-Click POST Checkout, and Signed Edge Downloads | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-20 |
 
 
 

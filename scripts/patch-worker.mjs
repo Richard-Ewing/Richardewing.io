@@ -333,6 +333,160 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
         const __rwIsLocal = /^(localhost|127\\.0\\.0\\.1)(:\\d+)?$/i.test(__rwUrl.host);
         const __rwIsWorkersPreview = __rwUrl.hostname.endsWith(".workers.dev");
         const __rwCanonicalOrigin = (__rwIsLocal || __rwIsWorkersPreview) ? __rwUrl.origin : "https://www.richardewing.io";
+        const __rwMethodUpper = request.method.toUpperCase();
+        if (__rwLowerPath === "/downloads" || __rwLowerPath.startsWith("/downloads/")) {
+            if (__rwMethodUpper !== "GET" && __rwMethodUpper !== "HEAD") {
+                return new Response("Method Not Allowed", {
+                    status: 405,
+                    headers: {
+                        "Allow": "GET, HEAD",
+                        "Content-Type": "text/plain; charset=utf-8",
+                        "Cache-Control": "private, no-store",
+                        "Cloudflare-CDN-Cache-Control": "no-store",
+                        "CDN-Cache-Control": "no-store",
+                        "X-Robots-Tag": "noindex, nofollow",
+                        "X-RW-Download-Shield": "METHOD-405"
+                    }
+                });
+            }
+            let __rwDecodedDlPath = "";
+            try {
+                __rwDecodedDlPath = decodeURIComponent(__rwPath);
+            } catch {
+                return new Response("Bad Request", {
+                    status: 400,
+                    headers: {
+                        "Content-Type": "text/plain; charset=utf-8",
+                        "Cache-Control": "private, no-store",
+                        "Cloudflare-CDN-Cache-Control": "no-store",
+                        "CDN-Cache-Control": "no-store",
+                        "X-Robots-Tag": "noindex, nofollow",
+                        "X-RW-Download-Shield": "BAD-PATH-400"
+                    }
+                });
+            }
+            if (
+                __rwDecodedDlPath.includes("..") ||
+                __rwDecodedDlPath.includes("\\\\") ||
+                __rwDecodedDlPath.includes("%") ||
+                /[\\x00-\\x1f]/.test(__rwDecodedDlPath)
+            ) {
+                return new Response("Bad Request", {
+                    status: 400,
+                    headers: {
+                        "Content-Type": "text/plain; charset=utf-8",
+                        "Cache-Control": "private, no-store",
+                        "Cloudflare-CDN-Cache-Control": "no-store",
+                        "CDN-Cache-Control": "no-store",
+                        "X-Robots-Tag": "noindex, nofollow",
+                        "X-RW-Download-Shield": "BAD-PATH-400"
+                    }
+                });
+            }
+            const __rwNormDlPath = __rwDecodedDlPath.replace(/\\/+/g, "/");
+            const __rwDecodedLowerPath = __rwNormDlPath.toLowerCase();
+            if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+                return new Response("Download service unavailable.", {
+                    status: 503,
+                    headers: {
+                        "Content-Type": "text/plain; charset=utf-8",
+                        "Cache-Control": "private, no-store",
+                        "Cloudflare-CDN-Cache-Control": "no-store",
+                        "CDN-Cache-Control": "no-store",
+                        "X-Robots-Tag": "noindex, nofollow",
+                        "X-RW-Download-Shield": "NO-ASSETS-503"
+                    }
+                });
+            }
+            const __rwPublicLeadDownloads = new Set([
+                "/downloads/deterministic-control-layer-board.pdf",
+                "/downloads/agentic-drift-matrix.xlsx",
+                "/downloads/ai-unit-economics-audit.xlsx"
+            ]);
+            if (__rwPublicLeadDownloads.has(__rwDecodedLowerPath)) {
+                const __rwCleanPubUrl = new URL(__rwUrl.toString());
+                __rwCleanPubUrl.pathname = __rwNormDlPath;
+                __rwCleanPubUrl.search = "";
+                const __rwPubAssetRes = await env.ASSETS.fetch(new Request(__rwCleanPubUrl.toString(), request));
+                const __rwPubHeaders = new Headers(__rwPubAssetRes.headers);
+                __rwPubHeaders.set("X-RW-Download-Shield", \`PUBLIC-LEAD-\${__rwPubAssetRes.status}\`);
+                return new Response(__rwPubAssetRes.body, { status: __rwPubAssetRes.status, headers: __rwPubHeaders });
+            }
+            const __rwCookieHeader = request.headers.get("cookie") || "";
+            const __rwCookieMatch = __rwCookieHeader.match(/(?:^|;\\s*)rw_dl_pass=([^;]+)/);
+            let __rwCookieDl = "";
+            if (__rwCookieMatch) {
+                try { __rwCookieDl = decodeURIComponent(__rwCookieMatch[1]); } catch { __rwCookieDl = __rwCookieMatch[1]; }
+            }
+            const __rwRawDlToken = (__rwUrl.searchParams.get("dl") || __rwCookieDl || "").trim();
+            const __rwVerifyDlToken = async (tok) => {
+                if (!tok) return null;
+                const parts = tok.split(".");
+                if (parts.length !== 3) return null;
+                const [expStr, scope, sigHex] = parts;
+                if (
+                    !/^\\d{9,12}$/.test(expStr) ||
+                    (scope !== "kit29" && scope !== "kit79" && scope !== "ai_starter" && scope !== "all") ||
+                    !/^[0-9a-f]{32}$/.test(sigHex)
+                ) {
+                    return null;
+                }
+                const expNum = Number(expStr);
+                if (!Number.isSafeInteger(expNum) || expNum <= Math.floor(Date.now() / 1000)) return null;
+                const rawDlSecret = String((env && (env.STRIPE_WEBHOOK_SECRET || env.CLERK_SECRET_KEY)) || "").trim();
+                if (!rawDlSecret) return null;
+                const dlSecret = "rw-dl-v1:" + rawDlSecret;
+                const enc = new TextEncoder();
+                const k = await crypto.subtle.importKey("raw", enc.encode(dlSecret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+                const buf = await crypto.subtle.sign("HMAC", k, enc.encode(\`\${expNum}|\${scope}\`));
+                const expected = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+                if (expected.length !== sigHex.length) return null;
+                let diff = 0;
+                for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sigHex.charCodeAt(i);
+                return diff === 0 ? scope : null;
+            };
+            const __rwDlScope = await __rwVerifyDlToken(__rwRawDlToken);
+            const __rwIsAiAsset = __rwDecodedLowerPath.startsWith("/downloads/ai-integration");
+            const __rwIsAiStarterAllowed =
+                __rwDecodedLowerPath === "/downloads/ai-integration-starter.zip" ||
+                __rwDecodedLowerPath === "/downloads/ai-integration-system/readme.md" ||
+                /^\\/downloads\\/ai-integration-system\\/module-0[1-6]-[a-z0-9._-]+\\.md$/.test(__rwDecodedLowerPath);
+            const __rwIsKit29Asset =
+                __rwDecodedLowerPath === "/downloads/product_and_ai_economist_operating_kit.zip" ||
+                __rwDecodedLowerPath.startsWith("/downloads/product_and_ai_economist_operating_kit/");
+            const __rwScopeOk =
+                __rwDlScope === "all" ||
+                (__rwDlScope === "ai_starter" && (!__rwIsAiAsset || __rwIsAiStarterAllowed)) ||
+                (__rwDlScope === "kit79" && !__rwIsAiAsset) ||
+                (__rwDlScope === "kit29" && __rwIsKit29Asset);
+            if (!__rwScopeOk) {
+                return new Response(
+                    "Download requires a verified purchase link. Check your receipt email or visit https://www.richardewing.io/toolkit",
+                    {
+                        status: 403,
+                        headers: {
+                            "Content-Type": "text/plain; charset=utf-8",
+                            "Cache-Control": "private, no-store",
+                            "Cloudflare-CDN-Cache-Control": "no-store",
+                            "CDN-Cache-Control": "no-store",
+                            "X-Robots-Tag": "noindex, nofollow",
+                            "X-RW-Download-Shield": "BLOCKED-403"
+                        }
+                    }
+                );
+            }
+            const __rwCleanDlUrl = new URL(__rwUrl.toString());
+            __rwCleanDlUrl.pathname = __rwNormDlPath;
+            __rwCleanDlUrl.search = "";
+            const __rwAssetRes = await env.ASSETS.fetch(new Request(__rwCleanDlUrl.toString(), request));
+            const __rwDlHeaders = new Headers(__rwAssetRes.headers);
+            __rwDlHeaders.set("Cache-Control", "private, no-store");
+            __rwDlHeaders.set("Cloudflare-CDN-Cache-Control", "no-store");
+            __rwDlHeaders.set("CDN-Cache-Control", "no-store");
+            __rwDlHeaders.set("X-Robots-Tag", "noindex, nofollow");
+            __rwDlHeaders.set("X-RW-Download-Shield", \`VERIFIED-\${__rwAssetRes.status}\`);
+            return new Response(__rwAssetRes.body, { status: __rwAssetRes.status, headers: __rwDlHeaders });
+        }
         if (__rwLowerPath === "/api/buy" || __rwLowerPath.startsWith("/api/buy/")) {
             const __rwPurpose = (request.headers.get("purpose") || "").toLowerCase();
             const __rwSecPurpose = __rwSecPurposeEarly;
@@ -344,6 +498,19 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 request.headers.has("Next-Router-Segment-Prefetch");
             const __rwBuyBotRe = /(curl|python|go-http-client|axios|node-fetch|wget|scrapy|httpclient|undici|headlesschrome|phantomjs|playwright|puppeteer|googlebot|googleother|google-extended|google-cloudvertexbot|google-notebooklm|adsbot-google|mediapartners-google|bingbot|adidxbot|applebot|duckduckbot|duckassistbot|yandexbot|bravebot|slurp|oai-searchbot|chatgpt-user|gptbot|claude-searchbot|claude-user|claudebot|anthropic-ai|perplexitybot|perplexity-user|amzn-searchbot|amzn-user|amazonbot|youbot|exasearchbot|meta-externalagent|meta-webindexer|facebookexternalhit|facebookbot|facebot|linkedinbot|twitterbot|slackbot|discordbot|whatsapp|telegrambot|pinterestbot|bytespider|tiktokspider|ccbot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|awariobot|barkrowler|dataforseobot|blexbot|serpstatbot|sogou|baiduspider|deepseekbot|grokbot|cohere-ai|diffbot|ai2bot|timpibot|omgili)/i;
             if (__rwBuyPrefetch || __rwBuyBotRe.test(__rwUa)) {
+                if (__rwMethodUpper === "POST") {
+                    return new Response(JSON.stringify({ ok: false, error: "Automated checkout requests are blocked." }), {
+                        status: 403,
+                        headers: {
+                            "Content-Type": "application/json; charset=utf-8",
+                            "X-Robots-Tag": "noindex, nofollow",
+                            "Cache-Control": "private, no-store",
+                            "Cloudflare-CDN-Cache-Control": "no-store",
+                            "CDN-Cache-Control": "no-store",
+                            "X-RW-Buy-Shield": "POST-DENIED-403"
+                        }
+                    });
+                }
                 return new Response(
                     '<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>Checkout</title></head><body></body></html>',
                     {
@@ -359,7 +526,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                     }
                 );
             }
-            const __rwBuyMethod = request.method.toUpperCase();
+            const __rwBuyMethod = __rwMethodUpper;
             if ((__rwBuyMethod === "GET" || __rwBuyMethod === "HEAD") && (__rwLowerPath === "/api/buy" || __rwLowerPath === "/api/buy/")) {
                 return new Response(null, {
                     status: 307,
@@ -379,7 +546,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 __rwBuyCookie.includes("__session") ||
                 __rwBuyCookie.includes("__clerk") ||
                 __rwHasNonZeroUat;
-            if ((__rwBuyMethod === "GET" || __rwBuyMethod === "HEAD") && !__rwBuyHasClerk) {
+            if ((__rwBuyMethod === "GET" || __rwBuyMethod === "HEAD" || __rwBuyMethod === "POST") && !__rwBuyHasClerk) {
                 const __rwIsEnterprise = __rwLowerPath.startsWith("/api/buy/enterprise/");
                 const __rwPrefixLen = __rwIsEnterprise ? "/api/buy/enterprise/".length : "/api/buy/".length;
                 const __rwTail = __rwPath.slice(__rwPrefixLen).replace(/\\/+$/, "");
@@ -389,17 +556,70 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         ? EDGE_PRODUCTS[__rwRawProductId]
                         : null;
                 const __rwPaymentLink = __rwProd ? __rwProd.paymentLink : "";
+                const __rwWantsJson = (request.headers.get("accept") || "").toLowerCase().includes("application/json");
+                let __rwPostCancelPath = "";
+                if (__rwBuyMethod === "POST") {
+                    const __rwOriginHdr = (request.headers.get("origin") || "").trim();
+                    let __rwOriginAllowed = false;
+                    try {
+                        const __rwOrigParsed = new URL(__rwOriginHdr);
+                        const __rwOrigHost = __rwOrigParsed.hostname.toLowerCase();
+                        if (__rwIsLocal || __rwIsWorkersPreview) {
+                            __rwOriginAllowed = __rwOrigParsed.origin.toLowerCase() === __rwUrl.origin.toLowerCase();
+                        } else {
+                            __rwOriginAllowed =
+                                __rwOrigParsed.protocol === "https:" &&
+                                (__rwOrigHost === "www.richardewing.io" || __rwOrigHost === "richardewing.io");
+                        }
+                    } catch {}
+                    let __rwHumanProof = "";
+                    const __rwCt = (request.headers.get("content-type") || "").toLowerCase();
+                    if (__rwCt.includes("application/json")) {
+                        const __rwBody = await request.json().catch(() => null);
+                        __rwHumanProof = (__rwBody && typeof __rwBody.humanProof === "string") ? __rwBody.humanProof.trim() : "";
+                        __rwPostCancelPath = (__rwBody && typeof __rwBody.cancelPath === "string") ? __rwBody.cancelPath.trim() : "";
+                    } else {
+                        const __rwFd = await request.formData().catch(() => null);
+                        __rwHumanProof = String((__rwFd && __rwFd.get("humanProof")) || "").trim();
+                        __rwPostCancelPath = String((__rwFd && __rwFd.get("cancelPath")) || "").trim();
+                    }
+                    if (!__rwOriginAllowed || !/^(?:kbd|p[1-9]\\d{0,4}|click_[1-9]\\d{0,6})$/.test(__rwHumanProof)) {
+                        return new Response(JSON.stringify({ ok: false, error: "Invalid checkout verification." }), {
+                            status: 403,
+                            headers: {
+                                "Content-Type": "application/json; charset=utf-8",
+                                "Cache-Control": "private, no-store",
+                                "Cloudflare-CDN-Cache-Control": "no-store",
+                                "CDN-Cache-Control": "no-store",
+                                "X-Robots-Tag": "noindex, nofollow",
+                                "X-RW-Buy-Shield": "POST-DENIED-403"
+                            }
+                        });
+                    }
+                }
                 if (!__rwProd || !__rwPaymentLink) {
+                    if (__rwBuyMethod === "POST" && __rwWantsJson) {
+                        return new Response(JSON.stringify({ ok: false, error: "Product not found." }), {
+                            status: 404,
+                            headers: {
+                                "Content-Type": "application/json; charset=utf-8",
+                                "Cache-Control": "private, no-store",
+                                "Cloudflare-CDN-Cache-Control": "no-store",
+                                "CDN-Cache-Control": "no-store",
+                                "X-RW-Buy-Shield": "MISSING-404"
+                            }
+                        });
+                    }
                     const __rwMissingDest = new URL(__rwIsEnterprise ? "/vault/curriculum/tracks" : "/checkout-pending", __rwCanonicalOrigin).toString();
                     return new Response(null, {
-                        status: 307,
+                        status: __rwBuyMethod === "POST" ? 303 : 307,
                         headers: {
                             "Location": __rwMissingDest,
                             "Cache-Control": "private, no-store",
                             "Cloudflare-CDN-Cache-Control": "no-store",
                             "CDN-Cache-Control": "no-store",
                             "X-Robots-Tag": "noindex, follow",
-                            "X-RW-Buy-Shield": "MISSING-307"
+                            "X-RW-Buy-Shield": __rwBuyMethod === "POST" ? "MISSING-303" : "MISSING-307"
                         }
                     });
                 }
@@ -452,7 +672,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                     }
                     return diff === 0;
                 };
-                const __rwIsValidGate = await __rwVerifyGate(__rwUrl.searchParams.get("gt"));
+                const __rwIsValidGate = __rwBuyMethod === "POST" ? true : await __rwVerifyGate(__rwUrl.searchParams.get("gt"));
                 if (!__rwIsValidGate) {
                     const __rwSafePath = (__rwIsEnterprise ? "/api/buy/enterprise/" : "/api/buy/") + encodeURIComponent(__rwRawProductId);
                     const __rwModuleQuery = __rwSafeModuleId ? \`&moduleId=\${encodeURIComponent(__rwSafeModuleId)}\` : "";
@@ -482,15 +702,28 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                     });
                 }
                 if (__rwPaymentLink.startsWith("/") && !__rwPaymentLink.startsWith("//")) {
+                    const __rwIntDest = new URL(__rwPaymentLink, __rwCanonicalOrigin).toString();
+                    if (__rwBuyMethod === "POST" && __rwWantsJson) {
+                        return new Response(JSON.stringify({ ok: true, url: __rwIntDest }), {
+                            status: 200,
+                            headers: {
+                                "Content-Type": "application/json; charset=utf-8",
+                                "Cache-Control": "private, no-store",
+                                "Cloudflare-CDN-Cache-Control": "no-store",
+                                "CDN-Cache-Control": "no-store",
+                                "X-RW-Buy-Shield": "INTERNAL-JSON-200"
+                            }
+                        });
+                    }
                     return new Response(null, {
-                        status: 307,
+                        status: __rwBuyMethod === "POST" ? 303 : 307,
                         headers: {
-                            "Location": new URL(__rwPaymentLink, __rwCanonicalOrigin).toString(),
+                            "Location": __rwIntDest,
                             "Cache-Control": "private, no-store",
                             "Cloudflare-CDN-Cache-Control": "no-store",
                             "CDN-Cache-Control": "no-store",
                             "X-Robots-Tag": "noindex, follow",
-                            "X-RW-Buy-Shield": "INTERNAL-307"
+                            "X-RW-Buy-Shield": __rwBuyMethod === "POST" ? "INTERNAL-303" : "INTERNAL-307"
                         }
                     });
                 }
@@ -522,8 +755,35 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                     __rwForm.set("allow_promotion_codes", "true");
                     __rwForm.set("expires_at", String(Math.floor(Date.now() / 1000) + 2100));
                     __rwForm.set("client_reference_id", __rwRef);
-                    __rwForm.set("success_url", \`\${__rwCanonicalOrigin}/vault?checkout=success&welcome=true&session_id={CHECKOUT_SESSION_ID}\`);
-                    __rwForm.set("cancel_url", \`\${__rwCanonicalOrigin}\${__rwIsEnterprise ? "/vault/curriculum/tracks" : "/pricing-sprints"}?checkout=cancelled\`);
+                    const __rwDirectToolkitSet = new Set([
+                        "premium_guide_29",
+                        "operating_kit_standard",
+                        "premium_guide_79",
+                        "operating_kit_complete",
+                        "premium_guide_99",
+                        "premium_guide_129",
+                        "premium_guide_149",
+                        "premium_bundle_ultimate"
+                    ]);
+                    const __rwIsDirectToolkit =
+                        !__rwIsEnterprise &&
+                        (__rwDirectToolkitSet.has(__rwRawProductId) ||
+                            __rwRawProductId.startsWith("guide_") ||
+                            __rwRawProductId.startsWith("skill_"));
+                    const __rwSuccessUrl = __rwIsDirectToolkit
+                        ? \`\${__rwCanonicalOrigin}/toolkit-success?checkout=success&product_id=\${encodeURIComponent(__rwRawProductId)}&session_id={CHECKOUT_SESSION_ID}\`
+                        : \`\${__rwCanonicalOrigin}/vault?checkout=success&welcome=true&session_id={CHECKOUT_SESSION_ID}\`;
+                    const __rwDefaultCancelPath = __rwIsEnterprise ? "/vault/curriculum/tracks" : "/pricing-sprints";
+                    const __rwSafeCancelPath =
+                        __rwPostCancelPath &&
+                        __rwPostCancelPath.startsWith("/") &&
+                        !__rwPostCancelPath.startsWith("//") &&
+                        __rwPostCancelPath.length <= 160 &&
+                        /^\\/[a-zA-Z0-9/_-]*$/.test(__rwPostCancelPath.split("#")[0].split("?")[0])
+                            ? __rwPostCancelPath.split("#")[0].split("?")[0]
+                            : __rwDefaultCancelPath;
+                    __rwForm.set("success_url", __rwSuccessUrl);
+                    __rwForm.set("cancel_url", \`\${__rwCanonicalOrigin}\${__rwSafeCancelPath}?checkout=cancelled\`);
                     __rwForm.set("line_items[0][quantity]", "1");
                     const __rwFixedPrice = __rwProd.mode === "subscription" && Object.prototype.hasOwnProperty.call(__rwFixedAdvisorPrices, __rwRawProductId)
                         ? __rwFixedAdvisorPrices[__rwRawProductId]
@@ -558,6 +818,22 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         });
                         const __rwStripeJson = await __rwStripeRes.json().catch(() => null);
                         if (__rwStripeRes.ok && __rwStripeJson && typeof __rwStripeJson.url === "string" && __rwStripeJson.url.startsWith("https://checkout.stripe.com/")) {
+                            if (__rwBuyMethod === "POST" && __rwWantsJson) {
+                                return new Response(
+                                    JSON.stringify({ ok: true, url: __rwStripeJson.url, sessionId: __rwStripeJson.id || "" }),
+                                    {
+                                        status: 200,
+                                        headers: {
+                                            "Content-Type": "application/json; charset=utf-8",
+                                            "Cache-Control": "private, no-store",
+                                            "Cloudflare-CDN-Cache-Control": "no-store",
+                                            "CDN-Cache-Control": "no-store",
+                                            "X-Robots-Tag": "noindex, follow",
+                                            "X-RW-Buy-Shield": "EDGE-POST-JSON-200"
+                                        }
+                                    }
+                                );
+                            }
                             return new Response(null, {
                                 status: 303,
                                 headers: {
@@ -566,7 +842,7 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                                     "Cloudflare-CDN-Cache-Control": "no-store",
                                     "CDN-Cache-Control": "no-store",
                                     "X-Robots-Tag": "noindex, follow",
-                                    "X-RW-Buy-Shield": "EDGE-SESSION-303"
+                                    "X-RW-Buy-Shield": __rwBuyMethod === "POST" ? "EDGE-POST-SESSION-303" : "EDGE-SESSION-303"
                                 }
                             });
                         }
@@ -575,16 +851,29 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                         console.error("[edge-buy] Stripe checkout session fetch error:", __rwStripeErr && __rwStripeErr.message ? __rwStripeErr.message : String(__rwStripeErr));
                     }
                 }
+                if (__rwBuyMethod === "POST" && __rwWantsJson) {
+                    return new Response(JSON.stringify({ ok: false, error: "Unable to create Stripe checkout session. Please try again." }), {
+                        status: 502,
+                        headers: {
+                            "Content-Type": "application/json; charset=utf-8",
+                            "Cache-Control": "private, no-store",
+                            "Cloudflare-CDN-Cache-Control": "no-store",
+                            "CDN-Cache-Control": "no-store",
+                            "X-Robots-Tag": "noindex, nofollow",
+                            "X-RW-Buy-Shield": "SESSION-ERR-502"
+                        }
+                    });
+                }
                 const __rwFallbackDest = new URL(__rwIsEnterprise ? "/vault/curriculum/tracks" : "/checkout-pending", __rwCanonicalOrigin).toString();
                 return new Response(null, {
-                    status: 307,
+                    status: __rwBuyMethod === "POST" ? 303 : 307,
                     headers: {
                         "Location": __rwFallbackDest,
                         "Cache-Control": "private, no-store",
                         "Cloudflare-CDN-Cache-Control": "no-store",
                         "CDN-Cache-Control": "no-store",
                         "X-Robots-Tag": "noindex, follow",
-                        "X-RW-Buy-Shield": "SESSION-ERR-307"
+                        "X-RW-Buy-Shield": __rwBuyMethod === "POST" ? "SESSION-ERR-303" : "SESSION-ERR-307"
                     }
                 });
             }

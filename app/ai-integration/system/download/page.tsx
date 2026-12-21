@@ -5,6 +5,8 @@ import { Download, CheckCircle, Lock, ArrowRight, Package } from 'lucide-react';
 import { currentUser } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
+import ToolkitPassActivator from '@/app/components/client/ToolkitPassActivator';
+import { mintDownloadToken } from '@/app/lib/download-token';
 
 export const metadata: Metadata = {
     title: 'Download AI Integration System Assets',
@@ -27,9 +29,16 @@ export default async function DownloadPage() {
     const hasStarter = unlockedItems.includes('ai_integration_starter') || unlockedItems.includes('ai_integration_complete') || unlockedAssets.includes('ai_integration_starter') || unlockedAssets.includes('ai_integration_complete');
     const hasComplete = unlockedItems.includes('ai_integration_complete') || unlockedAssets.includes('ai_integration_complete');
     const hasPurchase = hasStarter || hasComplete;
+    const dlToken = hasComplete
+        ? await mintDownloadToken('all', 30 * 86400)
+        : hasStarter
+            ? await mintDownloadToken('ai_starter', 30 * 86400)
+            : '';
+    const dlQuery = dlToken ? `?dl=${encodeURIComponent(dlToken)}` : '';
 
     return (
         <main className="min-h-screen bg-[#F5F0EB] pt-32 pb-24">
+            {dlToken && <ToolkitPassActivator dlToken={dlToken} />}
             <div className="max-w-3xl mx-auto px-6">
 
                 {/* Header */}
@@ -66,7 +75,7 @@ export default async function DownloadPage() {
                             {/* Starter Download */}
                             <div className="mb-6">
                                 <a
-                                    href="/downloads/ai-integration-starter.zip"
+                                    href={`/downloads/ai-integration-starter.zip${dlQuery}`}
                                     download
                                     className="flex items-center justify-between p-4 bg-emerald-50 rounded-xl border border-emerald-200 hover:bg-emerald-100 transition-colors group"
                                 >
@@ -87,7 +96,7 @@ export default async function DownloadPage() {
                             {hasComplete ? (
                                 <div className="mb-6">
                                     <a
-                                        href="/downloads/ai-integration-complete.zip"
+                                        href={`/downloads/ai-integration-complete.zip${dlQuery}`}
                                         download
                                         className="flex items-center justify-between p-4 bg-violet-50 rounded-xl border border-violet-200 hover:bg-violet-100 transition-colors group"
                                     >

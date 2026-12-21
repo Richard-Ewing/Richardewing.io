@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Calculator, Calendar } from 'lucide-react';
 import CheckoutButton from '@/components/client/CheckoutButton';
+import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 import { PRODUCTS } from '@/lib/products';
 
 interface ArticleUpsellProps {
@@ -108,17 +109,23 @@ export default function ArticleUpsell({ productId, headline, description }: Arti
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3 pt-2">
-                            <Link
-                                href="/toolkit"
+                            <BuyRedirectButton
+                                href="/api/buy/premium_guide_29?source=article_upsell_29"
                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-950 text-white font-bold hover:bg-zinc-800 transition-colors text-xs uppercase tracking-wider shadow-sm"
                             >
-                                Get $29 Operating Kit <ArrowRight className="w-3.5 h-3.5" />
+                                Instant ZIP: $29 Operating Kit <ArrowRight className="w-3.5 h-3.5" />
+                            </BuyRedirectButton>
+                            <Link
+                                href="/toolkit"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-colors text-xs uppercase tracking-wider shadow-xs"
+                            >
+                                Preview 5 Files
                             </Link>
                             <Link
                                 href="/services#gut_check"
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-colors text-xs uppercase tracking-wider shadow-xs"
+                                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-colors text-xs uppercase tracking-wider shadow-xs"
                             >
-                                1-on-1 P&amp;L Teardown ($450)
+                                1-on-1 Teardown ($450)
                             </Link>
                         </div>
 

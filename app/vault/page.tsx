@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import BuyRedirectButton from '@/app/components/client/BuyRedirectButton';
 import VaultPurchaseClaimer from '@/app/components/client/VaultPurchaseClaimer';
+import ToolkitPassActivator from '@/app/components/client/ToolkitPassActivator';
+import { mintDownloadToken, resolveClerkUserDownloadScope } from '@/app/lib/download-token';
 import { BookOpen, ShieldCheck, ChevronRight, Lock, Download, Zap, Database, TrendingUp, Presentation, Clock, Activity } from 'lucide-react';
 import { supabaseAdmin } from '@/lib/supabase';
 import VaultProgressFlywheel from '@/components/VaultProgressFlywheel';
@@ -69,6 +71,10 @@ export default async function VaultPage({
         welcomeParam === 'true' ||
         checkoutParam === 'success' ||
         (!hasPremium && unlockedItems.length === 0);
+    const vaultScope = resolveClerkUserDownloadScope(
+        user.publicMetadata as Record<string, unknown>
+    );
+    const vaultDlToken = vaultScope ? await mintDownloadToken(vaultScope, 30 * 86400) : '';
 
     // Parallel fetch required data
     const [
@@ -131,6 +137,7 @@ export default async function VaultPage({
 
     return (
         <main className="min-h-screen pt-32 pb-24 px-6">
+            {vaultDlToken && <ToolkitPassActivator dlToken={vaultDlToken} />}
             {shouldAttemptPurchaseClaim && (
                 <VaultPurchaseClaimer
                     sessionId={safeSessionId}

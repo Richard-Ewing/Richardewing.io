@@ -1,4 +1,8 @@
 import type { Product } from '@/lib/products';
+import {
+    isDirectToolkitFulfillmentProduct,
+    sanitizeCancelPath,
+} from '@/app/lib/download-token';
 
 export const AI_ADVISOR_STRIPE_PRICES: Record<string, string> = {
     ai_advisor_monthly: 'price_1Tb4CF5swlCTzLiTNiK2Tsoh',
@@ -15,6 +19,7 @@ export interface CreateEphemeralCheckoutParams {
     moduleId?: string;
     isEnterprise?: boolean;
     canonicalOrigin: string;
+    cancelPath?: string;
     customerEmail?: string | null;
 }
 
@@ -46,12 +51,17 @@ export async function createEphemeralStripeCheckoutSession(
         moduleId,
         isEnterprise = false,
         canonicalOrigin,
+        cancelPath: rawCancelPath,
         customerEmail,
     } = params;
 
     const cleanOrigin = canonicalOrigin.replace(/\/+$/, '');
-    const successUrl = `${cleanOrigin}/vault?checkout=success&welcome=true&session_id={CHECKOUT_SESSION_ID}`;
-    const cancelPath = isEnterprise ? '/vault/curriculum/tracks' : '/pricing-sprints';
+    const isToolkitProduct = !isEnterprise && isDirectToolkitFulfillmentProduct(productId);
+    const successUrl = isToolkitProduct
+        ? `${cleanOrigin}/toolkit-success?checkout=success&product_id=${encodeURIComponent(productId)}&session_id={CHECKOUT_SESSION_ID}`
+        : `${cleanOrigin}/vault?checkout=success&welcome=true&session_id={CHECKOUT_SESSION_ID}`;
+    const defaultCancelPath = isEnterprise ? '/vault/curriculum/tracks' : '/pricing-sprints';
+    const cancelPath = sanitizeCancelPath(rawCancelPath, defaultCancelPath);
     const cancelUrl = `${cleanOrigin}${cancelPath}?checkout=cancelled`;
     const expiresAt = Math.floor(Date.now() / 1000) + 2100; // 35 minutes (>= 30m Stripe minimum)
 
