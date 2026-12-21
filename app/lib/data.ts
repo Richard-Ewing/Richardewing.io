@@ -1718,7 +1718,7 @@ export const frameworks = [
         relatedArticles: [
             { title: 'Dual-Chamber Sovereign AI Governance: From Board Room Titans to Operational War Rooms', publication: 'LinkedIn', date: 'Oct 2026', url: 'https://www.linkedin.com/pulse/dual-chamber-sovereign-governance-richard-ewing/' }
         ],
-        relatedTool: { name: 'Enterprise SOW & Governance Generator', url: '/war-room' }
+        relatedTool: { name: 'Enterprise SOW & Governance Generator', url: '/tools/board-room' }
     },
     {
         slug: 'ai-architecture-decision-records',

@@ -79,7 +79,6 @@ export default function ChoosingAIDevelopmentPlatforms() {
 
                 <div className="mt-16 pt-12 border-t border-zinc-300">
                     <div className="bg-zinc-950 rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden">
-                        <div className="absolute inset-0 bg-[url('/assets/images/noise.png')] opacity-10 mix-blend-overlay pointer-events-none" />
                         <div className="relative z-10">
                             <h3 className="text-2xl sm:text-3xl font-grotesk font-bold mb-4">Is your orchestration layer destroying your margins?</h3>
                             <p className="text-zinc-400 max-w-2xl mx-auto mb-8 font-medium">

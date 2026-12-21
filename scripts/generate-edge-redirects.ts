@@ -11,6 +11,7 @@ import { getAllModuleSlugs } from '../app/lib/curriculum-data';
 import { FAILURES, SKILLS } from '../lib/content/skills';
 import { exogramDocs } from '../app/lib/exogram-docs';
 import { getAllSpokeRoutes } from '../app/lib/spoke-data';
+import { challenges } from '../app/challenges/data';
 
 const rootDir = path.resolve(__dirname, '..');
 
@@ -48,6 +49,7 @@ const articleSlugsSet = new Set(articles.map((a) => a.slug).filter((s) => !ARTIC
 const failureSlugsSet = new Set(FAILURES.map((f) => f.slug));
 const skillSlugsSet = new Set(SKILLS.map((s) => s.slug));
 const exogramDocSlugsSet = new Set(exogramDocs.map((d) => d.slug));
+const challengeSlugsSet = new Set(challenges.map((c) => c.slug));
 const curriculumModuleSlugsSet = new Set(getAllModuleSlugs());
 const executiveFinancialsSpokesSet = new Set(
   getAllSpokeRoutes()
@@ -119,6 +121,10 @@ const TIER_A_COMPARE_SLUGS = new Set([
 
 function isValid200Route(routeWithOptionalHash: string): boolean {
   const clean = routeWithOptionalHash.split('#')[0];
+  if (clean.startsWith('/assets/')) {
+    const pubPath = path.join(rootDir, 'public', clean.slice(1));
+    return fs.existsSync(pubPath) && fs.statSync(pubPath).isFile();
+  }
   if (staticAppRoutes.has(clean)) return true;
   if (clean.startsWith('/glossary/pillars/')) return pillarSlugsSet.has(clean.replace('/glossary/pillars/', ''));
   if (clean.startsWith('/glossary/')) return keepGlossarySet.has(clean.replace('/glossary/', ''));
@@ -130,6 +136,7 @@ function isValid200Route(routeWithOptionalHash: string): boolean {
   if (clean.startsWith('/failures/')) return failureSlugsSet.has(clean.replace('/failures/', ''));
   if (clean.startsWith('/skills/')) return skillSlugsSet.has(clean.replace('/skills/', ''));
   if (clean.startsWith('/exogram/docs/')) return exogramDocSlugsSet.has(clean.replace('/exogram/docs/', ''));
+  if (clean.startsWith('/challenges/')) return challengeSlugsSet.has(clean.replace('/challenges/', ''));
   if (clean.startsWith('/compare/')) return TIER_A_COMPARE_SLUGS.has(clean.replace('/compare/', ''));
   if (clean.startsWith('/vault/curriculum/tracks/')) {
     return curriculumModuleSlugsSet.has(clean.replace('/vault/curriculum/tracks/', ''));
@@ -259,7 +266,28 @@ const exactRedirects: Record<string, string> = {
   '/tools/RagChunkingVisualizer': '/tools/rag-chunking-visualizer',
 
   // Concept Aliases
+  '/images/richard-ewing-headshot.jpg': '/assets/images/richard-ewing-headshot.jpg',
   '/research/concepts': '/concepts',
+  '/research/pdi': '/glossary/product-debt-index',
+  '/research/ev-se': '/tools/ev-se',
+  '/research/aper': '/tools/aper',
+  '/research/liability-gradient': '/glossary/ai-liability-gradient',
+  '/research/retry-inflation': '/failures/retry-inflation',
+  '/research/eaap': '/exogram/docs/eaap-specification',
+  '/research/margin-engineering': '/glossary/margin-engineering',
+  '/research/margin-collapse': '/challenges/ai-margin-collapse',
+  '/research/complexity-tax': '/articles/frameworks/feature-bloat-calculus',
+  '/research/evergreen-ratio': '/articles/frameworks/innovation-tax',
+  '/research/four-tiers': '/vault/curriculum/tracks/leadership-autonomy-escalation',
+  '/research/double-diamond': '/vault/curriculum/tracks/leadership-double-diamond',
+  '/research/ai-finops': '/glossary/pillars/cloud-infrastructure-finops',
+  '/research/ai-unit-economics': '/ai-unit-economics',
+  '/research/ai-economist': '/ai-economist',
+  '/war-room': '/tools/board-room',
+  '/decisions': '/decisions/choosing-enterprise-ai-infrastructure',
+  '/challenges/agent-sprawl': '/challenges/ai-operational-chaos',
+  '/compare/agentic-engineering': '/runtime-architecture',
+  '/case-studies/unauthorized-crm-retention-discount': '/case-studies/runtime-incidents',
   '/concepts/rented-intelligence-vs-owned-capital': '/glossary/ai-capital-allocation-ratio',
   '/concepts/engineering-bottleneck-illusion': '/glossary/engineering-bottleneck-illusion',
   '/concepts/ai-cogs': '/glossary/ai-cogs',
@@ -401,6 +429,32 @@ const retiredProgrammaticArticles: Record<string, string> = {
   '/articles/enterprise-guide-scaling-continuous-discovery': '/concepts/product-discovery',
   '/articles/continuous-discovery-roi-models-cfo': '/concepts/product-discovery',
   '/articles/overcoming-implementation-friction-continuous-discovery': '/concepts/product-discovery',
+  '/articles/architecting-security-gates': '/runtime-architecture',
+  '/articles/cio-salesforce-sap-workflow-agents': '/concepts/mcp-governance',
+  '/articles/builtin-ai-security-gates': '/runtime-architecture',
+  '/articles/builtin-ai-security-breach': '/articles/anatomy-of-ai-agent-breach',
+  '/articles/prevent-memory-loss-ai': '/blog/how-to-prevent-context-loss-in-ai-applications',
+  '/articles/linkedin-context-window-clutter': '/failures/context-window-overflow',
+  '/articles/beehiiv-prevent-context-loss': '/blog/how-to-prevent-context-loss-in-ai-applications',
+  '/articles/linkedin-bigger-memory-window-confused-worker-inbox': '/blog/giving-ai-bigger-memory-window-confused-worker-inbox',
+  '/articles/economics-autonomous-agents': '/articles/frameworks/return-on-ai-investment',
+  '/articles/cio-claude-api-bill': '/blog/your-claude-api-bill-is-destroying-your-margins',
+  '/articles/beehiiv-how-to-reduce-llm-api-token-costs-in-production': '/blog/how-to-reduce-llm-api-token-costs-in-production',
+  '/articles/builtin-make-ai-profitable': '/ai-unit-economics',
+  '/articles/beehiiv-negative-carry-code-crisis': '/blog/negative-carry-code-crisis',
+  '/articles/builtin-vibe-coding-era': '/articles/frameworks/vibe-coding-debt',
+  '/articles/cio-copilot-bottleneck': '/compare/why-ai-pr-review-time-is-exploding',
+  '/articles/cio-model-collapse': '/concepts/model-collapse',
+  '/articles/beehiiv-runtime-governance-architecture': '/runtime-architecture',
+  '/articles/cost-of-agentic-tools': '/ai-unit-economics',
+  '/articles/beyond-the-monolith': '/architecture/deterministic-control-layer',
+  '/articles/mutation-of-shadow-ai': '/articles/frameworks/shadow-agents',
+  '/articles/builtin-agentic-ai-analysis': '/concepts/agentic-roi',
+  '/articles/beehiiv-shadow-ai-agent-discovery': '/blog/the-rise-of-shadow-agents-why-your-next-data-breach-will-be-automated',
+  '/articles/unreliability-tax': '/articles/frameworks/cost-of-predictivity',
+  '/articles/linkedin-cost-of-hallucinations-in-production': '/tools/hallucination-tax',
+  '/articles/beehiiv-ai-unit-economics-burn-rate': '/ai-unit-economics',
+  '/articles/end-of-public-web': '/blog/ai-economics-how-intelligent-systems-make-and-lose-money',
 };
 Object.assign(exactRedirects, retiredProgrammaticArticles);
 

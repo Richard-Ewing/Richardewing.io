@@ -13,7 +13,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Product Officer (CPO)', 'Director of Finance', 'Director of Engineering', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The PDI Framework', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/pdi' }
+      { step: 1, title: 'The PDI Framework', publisher: 'Internal Research', type: 'Executive Essay', url: '/glossary/product-debt-index' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Initial framework', publisher: 'Internal Research', date: 'August 2026', summary: 'Initial formulation of the Product Debt Index in proprietary research.' }
@@ -138,7 +138,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
           phase: 'ORIGIN',
           headline: 'PDI Formulation & Financial Metric Specification',
           summary: 'Formulated the Product Debt Index diagnostic model connecting code entropy with explicit carrying costs.',
-          linkedArtifactUrl: '/research/pdi'
+          linkedArtifactUrl: '/glossary/product-debt-index'
         },
         {
           date: 'August 2026',
@@ -188,7 +188,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Executive Officer (CEO)', 'Chief Financial Officer (CFO)', 'Chief Technology Officer (CTO)', 'VP of Operations', 'Director of Finance'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'EV-SE Modeling', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/ev-se' }
+      { step: 1, title: 'EV-SE Modeling', publisher: 'Internal Research', type: 'Executive Essay', url: '/tools/ev-se' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Framework Design', publisher: 'Internal Research', date: 'August 2026', summary: 'Formalization of the EV-SE framework to connect engineering with enterprise valuation.' }
@@ -400,7 +400,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Executive Officer (CEO)', 'VP of Operations', 'Chief Financial Officer (CFO)', 'Director of Engineering', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Beyond Velocity: Introduction to APER', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/aper' }
+      { step: 1, title: 'Beyond Velocity: Introduction to APER', publisher: 'Internal Research', type: 'Executive Essay', url: '/tools/aper' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Metric Design', publisher: 'Internal Research', date: 'August 2026', summary: 'Introduced as an alternative to story points for executive reporting.' }
@@ -610,7 +610,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Risk Officer (CRO)', 'Chief Legal Officer (CLO)', 'Chief Executive Officer (CEO)', 'Customer Support Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The AI Liability Gradient', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/liability-gradient' }
+      { step: 1, title: 'The AI Liability Gradient', publisher: 'Internal Research', type: 'Executive Essay', url: '/glossary/ai-liability-gradient' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Framework Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Codified the gradient to address rapid enterprise adoption of autonomous agents.' }
@@ -709,7 +709,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Cloud FinOps Manager', 'Director of Engineering', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Economics of Retry Inflation', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/retry-inflation' }
+      { step: 1, title: 'The Economics of Retry Inflation', publisher: 'Internal Research', type: 'Executive Essay', url: '/failures/retry-inflation' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Pattern Discovery', publisher: 'Internal Research', date: 'August 2026', summary: 'Identified as a primary driver of unpredictable AI cloud spend.' }
@@ -810,7 +810,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Information Security Officer (CISO)', 'Chief Technology Officer (CTO)', 'Director of Governance & Risk', 'Quality Engineering (QE) Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'EAAP Specification', publisher: 'Internal Research', type: 'Protocol Specification', url: '/research/eaap' }
+      { step: 1, title: 'EAAP Specification', publisher: 'Internal Research', type: 'Protocol Specification', url: '/exogram/docs/eaap-specification' }
     ],
     provenanceTimeline: [
       { stage: 'Protocol Specification', label: 'Exogram Core RFC', publisher: 'Internal Research', date: 'August 2026', summary: 'Drafted as the core governance protocol for the Exogram platform.' }
@@ -909,7 +909,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Technology Officer (CTO)', 'VP of Operations', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Margin Engineering in AI', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/margin-engineering' }
+      { step: 1, title: 'Margin Engineering in AI', publisher: 'Internal Research', type: 'Executive Essay', url: '/glossary/margin-engineering' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Discipline Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Introduced to align architectural practices with the new realities of AI unit economics.' }
@@ -1005,7 +1005,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Product Officer (CPO)', 'Director of Finance', 'Product Operations Manager', 'Customer Support Manager'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Defining the Collapse Point', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/margin-collapse' }
+      { step: 1, title: 'Defining the Collapse Point', publisher: 'Internal Research', type: 'Executive Essay', url: '/challenges/ai-margin-collapse' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Threshold Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Defined the mathematical threshold for AI feature unprofitability.' }
@@ -1101,7 +1101,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Product Officer (CPO)', 'Director of Engineering', 'Product Operations Manager', 'Quality Engineering (QE) Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Mathematics of Bloat', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/complexity-tax' }
+      { step: 1, title: 'The Mathematics of Bloat', publisher: 'Internal Research', type: 'Executive Essay', url: '/articles/frameworks/feature-bloat-calculus' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Feature Mathematics', publisher: 'Internal Research', date: 'August 2026', summary: 'Formalized the mathematical relationship between feature count and maintenance burden.' }
@@ -1197,7 +1197,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Executive Officer (CEO)', 'Director of Finance', 'Product Operations Manager', 'Customer Support Manager'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Evergreen Ratio', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/evergreen-ratio' }
+      { step: 1, title: 'The Evergreen Ratio', publisher: 'Internal Research', type: 'Executive Essay', url: '/articles/frameworks/innovation-tax' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Metric Formalization', publisher: 'Internal Research', date: 'August 2026', summary: 'Introduced as a board-level metric for monitoring AI transition risk.' }
@@ -1293,7 +1293,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Operating Officer (COO)', 'VP of Operations', 'Director of Engineering', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'The Four Tiers', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/four-tiers' }
+      { step: 1, title: 'The Four Tiers', publisher: 'Internal Research', type: 'Executive Essay', url: '/vault/curriculum/tracks/leadership-autonomy-escalation' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Framework Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Formalized the autonomy framework to standardize promotion criteria.' }
@@ -1395,7 +1395,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
       { step: 1, title: 'Why Static Resumes Are Dead: The Shift to Career Operating Systems', publisher: 'LinkedIn', type: 'Executive Essay', url: 'https://www.linkedin.com/pulse/why-static-resumes-dead-shift-career-operating-systems-richard-ewing-iui1c' },
-      { step: 2, title: 'The Double Diamond', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/double-diamond' }
+      { step: 2, title: 'The Double Diamond', publisher: 'Internal Research', type: 'Executive Essay', url: '/vault/curriculum/tracks/leadership-double-diamond' }
     ],
     provenanceTimeline: [
       { stage: 'LinkedIn Essay', label: 'Why Static Resumes Are Dead', publisher: 'LinkedIn', date: 'August 20, 2026', url: 'https://www.linkedin.com/pulse/why-static-resumes-dead-shift-career-operating-systems-richard-ewing-iui1c', summary: 'Outlined the death of flat resume PDFs and the rise of dynamic Career Operating Systems that map verifiable talent trajectories across the double diamond.' },
@@ -1519,7 +1519,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Cloud FinOps Manager', 'Chief Financial Officer (CFO)', 'Director of Finance', 'Product Operations Manager', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Feature-Level FinOps', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/ai-finops' }
+      { step: 1, title: 'Feature-Level FinOps', publisher: 'Internal Research', type: 'Executive Essay', url: '/glossary/pillars/cloud-infrastructure-finops' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Discipline Evolution', publisher: 'Internal Research', date: 'August 2026', summary: 'Established as the necessary evolution of FinOps for generative AI applications.' }
@@ -1619,7 +1619,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Financial Officer (CFO)', 'Chief Product Officer (CPO)', 'Cloud FinOps Manager', 'Director of Finance', 'Engineering Manager (EM)'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Introduction to AI Unit Economics', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/ai-unit-economics' }
+      { step: 1, title: 'Introduction to AI Unit Economics', publisher: 'Internal Research', type: 'Executive Essay', url: '/ai-unit-economics' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Domain Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Formalized as a required discipline for evaluating AI startup viability.' }
@@ -1715,7 +1715,7 @@ export const TIER6_CONCEPTS: ConceptNode[] = [
     whoShouldCare: ['Chief Technology Officer (CTO)', 'Chief Financial Officer (CFO)', 'Chief Product Officer (CPO)', 'VP of Operations', 'Cloud FinOps Manager'],
     firstIntroduced: 'August 2026',
     canonicalReadingOrder: [
-      { step: 1, title: 'Rise of the AI Economist', publisher: 'Internal Research', type: 'Executive Essay', url: '/research/ai-economist' }
+      { step: 1, title: 'Rise of the AI Economist', publisher: 'Internal Research', type: 'Executive Essay', url: '/ai-economist' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Persona Definition', publisher: 'Internal Research', date: 'August 2026', summary: 'Defined the archetype as the required evolution of engineering leadership in the AI era.' }

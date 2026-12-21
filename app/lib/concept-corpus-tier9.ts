@@ -352,7 +352,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     positionStatement: 'Enterprise AI governance must decouple strategic boundary setting from tactical release clearance through a dual-chamber sovereign operational hierarchy.',
     executableTool: {
       name: 'Enterprise SOW & Governance Generator',
-      url: '/war-room',
+      url: '/tools/board-room',
       description: 'Autonomous governance generator enforcing Titans strategic invariants and General Staff operational clearances.',
       type: 'Decision Tree'
     },
@@ -408,7 +408,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     canonicalReadingOrder: [
       { step: 1, title: 'Dual-Chamber Sovereign AI Governance', publisher: 'LinkedIn', type: 'Framework', url: 'https://www.linkedin.com' },
       { step: 2, title: 'Board AI Governance Scorecard', publisher: 'Richard Ewing Diagnostic', type: 'Tool', url: '/tools/board-risk-scorecard' },
-      { step: 3, title: 'The Executive War Room', publisher: 'Platform Portal', type: 'Operational', url: '/war-room' }
+      { step: 3, title: 'The Executive War Room', publisher: 'Platform Portal', type: 'Operational', url: '/tools/board-room' }
     ],
     provenanceTimeline: [
       { stage: 'Observation', label: 'Governance Committee Paralysis', publisher: 'Enterprise Consulting', date: 'August 2026', summary: 'Documented mid-market enterprise teams waiting 8 weeks for AI steering committee approvals.' },
@@ -416,7 +416,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       { stage: 'Tier-1 Article', label: 'From Board Room Titans to Operational War Rooms', publisher: 'LinkedIn', date: 'October 2026', summary: 'Published executive thesis on dual-chamber enterprise AI governance.' }
     ],
     evidenceLedger: [
-      { id: 'ev-dcg-1', title: 'Dual-Chamber Sovereign AI Governance', url: '/war-room', publisher: 'LinkedIn', type: 'Framework', strength: 5, role: 'Origin', date: 'October 2026' }
+      { id: 'ev-dcg-1', title: 'Dual-Chamber Sovereign AI Governance', url: '/tools/board-room', publisher: 'LinkedIn', type: 'Framework', strength: 5, role: 'Origin', date: 'October 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'board-level-ai-governance', relationship: 'extends' },
@@ -670,7 +670,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     positionStatement: 'Autonomous coding without automated Architecture Decision Records creates unmaintainable software; every structural refactor must derive a 5-heading ADR with explicit trade-off scoring.',
     executableTool: {
       name: 'Chris Nevin ADR Protocol & Index',
-      url: '/decisions',
+      url: '/decisions/choosing-enterprise-ai-infrastructure',
       description: 'Autonomous protocol for generating 5-heading Architecture Decision Records and maintaining the system master ledger.',
       type: 'Audit Scorecard'
     },
@@ -725,7 +725,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
     },
     canonicalReadingOrder: [
       { step: 1, title: 'AI-Generated Architecture Decision Records', publisher: 'Built In', type: 'Architecture', url: 'https://builtin.com' },
-      { step: 2, title: 'ADR Master Directory', publisher: 'Richard Ewing Docs', type: 'Ledger', url: '/decisions' },
+      { step: 2, title: 'ADR Master Directory', publisher: 'Richard Ewing Docs', type: 'Ledger', url: '/decisions/choosing-enterprise-ai-infrastructure' },
       { step: 3, title: 'Spec-Driven Development Guide', publisher: 'Richard Ewing Frameworks', type: 'Guide', url: '/framework' }
     ],
     provenanceTimeline: [
@@ -734,7 +734,7 @@ export const TIER9_CONCEPTS: ConceptNode[] = [
       { stage: 'Tier-1 Article', label: 'Preventing Agentic Monorepo Drift', publisher: 'Built In', date: 'October 2026', summary: 'Published enterprise engineering standard for AI-generated ADRs.' }
     ],
     evidenceLedger: [
-      { id: 'ev-adr-1', title: 'AI-Generated Architecture Decision Records', url: '/decisions', publisher: 'Built In', type: 'Framework', strength: 5, role: 'Origin', date: 'October 2026' }
+      { id: 'ev-adr-1', title: 'AI-Generated Architecture Decision Records', url: '/decisions/choosing-enterprise-ai-infrastructure', publisher: 'Built In', type: 'Framework', strength: 5, role: 'Origin', date: 'October 2026' }
     ],
     relatedConceptSlugs: [
       { slug: 'supervisory-review-queue', relationship: 'supports' },

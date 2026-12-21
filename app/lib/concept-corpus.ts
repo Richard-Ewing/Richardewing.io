@@ -850,7 +850,7 @@ export const CANONICAL_CONCEPTS: ConceptNode[] = [
     },
     reverseCitations: [
       { targetType: 'Glossary Term', title: 'Shadow Delegation', url: '/glossary/pillars/governance-architecture#shadow-delegation', relationship: 'implements' },
-      { targetType: 'Case Study', title: 'CRM Retention Agent Bypasses Corporate Signing Matrix', url: '/case-studies/unauthorized-crm-retention-discount', relationship: 'audits' },
+      { targetType: 'Case Study', title: 'CRM Retention Agent Bypasses Corporate Signing Matrix', url: '/case-studies/runtime-incidents', relationship: 'audits' },
       { targetType: 'Framework Module', title: 'The 3-Tier Automated Delegation Boundary Framework', url: '/doctrine', relationship: 'governs' }
     ],
     telemetry: {
