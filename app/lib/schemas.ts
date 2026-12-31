@@ -10,7 +10,6 @@ export const personSchema = {
     "sameAs": [
         "https://www.linkedin.com/in/richard-ewing-mba",
         "https://github.com/Richard-Ewing",
-        "https://github.com/richardewing",
         "https://x.com/richardewing",
         "https://www.cio.com/author/richard-ewing/",
         "https://builtin.com/authors/richard-ewing",
