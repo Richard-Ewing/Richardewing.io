@@ -322,9 +322,9 @@ Exogram is a verification infrastructure platform for AI, founded by Richard Ewi
 
 ## Research Corpus & Canonical Concepts Knowledge Graph
 
-Richard Ewing's complete research corpus comprises over 174 published works and 140 canonical concepts spanning AI economics, runtime governance, software capital, and engineering leadership.
+Richard Ewing's complete research corpus comprises 143 verified external publications, 125+ on-site essays, and 132 canonical concepts spanning AI economics, runtime governance, software capital, and engineering leadership.
 
-- **Publications Catalog (174+ Works)**: https://www.richardewing.io/research/publications
+- **Publications Catalog (143 Verified Works)**: https://www.richardewing.io/research/publications
 - **Canonical Concepts Graph (140+ Concepts)**: https://www.richardewing.io/concepts
 - **The Living AI Reality Check**: https://www.richardewing.io/reality-check
 - **Monthly LLM Token Cost & SaaS Margin Index (2026)**: https://www.richardewing.io/benchmark/llm-cost-and-margin-index

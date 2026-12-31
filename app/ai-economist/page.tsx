@@ -119,7 +119,7 @@ export default function AIEconomistPage() {
             href="/research"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#162e26] text-white font-medium hover:bg-[#29473b] transition-all text-sm shadow-sm"
           >
-            Explore Research Corpus (174+) ↗
+            Explore Research Corpus (143) ↗
           </Link>
           <Link
             href="/ai-economist-book"
@@ -135,7 +135,7 @@ export default function AIEconomistPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <MetricPanel
             label="Published Research Works"
-            value="174+"
+            value="143"
             trend="Peer-Reviewed"
             trendDirection="neutral"
             subtext="Across CIO.com, Built In, Mind the Product, and HackerNoon."
@@ -237,7 +237,7 @@ export default function AIEconomistPage() {
             <div className="p-4 rounded-xl bg-white border border-[#24332b]/10">
               <span className="font-mono text-xs text-[#b77a35] font-bold">STEP 01</span>
               <h4 className="font-serif text-base font-bold text-[#162e26] mt-1 mb-1">Research</h4>
-              <p className="text-xs text-[#66716a]">174+ published articles and field case studies.</p>
+              <p className="text-xs text-[#66716a]">143 verified external articles and 125+ on-site teardowns.</p>
             </div>
             <div className="p-4 rounded-xl bg-white border border-[#24332b]/10">
               <span className="font-mono text-xs text-[#b77a35] font-bold">STEP 02</span>
@@ -278,7 +278,7 @@ export default function AIEconomistPage() {
             href="/research/publications"
             className="text-xs font-mono font-semibold text-[#162e26] hover:text-[#b77a35] inline-flex items-center gap-1"
           >
-            View Complete Index (174+) →
+            View Complete Index (143) →
           </Link>
         </div>
 

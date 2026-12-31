@@ -169,7 +169,7 @@ export default function CurriculumTracksPage() {
                                         Empirical industry investigations &amp; live failure telemetry across CIO.com and Built In.
                                     </p>
                                 </div>
-                                <div className="mt-3 text-[10px] font-mono font-bold text-[var(--forest)]">&rarr; 174+ Works</div>
+                                <div className="mt-3 text-[10px] font-mono font-bold text-[var(--forest)]">&rarr; 143 Verified Works</div>
                             </div>
 
                             <div className="p-5 rounded-2xl bg-[var(--paper2)] border border-[var(--line)] flex flex-col justify-between">

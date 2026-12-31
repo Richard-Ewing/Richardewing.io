@@ -454,7 +454,7 @@ export default function PortfolioPage() {
       {/* 05. PUBLICATION BAND - Selected Resume & LinkedIn Articles */}
       <section className="publication-band">
         <div>
-          <p className="eyebrow">Selected publications · 174+ works</p>
+          <p className="eyebrow">Selected publications · 143 verified works</p>
           <h2>Published in CIO.com, Built In, Mind the Product, and HackerNoon.</h2>
           <p>
             Writing on AI unit economics, agent governance, R&amp;D capital allocation, and
@@ -462,7 +462,7 @@ export default function PortfolioPage() {
           </p>
           <div className="actions">
             <Link className="button button-dark" href="/research/publications">
-              Browse all 174+ works ↗
+              Browse all 143 works ↗
             </Link>
             <Link className="button button-outline" href="/ai-economist-book">
               The Pragmatic AI Builder ↗

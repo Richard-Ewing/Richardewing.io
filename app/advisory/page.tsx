@@ -573,7 +573,7 @@ export default function AdvisoryPage() {
       <section className="publication-band">
         <div>
           <p className="eyebrow">Published perspective</p>
-          <h2>174+ essays on AI economics, product ops, and governance.</h2>
+          <h2>143 verified press works on AI economics, product ops, and governance.</h2>
           <p>
             Including Built In Editors&apos; Picks and CIO.com columns read by CEOs, CFOs,
             CTOs, and VPs of Product before they book an engagement.

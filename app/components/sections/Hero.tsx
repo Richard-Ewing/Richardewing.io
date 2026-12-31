@@ -102,7 +102,7 @@ const Hero = () => {
                             </div>
                             <div className="text-xs text-zinc-600 font-medium text-left">
                                 <p className="font-bold text-zinc-900">Richard Ewing  -  Founder of Exogram.ai &amp; CareerWin.ai · CS + Finance MBA</p>
-                                <p>11,141+ LinkedIn Followers · 174+ Published Works · 778+ AI Citations</p>
+                                <p>11,141+ LinkedIn Followers · 143 Verified Press Works · 778+ AI Citations</p>
                             </div>
                         </div>
                     </div>

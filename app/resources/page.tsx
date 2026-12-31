@@ -29,7 +29,7 @@ const resourceSections = [
         title: 'Research & Publications',
         description: 'Peer-reviewed articles, canonical concepts, and empirical field studies.',
         items: [
-            { name: 'Publications Catalog (174+ Works)', description: 'Full catalog across CIO.com, Built In, Beehiiv, and LinkedIn', href: '/research/publications' },
+            { name: 'Publications Catalog (143 Works)', description: 'Full catalog across CIO.com, Built In, Beehiiv, and LinkedIn', href: '/research/publications' },
             { name: 'Canonical Concepts (140+ Frameworks)', description: 'The intellectual operating system of Richard Ewing research', href: '/concepts' },
             { name: 'The Product Economist Manifesto', description: 'Core operating principles behind capital-disciplined AI engineering', href: '/manifesto' },
             { name: 'AI Failure Modes Database', description: 'Catalog of 15 enterprise AI failure signatures and remediation protocols', href: '/failures' },

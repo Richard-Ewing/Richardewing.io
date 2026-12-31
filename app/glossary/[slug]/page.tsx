@@ -384,7 +384,7 @@ export default async function GlossaryTermPage({ params }: Props) {
             sameAs: [
                 'https://www.linkedin.com/in/richard-ewing-mba',
                 'https://github.com/Richard-Ewing',
-                'https://www.cio.com/author/richard-ewing/',
+                'https://www.cio.com/profile/richard-ewing/',
                 'https://builtin.com/authors/richard-ewing',
                 'https://hackernoon.com/u/richardewing',
                 'https://www.mindtheproduct.com/profile/richard-ewing',

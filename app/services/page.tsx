@@ -96,7 +96,7 @@ const paths = [
         name: 'Sponsored Benchmark Research & Custom Buyer Calculator',
         price: '$2,500+',
         period: 'editorial study',
-        description: 'Co-branded industry benchmark study or interactive buyer ROI calculator distributed across 174+ publications and executive channels.',
+        description: 'Co-branded industry benchmark study or interactive buyer ROI calculator distributed across 143 verified press works and executive channels.',
         actionLabel: 'Inquire About Research ↗',
         actionHref: '/contact#subject=Sponsored+Research',
         external: false,

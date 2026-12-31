@@ -95,7 +95,7 @@ interface Publication {
 }
 
 const publications: Publication[] = [
-  { name: "CIO.com", tag: "Enterprise IT Leadership", url: "https://www.cio.com/author/richard-ewing/", LogoComponent: CioLogo },
+  { name: "CIO.com", tag: "Enterprise IT Leadership", url: "https://www.cio.com/profile/richard-ewing/", LogoComponent: CioLogo },
   { name: "Built In", tag: "Tech Industry Insights", url: "https://builtin.com/authors/richard-ewing", LogoComponent: BuiltInLogo },
   { name: "HackerNoon", tag: "Software Architecture", url: "https://hackernoon.com/u/richardewing1", LogoComponent: HackerNoonLogo },
   { name: "Mind the Product", tag: "Product Strategy", url: "https://www.mindtheproduct.com/profile/richard-ewing", LogoComponent: MindTheProductLogo },

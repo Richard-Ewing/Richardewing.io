@@ -178,7 +178,7 @@ const SITE_MAP_GROUPS = [
     category: 'Research Library, Hubs & Benchmarks',
     links: [
       { label: 'Research Library', href: '/research' },
-      { label: 'Published Works (174+)', href: '/research/publications' },
+      { label: 'Published Works (143)', href: '/research/publications' },
       { label: 'The AI Economist Blog (127+ Essays)', href: '/blog' },
       { label: 'The AI Economist Newsletter', href: '/newsletter' },
       { label: 'Canonical Concepts Hub', href: '/concepts' },

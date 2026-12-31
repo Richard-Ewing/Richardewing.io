@@ -4,14 +4,14 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Start Here: AI Economics & Advisory',
   description:
-    'Follow this executive roadmap to audit AI unit margins, run free R&D diagnostics, inspect 174+ published works, and book direct advisory.',
+    'Follow this executive roadmap to audit AI unit margins, run free R&D diagnostics, inspect 143 verified press works, and book direct advisory.',
   alternates: {
     canonical: 'https://www.richardewing.io/start-here',
   },
   openGraph: {
     title: 'Start Here: AI Economics & Advisory | Richard Ewing',
     description:
-      'Follow this executive roadmap to audit AI unit margins, run free R&D diagnostics, inspect 174+ published works, and book direct advisory.',
+      'Follow this executive roadmap to audit AI unit margins, run free R&D diagnostics, inspect 143 verified press works, and book direct advisory.',
     url: 'https://www.richardewing.io/start-here',
     type: 'website',
   },
@@ -32,8 +32,8 @@ const guideSteps = [
     step: 'STEP 02',
     title: 'Inspect the Published Research',
     tag: 'PEER-REVIEWED CORPUS',
-    desc: 'Browse 174+ verified publications across CIO.com, Built In, Mind the Product, and HackerNoon. Examine empirical analyses of Section 174, zombie code, and token margin compression.',
-    primaryActionText: 'Browse 174+ Publications ↗',
+    desc: 'Browse 143 verified external publications across CIO.com, Built In, Mind the Product, HackerNoon, and Beehiiv alongside 125+ on-site essays.',
+    primaryActionText: 'Browse 143 Publications ↗',
     primaryActionHref: '/research/publications',
     secondaryText: 'Read Canonical Concepts',
     secondaryHref: '/concepts',

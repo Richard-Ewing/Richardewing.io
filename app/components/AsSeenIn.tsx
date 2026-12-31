@@ -4,7 +4,7 @@ const publications = [
     {
         name: 'CIO.com',
         logo: '/logos/cio-logo.svg',
-        url: 'https://www.cio.com/author/richard-ewing/',
+        url: 'https://www.cio.com/profile/richard-ewing/',
         relationship: 'Expert Contributor',
         width: 60,
         height: 20

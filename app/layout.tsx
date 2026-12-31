@@ -159,18 +159,19 @@ export default function RootLayout({
             sameAs: [
               'https://www.linkedin.com/in/richard-ewing-mba',
               'https://github.com/Richard-Ewing',
-              'https://www.cio.com/author/richard-ewing/',
+              'https://www.cio.com/profile/richard-ewing/',
               'https://builtin.com/authors/richard-ewing',
+              'https://www.youtube.com/@RichardEwingAI',
               'https://hackernoon.com/u/richardewing1',
               'https://www.mindtheproduct.com/author/richard-ewing/',
-              'https://www.mindtheproduct.com/profile/richard-ewing',
               'https://theaieconomist.beehiiv.com/',
               'https://medium.com/@richardewing',
               'https://substack.com/@richardewing',
               'https://www.amazon.com/author/richardewing',
               'https://aws.amazon.com/startups/showcase/startup-details/3340d267-ae86-4467-8775-4f0e60a3edc5',
               'https://www.linkedin.com/company/exogram-ai/',
-              'https://exogram.ai'
+              'https://exogram.ai',
+              'https://careerwin.ai'
             ],
           }) }}
         />

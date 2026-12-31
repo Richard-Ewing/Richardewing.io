@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { StarlingField } from '@/components/starling-field';
+import { VERIFIED_PUBLICATION_COUNT } from '@/app/lib/research-corpus';
 
 export const metadata: Metadata = {
   title: {
@@ -54,10 +55,16 @@ export default function Home() {
         image: 'https://www.richardewing.io/assets/images/richard-ewing-headshot.jpg',
         sameAs: [
           'https://www.linkedin.com/in/richard-ewing-mba',
-          'https://github.com/richardewing',
+          'https://github.com/Richard-Ewing',
           'https://x.com/richardewing',
-          'https://www.cio.com/author/richard-ewing/',
+          'https://www.cio.com/profile/richard-ewing/',
           'https://builtin.com/authors/richard-ewing',
+          'https://www.youtube.com/@RichardEwingAI',
+          'https://exogram.ai',
+          'https://careerwin.ai',
+          'https://theaieconomist.beehiiv.com',
+          'https://www.mindtheproduct.com/author/richard-ewing/',
+          'https://hackernoon.com/u/richardewing1',
         ],
       },
       {
@@ -114,8 +121,8 @@ export default function Home() {
                 <small>product leadership</small>
               </span>
               <span>
-                174+
-                <small>published works</small>
+                {VERIFIED_PUBLICATION_COUNT}
+                <small>verified press works</small>
               </span>
               <span>
                 11K+

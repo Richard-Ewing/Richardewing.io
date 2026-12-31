@@ -80,7 +80,7 @@ export default function ResearchConceptsIndexPage() {
               Run the Reality Check ↗
             </Link>
             <Link className="button button-outline" href="/research/publications">
-              Browse 174+ Publications ↗
+              Browse 143 Publications ↗
             </Link>
           </div>
         </div>

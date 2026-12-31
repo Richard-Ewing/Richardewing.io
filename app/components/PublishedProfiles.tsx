@@ -3,7 +3,7 @@ const profiles = [
         publication: 'CIO.com',
         role: 'Expert Contributor',
         description: 'Monthly columnist for enterprise technology network.',
-        url: 'https://www.cio.com/author/richard-ewing/',
+        url: 'https://www.cio.com/profile/richard-ewing/',
         logo: '/logos/cio-logo.svg',
         width: 60,
         articleCount: 12,
