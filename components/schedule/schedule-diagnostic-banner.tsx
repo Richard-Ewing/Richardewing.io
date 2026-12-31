@@ -11,6 +11,61 @@ interface DiagnosticSourceConfig {
 }
 
 const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
+  'articles-hub': {
+    title: 'Canonical Frameworks & Executive Research Working Session',
+    badgeLabel: 'Research Reader Session',
+    description: 'Select a working session below. Bring your AI roadmap, unit margin numbers, or agent architecture so we turn these frameworks into a concrete 30-day plan.',
+  },
+  'recap-built-in': {
+    title: 'Built In Architecture & Agent Governance Review',
+    badgeLabel: 'Built In Reader Session',
+    description: 'Select a working session below. Bring your AI agent stack, database boundaries, or engineering hiring loop so we can apply these Built In frameworks directly to your team.',
+  },
+  'recap-cio-com': {
+    title: 'CIO.com Cloud Bill & R&D Capital Review',
+    badgeLabel: 'CIO.com Reader Session',
+    description: 'Select a working session below. Bring your AI cloud invoices, feature margins, or QBR deck so we can isolate unit-cost leaks and build a 30-day recovery plan.',
+  },
+  'recap-hackernoon': {
+    title: 'Product Financial Scorecard & PMF Review',
+    badgeLabel: 'Product Economics Session',
+    description: 'Select a working session below. Bring your product roadmap and unit margin numbers so we can build a CFO-ready financial scorecard.',
+  },
+  'article-upsell-450': {
+    title: '60-Minute 1-on-1 AI P&L & Roadmap Teardown ($450)',
+    badgeLabel: 'Live Executive Teardown',
+    description: 'Select a 60-minute teardown slot below. Bring your cloud bills, AI feature pricing, and backlog priorities to isolate margin leaks in one session.',
+  },
+  'compare-ev-se-vs-jellyfish': {
+    title: 'Enterprise Value Per Engineer vs. Activity Dashboards',
+    badgeLabel: 'Board Engineering ROI Review',
+    description: 'Select a working session below. Bring your current engineering metrics and payroll allocation so we can tie developer output directly to enterprise value.',
+  },
+  'return-on-ai-investment': {
+    title: 'Return on AI Investment (ROAI) Stress-Test',
+    badgeLabel: 'Pilot Margin & Payback Audit',
+    description: 'Select a working session below. Bring your active AI pilot budgets and adoption telemetry so Finance and Product agree on what earns a renewal.',
+  },
+  'industry-agritech': {
+    title: 'AgriTech AI Economics & Field Infrastructure Audit',
+    badgeLabel: 'AgriTech Unit Margin Review',
+    description: 'Select a working session below. Bring your sensor data, inference bills, and SaaS pricing tiers so we protect margins across seasonal usage spikes.',
+  },
+  'industry-cleantech': {
+    title: 'CleanTech & Energy AI Margin & Governance Audit',
+    badgeLabel: 'CleanTech R&D Capital Review',
+    description: 'Select a working session below. Bring your grid modeling, forecasting cloud spend, and enterprise contract terms so AI scale expands profit.',
+  },
+  'audited-award-winning-ai-project-cloud-bill': {
+    title: 'Post-Pilot AI Cloud Bill & Exception Queue Audit',
+    badgeLabel: 'Unit Cost & Margin Review',
+    description: 'Select a 60-minute teardown below. Bring one live AI workflow invoice and its exception handling hours so we verify true cost per completed task.',
+  },
+  'is-anything-standing-between-your-ai-agent-and-your-database': {
+    title: '3-Gate AI Agent Database Boundary Audit',
+    badgeLabel: 'Deterministic Execution Review',
+    description: 'Select a working session below. Bring your agent tool schemas and database credentials so we replace prompt guardrails with deterministic gates.',
+  },
   'ai-workplace-leadership': {
     title: 'AI Workplace & Leadership Floor Review',
     badgeLabel: 'Workslop, Spans & Trust Reset',
@@ -659,6 +714,8 @@ export function ScheduleDiagnosticBanner() {
 
   const config =
     SOURCE_CONFIGS[source] ||
+    (source.startsWith('blog-') ? SOURCE_CONFIGS[source.slice(5)] : undefined) ||
+    (source.startsWith('article-') ? SOURCE_CONFIGS[source.slice(8)] : undefined) ||
     (source.startsWith('glossary-pillar-')
       ? SOURCE_CONFIGS['glossary-pillar']
       : source.startsWith('glossary-')
@@ -671,9 +728,11 @@ export function ScheduleDiagnosticBanner() {
               ? SOURCE_CONFIGS['industry-audit']
               : source.startsWith('recap-')
                 ? SOURCE_CONFIGS['recap-audit']
-                : source.startsWith('blog-')
+                : source.startsWith('article-')
                   ? SOURCE_CONFIGS['blog']
-                  : undefined) || {
+                  : source.startsWith('blog-')
+                    ? SOURCE_CONFIGS['blog']
+                    : undefined) || {
       title: 'Reviewing Your Diagnostic Scorecard',
       badgeLabel: 'Annual Operational Drag',
       description: 'Select a 30-Minute Triage or Executive Advisory session below. Bring your data and estimates to isolate your primary capital leak.',

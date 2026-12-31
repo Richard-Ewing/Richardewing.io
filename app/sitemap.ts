@@ -3,7 +3,6 @@ import { exogramDocs } from '@/lib/exogram-docs';
 import { glossaryTerms } from './glossary/terms';
 import { PILLARS, KEEP_TERMS } from './glossary/pillarsMapping';
 import { frameworks, articles } from '@/lib/data';
-import { getLiveModuleSlugs } from '@/app/lib/curriculum-data';
 import { getSortedArticles } from '@/app/lib/blog-data';
 import { CAREER_PATHS } from '@/app/lib/career-paths';
 import { CANONICAL_CONCEPTS } from '@/app/lib/concept-corpus';
@@ -95,6 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Truthful, deterministic release/update dates so Google trusts <lastmod> instead of ignoring uniform build timestamps.
     const DATES = {
+        dec31Flywheel: new Date('2026-12-31T00:00:00Z'),
         dec06Wave6: new Date('2026-12-06T00:00:00Z'),
         dec05Tuned: new Date('2026-12-05T00:00:00Z'),
         wave5Golden: new Date('2026-11-29T00:00:00Z'),
@@ -321,24 +321,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     CANONICAL_CONCEPTS.forEach(concept => add(`${baseUrl}/concepts/${concept.slug}`, 'weekly', 0.95, DATES.concepts));
 
     // === ARTICLE RECAPS ===
-    add(`${baseUrl}/articles/recap/cio-com`, 'monthly', 0.7, DATES.evergreenStatic);
-    add(`${baseUrl}/articles/recap/built-in`, 'monthly', 0.7, DATES.evergreenStatic);
-    add(`${baseUrl}/articles/recap/hackernoon`, 'monthly', 0.7, DATES.evergreenStatic);
+    add(`${baseUrl}/articles/recap/cio-com`, 'weekly', 0.85, DATES.dec31Flywheel);
+    add(`${baseUrl}/articles/recap/built-in`, 'weekly', 0.85, DATES.dec31Flywheel);
+    add(`${baseUrl}/articles/recap/hackernoon`, 'monthly', 0.8, DATES.dec31Flywheel);
 
-    // === VAULT CURRICULUM & MODULES ===
-    const DEPRECATED_TRACK_CATEGORIES = new Set([
-        'b2b-saas-economics', 'fintech-economics', 'logistics-ecommerce', 'healthtech-economics',
-        'traditional-pm', 'breaking-into-tech', 'junior-to-senior', 'erp-enterprise-integration',
-        'outsourcing-economics', 'corporate-it-cost-centers', 'mainframe-legacy-systems',
-        'career-mobility-technical-economics', 'classic-qa-quality', 'monolith-classic-database',
-        'executive-alignment-governance', 'fullstack-career', 'system-design', 'devops-economics',
-        'security-economics', 'data-economics', 'engineering-leadership', 'fractional-engineering',
-        'ai-agent-economics', 'synthetic-data', 'enterprise-architecture', 'agile-economics'
-    ]);
-    add(`${baseUrl}/vault/curriculum/tracks`, 'monthly', 0.8, DATES.vaultCurriculum);
-    getLiveModuleSlugs()
-        .filter(slug => !DEPRECATED_TRACK_CATEGORIES.has(slug.split('/')[0]))
-        .forEach(slug => add(`${baseUrl}/vault/curriculum/tracks/${slug}`, 'monthly', 0.8, DATES.vaultCurriculum));
+    // === VAULT CURRICULUM HUB ===
+    // Individual gated lesson URLs use robots noindex,follow to preserve crawl budget (ADR-0034).
+    // Keep public curriculum hubs (/vault/curriculum/tracks and /vault/blueprints) indexed in sitemap.xml.
+    add(`${baseUrl}/vault/curriculum/tracks`, 'weekly', 0.9, DATES.vaultCurriculum);
 
     // === CAREER PATHWAYS ===
     add(`${baseUrl}/careers`, 'monthly', 0.85, DATES.careers);

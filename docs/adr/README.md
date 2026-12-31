@@ -78,6 +78,7 @@ Negative/Considerations:
 | [ADR-0031](ADR-0031-guest-stripe-entitlement-claim-and-hmac-guest-attribution.md) | Guest Stripe Entitlement Claim-on-Login and HMAC Guest Attribution | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-19 |
 | [ADR-0032](ADR-0032-ephemeral-hmac-stripe-checkout-sessions.md) | Ephemeral HMAC-Gated Stripe Checkout Sessions and Public Payment Link Retirement | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-20 |
 | [ADR-0033](ADR-0033-zero-friction-digital-fulfillment-and-signed-downloads.md) | Zero-Friction Digital Fulfillment, 1-Click POST Checkout, and Signed Edge Downloads | Accepted | @richardewing, Code Architect, Security Auditor, QA Auditor | 2026-12-20 |
+| [ADR-0034](ADR-0034-verified-publication-corpus-ecosystem-flywheel-and-vault-crawl-containment.md) | Verified Publication Corpus, Ecosystem Flywheel Router, and Vault Crawl Containment | Accepted | @richardewing, Code Architect, SEO Architect, Lived Experience Writer, QA Auditor | 2026-12-31 |
 
 
 

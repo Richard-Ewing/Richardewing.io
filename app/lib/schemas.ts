@@ -11,12 +11,13 @@ export const personSchema = {
         "https://www.linkedin.com/in/richard-ewing-mba",
         "https://github.com/Richard-Ewing",
         "https://x.com/richardewing",
-        "https://www.cio.com/author/richard-ewing/",
+        "https://www.cio.com/profile/richard-ewing/",
         "https://builtin.com/authors/richard-ewing",
+        "https://www.youtube.com/@RichardEwingAI",
         "https://exogram.ai",
         "https://careerwin.ai",
         "https://theaieconomist.beehiiv.com",
-        "https://www.mindtheproduct.com/profile/richard-ewing",
+        "https://www.mindtheproduct.com/author/richard-ewing/",
         "https://medium.com/@richardewing",
         "https://hackernoon.com/u/richardewing1",
         "https://substack.com/@richardewing",
@@ -25,6 +26,18 @@ export const personSchema = {
         "https://www.linkedin.com/company/exogram-ai/"
     ],
     "workExamples": [
+        {
+            "@type": "Article",
+            "headline": "I Audited an Award-Winning AI Project. The Case Study Left Out the Cloud Bill",
+            "url": "https://www.cio.com/article/4232005/i-audited-an-award-winning-ai-project-the-case-study-left-out-the-cloud-bill.html",
+            "publisher": { "@type": "Organization", "name": "CIO.com" }
+        },
+        {
+            "@type": "Article",
+            "headline": "Is Anything Standing Between Your AI Agent and Your Database?",
+            "url": "https://builtin.com/articles/ai-agent-security-gates",
+            "publisher": { "@type": "Organization", "name": "Built In" }
+        },
         {
             "@type": "Article",
             "headline": "The Hidden Inflation of AI: Why Model Collapse Is a Business Risk",

@@ -163,13 +163,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <strong className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--forest,#29473b)]">Executive Briefings</strong>
               <Link href="/for-cfos" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">CFO Governance Briefing</Link>
               <Link href="/for-ctos" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">CTO Governance Briefing</Link>
+              <Link href="/for-coos" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">COO Operations Briefing</Link>
+              <Link href="/for-general-counsels" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">General Counsel Risk Briefing</Link>
+              <Link href="/for-boards" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">Board &amp; Investor Oversight</Link>
+              <Link href="/ai-workplace-leadership" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">AI Workplace &amp; Leadership</Link>
+              <Link href="/workshops" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">Executive Workshops</Link>
             </div>
             <div className="flex flex-col gap-1.5">
-              <strong className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--forest,#29473b)]">Platform Intelligence</strong>
+              <strong className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--forest,#29473b)]">Platform &amp; Media</strong>
               <Link href="/compare/ai-guardrails-platforms" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">AI Guardrails Comparison</Link>
               <Link href="/doctrine" prefetch={false} className="hover:text-[var(--forest,#29473b)] transition-colors">Architectural Doctrine</Link>
-              <a href="https://careerwin.ai" target="_blank" rel="noopener" className="hover:text-[var(--forest,#29473b)] transition-colors">CareerWin.ai Platform ↗</a>
               <a href="https://exogram.ai" target="_blank" rel="noopener" className="hover:text-[var(--forest,#29473b)] transition-colors">Exogram.ai Platform ↗</a>
+              <a href="https://careerwin.ai" target="_blank" rel="noopener" className="hover:text-[var(--forest,#29473b)] transition-colors">CareerWin.ai Platform ↗</a>
+              <a href="https://www.youtube.com/@RichardEwingAI" target="_blank" rel="noopener" className="hover:text-[var(--forest,#29473b)] transition-colors">YouTube @RichardEwingAI ↗</a>
             </div>
           </div>
         </div>

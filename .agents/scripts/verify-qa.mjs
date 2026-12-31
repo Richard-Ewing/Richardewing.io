@@ -240,6 +240,36 @@ if (fs.existsSync(corpusPath)) {
       errorCount++;
     }
   });
+
+  // 5B. Publication Corpus Hygiene Gate (Zero Duplicate URLs/IDs, Zero Misattributed Internal URLs, Zero Expired Pendo Links)
+  const idSeen = new Set();
+  for (const m of corpusContent.matchAll(/"?id"?:\s*['"]([^'"]+)['"]/g)) {
+    if (idSeen.has(m[1])) {
+      console.error(`[CORPUS HYGIENE ERROR] Duplicate article id '${m[1]}' found in research-corpus.ts!`);
+      errorCount++;
+    }
+    idSeen.add(m[1]);
+  }
+  const urlSeen = new Set();
+  for (const m of corpusContent.matchAll(/"?url"?:\s*['"]([^'"]+)['"]/g)) {
+    const rawUrl = m[1];
+    const normUrl = rawUrl.replace(/\/$/, '').toLowerCase();
+    if (normUrl.includes('richardewing.io')) {
+      console.error(`[CORPUS HYGIENE ERROR] Internal site URL '${rawUrl}' must not be listed as an external publication in research-corpus.ts!`);
+      errorCount++;
+    }
+    if (normUrl.includes('go.pendo.io/index.php/email/')) {
+      console.error(`[CORPUS HYGIENE ERROR] Ephemeral email webview URL '${rawUrl}' is prohibited in research-corpus.ts!`);
+      errorCount++;
+    }
+    if (normUrl !== 'https://www.linkedin.com/in/richard-ewing-mba') {
+      if (urlSeen.has(normUrl)) {
+        console.error(`[CORPUS HYGIENE ERROR] Duplicate external publication URL '${rawUrl}' found in research-corpus.ts!`);
+        errorCount++;
+      }
+      urlSeen.add(normUrl);
+    }
+  }
 }
 
 // 6. Concept Relationship Invariant Gate (relatedConceptSlugs)

@@ -8,6 +8,9 @@ import ArticleUpsell from '../../components/ArticleUpsell';
 import ProgrammaticAnswersRelated from '@/components/ProgrammaticAnswersRelated';
 import SoftwarePhaseTransitionVisual from '@/app/components/visualizations/SoftwarePhaseTransitionVisual';
 import { GooglePreferredBadge } from '@/app/components/GooglePreferredBadge';
+import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
+import CiteThisPage from '@/components/seo/CiteThisPage';
+import EcosystemNextStep from '@/components/EcosystemNextStep';
 
 import { clampSeoTitle, formatSeoDescription, resolveProseGatedCanonical } from '@/app/lib/seo-metadata';
 import { ARTICLE_SLUG_REDIRECTS } from '@/app/lib/article-redirects';
@@ -190,18 +193,18 @@ export default async function ArticlePage({ params }: Props) {
                         You can read the full text in its original format or inspect the local archival copy.
                     </p>
                     <div className="flex flex-wrap gap-4">
-                        {article.legacyUrl && (
+                        {(article.externalUrl || article.legacyUrl) && (
                             <a
-                                href={article.legacyUrl}
+                                href={article.externalUrl || article.legacyUrl}
                                 className="button button-gold"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Read Archival Copy ↗
+                                Read Original on {article.source} ↗
                             </a>
                         )}
-                        <Link href="/briefings" className="button button-outline">
-                            View All Briefings
+                        <Link href="/research/publications" className="button button-outline">
+                            All Verified Publications
                         </Link>
                     </div>
                 </div>
@@ -217,6 +220,26 @@ export default async function ArticlePage({ params }: Props) {
                     </div>
                 )}
             </div>
+
+            {/* Topic-Matched Ecosystem Flywheel Bridge */}
+            <EcosystemNextStep
+                topic={`${article.slug} ${article.title}`}
+                category={article.category}
+                sourceSlug={`article-${article.slug}`}
+            />
+
+            {/* In-Page Conversion Ladder */}
+            <div className="my-10">
+                <ScorecardCheckoutDrawer source={`article-${article.slug}`} />
+            </div>
+
+            {/* AEO Citation Block */}
+            <CiteThisPage
+                title={article.title}
+                author="Richard Ewing"
+                date={article.date}
+                url={article.externalUrl || `https://www.richardewing.io/articles/${article.slug}`}
+            />
 
             {/* Google Preferred Source AEO Callout */}
             <div className="my-10">

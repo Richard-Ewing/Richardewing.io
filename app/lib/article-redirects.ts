@@ -22,6 +22,8 @@ export const ARTICLE_SLUG_REDIRECTS: Record<string, string> = {
   'anthropic-academy-ai-courses-curated': '/resources/ai-courses',
 
   // Duplicate /articles/[slug] -> richer /blog/[slug] consolidations
+  'ai-agent-kill-switch': '/blog/why-your-ai-agent-needs-a-kill-switch',
+  'claude-api-bill-blowup-costs': '/blog/your-claude-api-bill-is-destroying-your-margins',
   'software-factory-running-24-7': '/blog/the-software-factory-is-running-24-7-and-nobody-wants-the-output',
   'how-to-reduce-llm-api-token-costs-in-production': '/blog/how-to-reduce-llm-api-token-costs-in-production',
   'meta-muse-code-comparison': '/blog/meta-muse-code-comparison',

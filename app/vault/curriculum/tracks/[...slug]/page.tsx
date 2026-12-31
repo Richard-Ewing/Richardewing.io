@@ -128,7 +128,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: baseTitle,
         description: metaDescription,
         robots: {
-            index: mod.status !== 'waitlist' && Array.isArray(mod.lessons) && mod.lessons.length > 0,
+            index: false,
             follow: true
         },
         alternates: { canonical: `https://www.richardewing.io/vault/curriculum/tracks/${slug.join('/')}` },

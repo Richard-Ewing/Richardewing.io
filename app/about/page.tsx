@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ContactForm } from '@/components/contact/contact-form';
 import { personSchema } from '@/app/lib/schemas';
+import { VERIFIED_PUBLICATION_COUNT } from '@/app/lib/research-corpus';
 
 export const metadata: Metadata = {
   title: {
@@ -121,7 +122,7 @@ export default function AboutPage() {
               PR review times doubled, and unit margins compressed.
             </p>
             <p>
-              I founded <a href="https://exogram.ai" target="_blank" rel="noopener" className="underline font-semibold text-[var(--forest)]">Exogram (exogram.ai)</a> for contextual AI memory and runtime governance, founded <a href="https://careerwin.ai" target="_blank" rel="noopener" className="underline font-semibold text-[var(--forest)]">CareerWin (careerwin.ai)</a> to replace AI resume fluff with verified career records, and authored the 174+ piece <strong>AI Economist</strong> research corpus to help CEOs, CFOs, CPOs, and VPs of Engineering turn speculative AI spend into compounding gross margin.
+              I founded <a href="https://exogram.ai" target="_blank" rel="noopener" className="underline font-semibold text-[var(--forest)]">Exogram (exogram.ai)</a> for contextual AI memory and runtime governance, founded <a href="https://careerwin.ai" target="_blank" rel="noopener" className="underline font-semibold text-[var(--forest)]">CareerWin (careerwin.ai)</a> to replace AI resume fluff with verified career records, host video teardowns on <a href="https://www.youtube.com/@RichardEwingAI" target="_blank" rel="noopener" className="underline font-semibold text-[var(--forest)]">YouTube (@RichardEwingAI)</a>, and authored {VERIFIED_PUBLICATION_COUNT} verified external publications across CIO.com, Built In, Mind the Product, HackerNoon, and Beehiiv alongside 125+ on-site essays.
             </p>
 
             <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -135,10 +136,10 @@ export default function AboutPage() {
               </div>
               <div className="p-4 bg-[#faf8f2] border border-[var(--line)] rounded-lg">
                 <div className="font-serif text-2xl font-bold text-[var(--forest)]">
-                  174+
+                  {VERIFIED_PUBLICATION_COUNT}
                 </div>
                 <div className="text-[11px] text-[var(--muted)] mt-1">
-                  Published Works
+                  Verified Press Works
                 </div>
               </div>
               <div className="p-4 bg-[#faf8f2] border border-[var(--line)] rounded-lg">
@@ -148,6 +149,20 @@ export default function AboutPage() {
                 <div className="text-[11px] text-[var(--muted)] mt-1">
                   Executive Readers
                 </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--line)]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--gold)] block mb-3">
+                Verified Channels &amp; Ventures
+              </span>
+              <div className="flex flex-wrap gap-3 text-xs font-mono font-bold text-[var(--forest)]">
+                <a href="https://www.cio.com/profile/richard-ewing/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">CIO.com (11) ↗</a>
+                <a href="https://builtin.com/authors/richard-ewing" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">Built In (17) ↗</a>
+                <a href="https://theaieconomist.beehiiv.com" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">Beehiiv (75) ↗</a>
+                <a href="https://www.youtube.com/@RichardEwingAI" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">YouTube @RichardEwingAI ↗</a>
+                <a href="https://exogram.ai" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">Exogram.ai ↗</a>
+                <a href="https://careerwin.ai" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-[#faf8f2] border border-[var(--line)] hover:border-[var(--forest)]">CareerWin.ai ↗</a>
               </div>
             </div>
           </div>

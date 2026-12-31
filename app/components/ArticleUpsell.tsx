@@ -122,7 +122,7 @@ export default function ArticleUpsell({ productId, headline, description }: Arti
                                 Preview 5 Files
                             </Link>
                             <Link
-                                href="/services#gut_check"
+                                href="/schedule?source=article-upsell-450"
                                 className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-950 font-bold hover:border-zinc-950 transition-colors text-xs uppercase tracking-wider shadow-xs"
                             >
                                 1-on-1 Teardown ($450)

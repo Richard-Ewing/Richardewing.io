@@ -82,9 +82,9 @@ export const articles: Article[] = [
     },
     {
         slug: "ai-agents-to-do-list",
-        title: "I Put AI Agents in Charge of My To-Do List. Here's What They Actually Took Off My Plate.",
+        title: "Testing AI Agents As Task Assistants",
         description: "Testing AI agents across administrative, research, and technical tasks revealed they do not eliminate workloads but shift human labor to supervisory oversight. The hidden air traffic control tax of working with autonomous agents.",
-        date: "September 2026",
+        date: "December 2026",
         readTime: "7 min read",
         source: "Built In",
         category: "Engineering Leadership",
@@ -881,12 +881,27 @@ export const articles: Article[] = [
     {
         slug: "salesforce-sap-workflow-agents",
         title: "Salesforce and SAP are putting AI agents inside your workflows. Who tells them no?",
-        description: "Enterprise SaaS vendors are embedding autonomous AI agents directly into transactional workflows with authority to issue refunds, alter contract terms, and spend corporate capital - creating a critical breakdown in corporate signing matrices and shadow delegation.",
+        description: "Enterprise SaaS vendors are embedding autonomous AI agents directly into transactional workflows with authority to issue refunds, alter contract terms, and spend corporate capital, exposing gaps in corporate signing matrices.",
         date: "August 2026",
-        readTime: "5 min read",
+        readTime: "6 min read",
         source: "CIO.com",
         category: "Governance",
-        externalUrl: "https://www.cio.com/article/4208746/salesforce-and-sap-are-putting-ai-agents-inside-your-workflows-who-tells-them-no.html"
+        externalUrl: "https://www.cio.com/article/4208746/salesforce-and-sap-are-putting-ai-agents-inside-your-workflows-who-tells-them-no.html",
+        content: `
+            <p>For twenty years, corporate signing authority lived in an unambiguous ledger. A Customer Support Manager could approve credits up to five hundred dollars. A VP of Sales needed CFO review to alter payment terms. An accounts payable clerk could not override a purchase order threshold without a second signature.</p>
+            <p>That control map is quietly breaking inside your existing enterprise software renewals. Salesforce, SAP, Oracle, and ServiceNow are embedding autonomous AI agents straight into core CRM, ERP, and billing workflows. Those agents read live customer accounts, negotiate credits, route procurement orders, and write directly to financial tables.</p>
+            <h2>Shadow Delegation Inside Approved SaaS Contracts</h2>
+            <p>Most CIOs and General Counsel teams treat embedded vendor agents as routine feature updates under an existing MSA. In practice, turning on an autonomous workflow agent creates shadow delegation: software inherits the API permissions of a senior operator without inheriting corporate financial accountability.</p>
+            <p>When an embedded agent applies an unapproved renewal discount or issues a ten-thousand-dollar retention credit at 2:00 AM, every uptime dashboard stays green. The database write succeeds. The customer receives an automated email confirmation. Nobody hears an alarm until Finance closes the quarter and finds margin erosion nobody signed off on.</p>
+            <h2>Three Deterministic Controls Before Flipping Any Vendor Agent Switch</h2>
+            <ul>
+                <li><strong>1. Separate Read Scope From Write Scope:</strong> Allow embedded agents to draft credits, renewal memos, or procurement comparisons first. Block live database mutations until dollar ceilings and role approvals are codified outside the prompt.</li>
+                <li><strong>2. Enforce External Policy Gateways:</strong> Do not trust vendor-managed prompt guardrails as financial controls. Place deterministic action allowlists and spend thresholds between the agent and core ERP or billing APIs, as implemented in <a href="/exogram">Exogram runtime governance</a>.</li>
+                <li><strong>3. Assign One Named Human Owner Per Agent:</strong> Every active vendor agent needs a single VP or Director who owns its error ledger, signs off on permission changes, and can trip a one-click kill switch when model behavior drifts after a vendor release.</li>
+            </ul>
+            <h2>Run Your 10-Minute Vendor Agent Exposure Check</h2>
+            <p>Pull your top five SaaS contracts renewing over the next two quarters and check which AI add-ons carry write access into billing, CRM discounts, or procurement tables. Score your current exposure using the <a href="/tools/mcp-security-auditor">MCP &amp; Agent Security Auditor</a> and the <a href="/tools/board-risk-scorecard">Board AI Governance Scorecard</a>, or read the full published column on <a href="https://www.cio.com/article/4208746/salesforce-and-sap-are-putting-ai-agents-inside-your-workflows-who-tells-them-no.html" target="_blank" rel="noopener noreferrer">CIO.com</a>.</p>
+        `
     },
     {
         slug: "growth-is-not-your-cost-problem-architecture-is",

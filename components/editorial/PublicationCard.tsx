@@ -11,6 +11,7 @@ export interface PublicationCardProps {
   domain?: string;
   readTime?: string;
   className?: string;
+  companionHref?: string;
   relatedConceptIds?: string[];
   relatedFrameworkSlugs?: string[];
   relatedToolIds?: string[];
@@ -69,6 +70,7 @@ export function PublicationCard({
   domain,
   readTime,
   className = '',
+  companionHref,
   relatedConceptIds = [],
   relatedFrameworkSlugs = [],
   relatedToolIds = [],
@@ -165,17 +167,29 @@ export function PublicationCard({
       </div>
 
       {/* Footer Action */}
-      <a
-        href={url}
-        target={isExternal ? '_blank' : undefined}
-        rel={isExternal ? 'noopener noreferrer' : undefined}
-        className="flex items-center justify-between pt-4 mt-4 border-t border-[var(--line,rgba(36,51,43,0.12))] text-xs font-semibold text-[var(--forest,#29473b)]"
-      >
-        <span>Read on {publisher}</span>
-        <span className="text-[var(--gold,#b77a35)] group-hover:translate-x-1 transition-transform">
-          ↗
-        </span>
-      </a>
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 mt-4 border-t border-[var(--line,rgba(36,51,43,0.12))] text-xs font-semibold text-[var(--forest,#29473b)]">
+        <a
+          href={url}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          className="inline-flex items-center gap-1.5 hover:underline"
+        >
+          <span>Read on {publisher}</span>
+          <span className="text-[var(--gold,#b77a35)] group-hover:translate-x-0.5 transition-transform">
+            ↗
+          </span>
+        </a>
+        {companionHref && (
+          <Link
+            href={companionHref}
+            prefetch={false}
+            className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--gold,#b77a35)] hover:text-[var(--forest,#29473b)] transition-colors"
+          >
+            <span>Executive Teardown</span>
+            <span>&rarr;</span>
+          </Link>
+        )}
+      </div>
     </article>
   );
 }

@@ -21,6 +21,7 @@ const DOMAINS = [
   "Software Economics",
   "Engineering Leadership",
   "Product Leadership",
+  "Career Economics",
 ];
 
 const PUBLISHERS = [
@@ -45,6 +46,14 @@ export function ResearchExplorer({
   const [selectedDomain, setSelectedDomain] = useState(initialDomain);
   const [selectedPublisher, setSelectedPublisher] = useState("All");
   const [visibleCount, setVisibleCount] = useState(limit);
+
+  const publisherCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: articles.length };
+    for (const art of articles) {
+      counts[art.publisher] = (counts[art.publisher] || 0) + 1;
+    }
+    return counts;
+  }, [articles]);
 
   const filtered = useMemo(() => {
     return articles.filter((art) => {
@@ -112,7 +121,7 @@ export function ResearchExplorer({
                   }`}
                   onClick={() => setSelectedPublisher(pub)}
                 >
-                  {pub}
+                  {pub} ({publisherCounts[pub] ?? 0})
                 </button>
               ))}
             </div>
@@ -131,6 +140,7 @@ export function ResearchExplorer({
             thesis={art.thesis}
             url={art.url}
             domain={art.domain}
+            companionHref={art.companionHref}
             relatedConceptIds={art.relatedConceptIds}
             relatedFrameworkSlugs={art.relatedFrameworkSlugs}
             relatedToolIds={art.relatedToolIds}

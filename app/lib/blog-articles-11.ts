@@ -683,4 +683,172 @@ export const articlesBatch11: Record<string, ArticleData> = {
 
 <p>If you want help designing a realistic junior hiring and reverse-mentoring track that builds your next senior bench, <a href="/schedule?source=eating-your-seed-corn-junior-rungs">book a working session with me here</a>.</p>`,
   },
+
+  'audited-award-winning-ai-project-cloud-bill': {
+    title: 'I Audited an Award-Winning AI Project: The Missing Cloud Bill',
+    excerpt:
+      'An award-winning AI workflow cut turnaround time 90%, yet turned an $0.80 clerical step into $12 to $14 in cloud burn plus double human cleanup time.',
+    directAnswer:
+      'Award-winning AI pilots routinely hide cloud consumption under innovation budgets while measuring turnaround speed alone. Once live, multi-step retrieval and 40% exception queues often cost more per transaction than the manual workflow they replaced.',
+    date: '2026-12-31',
+    category: 'AI Economics',
+    readTime: '8 min read',
+    featured: true,
+    relatedConcepts: ['consumption-meter-trap', 'ai-volatility-tax', 'supervisory-review-queue'],
+    content: `<h2>The Award Trophy Sat Next to a 15x Unit Cost Spike</h2>
+
+<p>Six months ago, a CFO invited me into a mid-sized enterprise to inspect a document onboarding workflow that had just won an industry innovation trophy. The platform vendor printed a glossy case study. Trade press praised the 90% turnaround reduction.</p>
+
+<p>Nobody in the room had pulled the cloud invoice for the month after the pilot moved out of the innovation fund.</p>
+
+<p>When I reconciled the actual production ledger with their Director of Finance, the math flipped completely upside down. Before automation, a trained clerk reviewed and entered a standard contract in five minutes for roughly $0.80 in fully loaded labor. After automation, every single contract ran through OCR preprocessing, multi-document vector retrieval, frontier reasoning prompts, verification loops, and retry chains that rang up $12 to $14 in variable cloud and token spend.</p>
+
+<h2>Why Speed Dashboards Hide Negative Gross Margins</h2>
+
+<p>Every enterprise AI vendor sells the same demo metric: turnaround speed on clean sample documents. Speed looks incredible in a quarterly board deck when nobody maps cost per completed transaction beside it.</p>
+
+<p>Worse than the raw token bill was what happened on edge-case contracts. In daily production, roughly 40% of real vendor PDFs carried messy scanned tables, handwritten amendments, or conflicting renewal clauses. The automated pipeline flagged those exceptions and dumped them into a human review queue.</p>
+
+<p>Instead of taking five minutes to type clean terms from scratch, a senior operations specialist now spent ten minutes forensically auditing what the model extracted, hunting down silent date swaps, and correcting half-filled database records. The company ended up paying twice: full cloud consumption meters for the AI pass, plus twice the specialist payroll to clean up the exceptions.</p>
+
+<h2>Manual Baseline vs. Unaudited AI Production Reality</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operating Metric</th>
+      <th>Manual Clerical Process</th>
+      <th>Award-Winning AI Workflow</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Clean Document Unit Cost</strong></td>
+      <td>$0.80 per contract</td>
+      <td>$12.00 to $14.00 in cloud and API spend</td>
+    </tr>
+    <tr>
+      <td><strong>Exception Rate in Production</strong></td>
+      <td>Handled inline by clerk</td>
+      <td>40% routed to human cleanup queue</td>
+    </tr>
+    <tr>
+      <td><strong>Specialist Review Time</strong></td>
+      <td>5 minutes baseline</td>
+      <td>10 minutes forensic correction per exception</td>
+    </tr>
+    <tr>
+      <td><strong>Budget Line Visibility</strong></td>
+      <td>Clear departmental OpEx</td>
+      <td>Hidden inside central cloud bill until Q3</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Run This 5-Minute Fully Loaded Cost Check Today</h2>
+
+<p>Before expanding any celebrated AI pilot across departments, ask your VP of Engineering and Controller to pull one real week of production receipts and answer three questions:</p>
+
+<ol>
+  <li><strong>What is the all-in cloud, vector, and token spend divided by clean completed transactions?</strong> Exclude synthetic test runs and include every failed retry call.</li>
+  <li><strong>What percentage of automated tasks still hit a human exception queue?</strong> Measure total minutes spent verifying or correcting AI output, not just raw model latency.</li>
+  <li><strong>Where can plain code replace a frontier model call?</strong> Deterministic regex, strict schemas, and small classifiers usually cut 60% to 80% of variable compute burn before changing vendors.</li>
+</ol>
+
+<p>Read the original published column on <a href="https://www.cio.com/article/4232005/i-audited-an-award-winning-ai-project-the-case-study-left-out-the-cloud-bill.html" target="_blank" rel="noopener noreferrer">CIO.com</a>, then plug your real token and retry numbers into our <a href="/tools/aueb">AI Unit Economics Benchmark (AUEB)</a> or <a href="/tools/ai-feature-margin">AI Feature Margin Calculator</a>.</p>
+
+<h2>When High Per-Transaction AI Spend Still Makes Sense</h2>
+
+<p>Do not kill an AI workflow solely because compute exceeds $10 per run. If an automated review flags a $400,000 contract liability that manual reviewers routinely missed, paying $14 in inference spend is an obvious win. Kill or re-architect the workflow when you are spending $14 in variable cloud burn to automate an $0.80 clerical task while adding human cleanup overhead.</p>
+
+<p>If you want me to audit one live AI workflow invoice and exception queue with your CFO or CTO before renewal, <a href="/schedule?source=audited-award-winning-ai-project-cloud-bill">book a 60-minute P&amp;L teardown here</a>.</p>`,
+  },
+
+  'is-anything-standing-between-your-ai-agent-and-your-database': {
+    title: 'Standing Between Your AI Agent and Your Database: 3 Gates',
+    excerpt:
+      'Prompt guardrails fail because probabilistic checks cannot police probabilistic agents. Install 3 deterministic gates outside the LLM before granting write access.',
+    directAnswer:
+      'Prompt guardrails and secondary LLM judges fail under edge cases because probabilistic systems cannot police probabilistic outputs. Protecting live databases requires three non-AI deterministic gates outside the model: action admissibility, state integrity checks, and cryptographic audit logs.',
+    date: '2026-12-31',
+    category: 'AI Governance',
+    readTime: '8 min read',
+    featured: true,
+    relatedConcepts: ['deterministic-execution-control', 'the-transaction-that-succeeds', 'systems-governor'],
+    content: `<h2>Hope With a Dashboard Is Not Database Security</h2>
+
+<p>Ask almost any CTO or VP of Engineering what sits between their autonomous AI agent and their production PostgreSQL or billing database, and you hear the same three words: prompt guardrails, confidence scores, and an output filter.</p>
+
+<p>When I review live agent architectures, I call that pattern hope with a dashboard. Asking a second language model to grade whether a worker model followed company policy leaves a probabilistic guess guarding a probabilistic system. Under messy customer inputs, indirect prompt injections, or subtle date formatting bugs, both models get fooled by the exact same plausible phrasing.</p>
+
+<p>Once an agent holds live API credentials to issue refunds, update CRM pricing, or mutate customer records, policy enforcement has to move completely outside the prompt window into plain deterministic code.</p>
+
+<h2>The 3-Gate Deterministic Execution Pipeline</h2>
+
+<p>Inference is probabilistic; execution must be deterministic. When we engineered the runtime boundary inside <a href="/exogram">Exogram.ai</a>, we placed three non-AI gates between every proposed agent action and every database or API write:</p>
+
+<h3>Gate 1: Action Admissibility (Hard Allowlists &amp; Ceilings)</h3>
+
+<p>Before a tool call touches any external system, deterministic proxy code validates the exact function name, target table, tenant ID, and dollar ceiling against a compiled policy ledger. If a support agent proposes a $650 customer credit when its role ceiling is $100, Gate 1 rejects the payload in under five milliseconds and routes the request to a Customer Support Manager for explicit approval.</p>
+
+<h3>Gate 2: State Integrity Verification (Pre-Write Blast Radius Check)</h3>
+
+<p>An agent can pass valid syntax while still corrupting live state. Gate 2 inspects the database blast radius before commit: verifying affected row counts, checking whether foreign keys or active contract flags would change unexpectedly, and blocking bulk updates that exceed narrow single-record bounds. If a query attempts to modify twelve billing rows instead of one, the transaction halts before disk write.</p>
+
+<h3>Gate 3: Cryptographic Audit Ledger (Forensic Reconstructability)</h3>
+
+<p>When an auditor or General Counsel asks six months later why an automated credit or procurement order went through, a plain text log line saying HTTP 200 OK proves nothing. Gate 3 writes an append-only, hash-chained receipt capturing the exact verified context snapshot, policy version, dollar delta, and approving identity or automated rule that cleared the write.</p>
+
+<h2>Probabilistic Guardrails vs. 3-Gate Deterministic Control</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Control Layer</th>
+      <th>Prompt &amp; LLM-Judge Guardrails</th>
+      <th>3-Gate Deterministic Proxy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Enforcement Logic</strong></td>
+      <td>Natural language instructions inside prompt</td>
+      <td>Compiled code allowlists and numeric caps</td>
+    </tr>
+    <tr>
+      <td><strong>Execution Latency</strong></td>
+      <td>800 ms to 2,000 ms extra model call</td>
+      <td>Under 5 ms with zero extra token cost</td>
+    </tr>
+    <tr>
+      <td><strong>Failure Behavior</strong></td>
+      <td>Silently approves plausible bad writes</td>
+      <td>Fails closed and escalates to named human</td>
+    </tr>
+    <tr>
+      <td><strong>Audit Evidence</strong></td>
+      <td>Unstructured chat logs</td>
+      <td>Hash-chained context and policy receipts</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>A 5-Minute Database Boundary Audit for Your Staff Engineers</h2>
+
+<p>Open your agent runtime repository today and check three binary items:</p>
+
+<ol>
+  <li><strong>Credential Isolation:</strong> Does your AI agent connect with the same broad database role as your backend admin app, or a least-privilege role physically blocked from destructive tables?</li>
+  <li><strong>Numeric Enforcement:</strong> Are refund caps, discount ceilings, and row-count limits enforced inside typed server code, or only written as English sentences in a system prompt?</li>
+  <li><strong>Kill Switch Speed:</strong> If an agent starts looping on live customer records at 3:00 AM, can an on-call engineer revoke its write token in one click without redeploying the entire application?</li>
+</ol>
+
+<p>Read the full published builder guide on <a href="https://builtin.com/articles/ai-agent-security-gates" target="_blank" rel="noopener noreferrer">Built In</a>, run your current permissions through our <a href="/tools/mcp-security-auditor">MCP &amp; Agent Security Auditor</a>, or inspect our <a href="/exogram/architecture">Exogram 3-Gate Runtime Architecture</a>.</p>
+
+<h2>When You Do Not Need a 3-Gate Pipeline</h2>
+
+<p>If your AI tool strictly reads public documentation, drafts private internal summaries, and holds zero API keys capable of writing to databases, sending emails, or spending money, skip heavy runtime proxies. Keep it simple. The exact minute you hand an agent write permissions or corporate spend authority, deterministic gates become mandatory infrastructure.</p>
+
+<p>If you want a direct architecture review of your agent tool schemas and database boundaries before enterprise rollout, <a href="/schedule?source=is-anything-standing-between-your-ai-agent-and-your-database">book a boundary audit session here</a>.</p>`,
+  },
 };

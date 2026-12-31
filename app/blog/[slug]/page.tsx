@@ -11,6 +11,7 @@ import RelatedContent from '@/components/RelatedContent';
 import EditorialAdSlot from '@/components/monetization/EditorialAdSlot';
 import CiteThisPage from '@/components/seo/CiteThisPage';
 import ScorecardCheckoutDrawer from '@/app/components/ScorecardCheckoutDrawer';
+import EcosystemNextStep from '@/components/EcosystemNextStep';
 import { articleSchemaTemplate } from '@/app/lib/schemas';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { CANONICAL_CONCEPTS } from '@/app/lib/concept-corpus';
@@ -19,6 +20,14 @@ import { clampSeoTitle, formatSeoDescription, resolveProseGatedCanonical } from 
 import { BLOG_SLUG_REDIRECTS } from '@/app/lib/article-redirects';
 
 const BLOG_SEO_OVERRIDES: Record<string, { title: string; description?: string }> = {
+    'audited-award-winning-ai-project-cloud-bill': {
+        title: 'AI Project Cloud Bill Audit: Hidden Cost',
+        description: 'An award-winning AI workflow cut turnaround 90%, yet turned an $0.80 clerical task into $12 to $14 in cloud burn plus double human cleanup hours.',
+    },
+    'is-anything-standing-between-your-ai-agent-and-your-database': {
+        title: '3 Deterministic Gates for AI Databases',
+        description: 'Prompt guardrails fail when AI agents get write access. Install admissibility, state integrity, and cryptographic audit gates outside your LLM.',
+    },
     'ai-economics-how-intelligent-systems-make-and-lose-money': {
         title: 'AI Economics: SaaS Profit vs Token Losses',
         description: 'Break down why $29 SaaS AI features lose money on heavy users, how retry loops inflate API bills, and how CFOs and CTOs protect gross margin.',
@@ -465,6 +474,12 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                         exogramMapping={article.relatedControls?.[0]} 
                     />
                 ) : null}
+
+                <EcosystemNextStep
+                    topic={`${slug} ${article.title}`}
+                    category={article.category}
+                    sourceSlug={`blog-${slug}`}
+                />
 
                 <div className="my-10">
                     <ScorecardCheckoutDrawer source={`blog-${slug}`} />
