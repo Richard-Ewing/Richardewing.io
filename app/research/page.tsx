@@ -198,9 +198,14 @@ export default function ResearchPage() {
               Executive Briefings by Seat
             </h2>
           </div>
-          <Link className="button button-outline" href="/workshops">
-            Executive Workshops &rarr;
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link className="button button-outline" href="/briefings">
+              Executive Briefings Index &rarr;
+            </Link>
+            <Link className="button button-outline" href="/workshops">
+              Executive Workshops &rarr;
+            </Link>
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {roleEntryways.map((item) => (
