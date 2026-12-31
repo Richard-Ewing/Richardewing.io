@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability on `richardewing.io`, any API route, authentication boundary, or checkout flow in this repository, please report it privately rather than opening a public GitHub issue.
 
-- **Contact:** security@richardewing.io (or richard@exogram.ai)
+- **Contact:** richard@exogram.ai
 - **Expected response:** Initial acknowledgment within **48 hours**
 
 Please include:
