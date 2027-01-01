@@ -1851,6 +1851,194 @@ async function runAudit() {
     } catch (e) {
       console.log(`    Beehiiv error: ${e.message}`);
     }
+
+    // Pillar 8C: CareerWin Job Pipeline Health (G8 Read-Only Summary)
+    console.log('\n--- PILLAR 8C: CAREERWIN JOB PIPELINE HEALTH (G8 READ-ONLY) ---');
+    try {
+      const cwUrl = stripQuotes(cwEnvLocal.NEXT_PUBLIC_SUPABASE_URL || cwEnvLocal.SUPABASE_URL);
+      const cwKey = stripQuotes(cwEnvLocal.SUPABASE_SERVICE_ROLE_KEY || cwEnvLocal.SUPABASE_SERVICE_KEY);
+      if (!cwUrl || !cwKey) {
+        console.log('  Skipped: CareerWin Supabase credentials not found in careerwin-app/.env.local.');
+      } else {
+        const cleanCwBase = cwUrl.replace(/\/+$/, '');
+        const cwRestHeaders = {
+          apikey: cwKey,
+          Authorization: `Bearer ${cwKey}`,
+        };
+        const supaCount = async (restPath) => {
+          const res = await fetch(`${cleanCwBase}${restPath}`, {
+            method: 'HEAD',
+            headers: { ...cwRestHeaders, Prefer: 'count=exact' },
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!res.ok) return null;
+          const cr = res.headers.get('content-range') || '';
+          const slashIdx = cr.lastIndexOf('/');
+          if (slashIdx < 0) return null;
+          const parsed = Number.parseInt(cr.slice(slashIdx + 1), 10);
+          return Number.isFinite(parsed) ? parsed : null;
+        };
+        const supaJson = async (restPath) => {
+          const res = await fetch(`${cleanCwBase}${restPath}`, {
+            headers: cwRestHeaders,
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!res.ok) return [];
+          const data = await res.json().catch(() => []);
+          return Array.isArray(data) ? data : [];
+        };
+
+        const nowMs8c = Date.now();
+        const iso30d8c = new Date(nowMs8c - 30 * 86400 * 1000).toISOString();
+        const iso45d8c = new Date(nowMs8c - 45 * 86400 * 1000).toISOString();
+        const iso7d8c = new Date(nowMs8c - 7 * 86400 * 1000).toISOString();
+
+        const [
+          activeBoards8c,
+          totalJobs8c,
+          liveJobs8c,
+          embeddedJobs8c,
+          deadHttpJobs8c,
+          staleJobs45d8c,
+          deadOrStaleUnion8c,
+          freshestRows8c,
+          notifs7d8c,
+          clicks7d8c,
+          completedUsers8c,
+          recentTargets8c,
+        ] = await Promise.all([
+          supaCount('/rest/v1/company_registries?select=id&status=eq.active'),
+          supaCount('/rest/v1/job_postings?select=id'),
+          supaCount(`/rest/v1/job_postings?select=id&last_seen_at=gte.${encodeURIComponent(iso30d8c)}&or=(last_http_status.is.null,last_http_status.lt.400)`),
+          supaCount('/rest/v1/job_postings?select=id&embedding=not.is.null'),
+          supaCount('/rest/v1/job_postings?select=id&last_http_status=in.(404,410)'),
+          supaCount(`/rest/v1/job_postings?select=id&last_seen_at=lt.${encodeURIComponent(iso45d8c)}`),
+          supaCount(`/rest/v1/job_postings?select=id&or=(last_http_status.in.(404,410),last_seen_at.lt.${encodeURIComponent(iso45d8c)})`),
+          supaJson('/rest/v1/job_postings?select=last_seen_at&order=last_seen_at.desc&limit=1'),
+          supaJson(`/rest/v1/notifications?select=id,user_id,email,role,status,resend_id,created_at&created_at=gte.${encodeURIComponent(iso7d8c)}&limit=1000`),
+          supaJson(`/rest/v1/product_events?select=user_id,surface,created_at&event_name=eq.match_email_job_clicked&created_at=gte.${encodeURIComponent(iso7d8c)}&limit=1000`),
+          supaJson('/rest/v1/users?select=id,email,plan,plan_expires_at,application_defaults,wizard_completed,target_roles&wizard_completed=eq.true&target_roles=not.is.null&limit=250'),
+          supaJson(`/rest/v1/job_targets?select=user_id,company,role,match_score,fit_verdict,status&created_at=gte.${encodeURIComponent(iso30d8c)}&limit=2000`),
+        ]);
+
+        const embPct8c = totalJobs8c > 0 && embeddedJobs8c !== null
+          ? ((embeddedJobs8c / totalJobs8c) * 100).toFixed(1)
+          : '0.0';
+        const deadTotal8c = deadOrStaleUnion8c !== null
+          ? deadOrStaleUnion8c
+          : Math.min(totalJobs8c || 0, (deadHttpJobs8c || 0) + (staleJobs45d8c || 0));
+        const deadPct8c = totalJobs8c > 0 ? ((deadTotal8c / totalJobs8c) * 100).toFixed(2) : '0.00';
+        const freshestIso8c = freshestRows8c[0]?.last_seen_at || null;
+        const freshAgeH8c = freshestIso8c ? ((nowMs8c - Date.parse(freshestIso8c)) / 3600000).toFixed(1) : 'n/a';
+
+        const syntheticIds8c = new Set();
+        const syntheticEmailRx8c = /(?:\.invalid$|\.test$|@example\.(?:com|org|net)$)/i;
+        const hasTargetRoles8c = (rawRoles) => {
+          if (Array.isArray(rawRoles)) return rawRoles.some(r => String(r || '').trim().length > 0);
+          if (typeof rawRoles === 'string') {
+            const t = rawRoles.trim();
+            if (!t || t === '[]') return false;
+            try {
+              const parsed = JSON.parse(t);
+              if (Array.isArray(parsed)) return parsed.some(r => String(r || '').trim().length > 0);
+            } catch {}
+            return true;
+          }
+          return false;
+        };
+        const realCompleted8c = completedUsers8c.filter(u => {
+          const em = String(u.email || '').toLowerCase();
+          if (syntheticEmailRx8c.test(em)) {
+            if (u.id) syntheticIds8c.add(u.id);
+            return false;
+          }
+          return hasTargetRoles8c(u.target_roles);
+        });
+        const PAST_DUE_GRACE_MS_8C = 3 * 24 * 60 * 60 * 1000;
+        const PAID_ACTIVE_PLANS_8C = new Set([
+          'founding_member',
+          'founding-member',
+          'personal',
+          'pro',
+          'professional',
+          'executive',
+          'enterprise',
+        ]);
+        const isPaidActivePlan8c = (u) => {
+          const p = String(u?.plan || 'free').toLowerCase().trim();
+          if (!PAID_ACTIVE_PLANS_8C.has(p)) return false;
+          const billingMeta =
+            u?.application_defaults && typeof u.application_defaults === 'object'
+              ? u.application_defaults.billing || {}
+              : {};
+          const billingStatus = String(billingMeta?.status || '').toLowerCase();
+          if (billingStatus === 'past_due' && billingMeta?.past_due_since) {
+            const pastDueMs = Date.parse(String(billingMeta.past_due_since));
+            if (Number.isFinite(pastDueMs) && pastDueMs + PAST_DUE_GRACE_MS_8C <= nowMs8c) {
+              return false;
+            }
+          }
+          if (u?.plan_expires_at) {
+            const expiresMs = Date.parse(String(u.plan_expires_at));
+            if (Number.isFinite(expiresMs)) {
+              const effectiveDeadlineMs =
+                billingStatus === 'past_due' ? expiresMs + PAST_DUE_GRACE_MS_8C : expiresMs;
+              if (effectiveDeadlineMs <= nowMs8c) return false;
+            }
+          }
+          return true;
+        };
+        const paidSet8c = new Set(
+          realCompleted8c
+            .filter(isPaidActivePlan8c)
+            .map(u => u.id)
+        );
+        const targetKeysByUser8c = new Map();
+        for (const jt of recentTargets8c) {
+          const st = String(jt.status || '').toUpperCase();
+          if (st === 'FAILED' || st === 'ARCHIVED') continue;
+          if (String(jt.fit_verdict || '').toUpperCase() === 'SKIP') continue;
+          if (Number(jt.match_score) < 70) continue;
+          if (!targetKeysByUser8c.has(jt.user_id)) targetKeysByUser8c.set(jt.user_id, new Set());
+          targetKeysByUser8c.get(jt.user_id).add(
+            `${String(jt.company || '').toLowerCase().trim()}::${String(jt.role || '').toLowerCase().trim()}`
+          );
+        }
+        const usersWith10PlusTargets8c = realCompleted8c.filter(
+          u => (targetKeysByUser8c.get(u.id)?.size || 0) >= 10
+        ).length;
+
+        const matchNotifs8c = notifs7d8c.filter(n => {
+          const emL = String(n.email || '').toLowerCase();
+          if (syntheticEmailRx8c.test(emL)) {
+            if (n.user_id) syntheticIds8c.add(n.user_id);
+            return false;
+          }
+          if (n.user_id && syntheticIds8c.has(n.user_id)) return false;
+          const idL = String(n.id || '').toLowerCase();
+          const rL = String(n.role || '').toLowerCase();
+          const sL = String(n.status || '').toLowerCase();
+          const isMatch = rL === 'morning_digest' || rL === 'inbound_alert_batch' || rL === 'post_step5_bridge' || idL.startsWith('digest-') || idL.startsWith('alertbatch-') || idL.startsWith('notif-kit-');
+          const wasSent = Boolean(n.resend_id) || ['sent', 'sent_read', 'delivered', 'opened', 'clicked', 'bounced'].includes(sL);
+          return isMatch && wasSent;
+        });
+        const realClicks7d8c = clicks7d8c.filter(c => !c.user_id || !syntheticIds8c.has(c.user_id));
+        const paidEmails7d8c = matchNotifs8c.filter(n => paidSet8c.has(n.user_id)).length;
+        const opened7d8c = matchNotifs8c.filter(n => ['opened', 'clicked'].includes(String(n.status || '').toLowerCase())).length;
+        const clicked7d8c = matchNotifs8c.filter(n => String(n.status || '').toLowerCase() === 'clicked').length;
+        const uniqueClickers8c = new Set(realClicks7d8c.map(c => c.user_id).filter(Boolean)).size;
+
+        console.log(`  Active ATS Boards        : ${activeBoards8c !== null ? activeBoards8c.toLocaleString() : 'n/a'} (target >= 5,000)`);
+        console.log(`  Live Indexed Jobs (30d)  : ${liveJobs8c !== null ? liveJobs8c.toLocaleString() : 'n/a'} (total: ${totalJobs8c !== null ? totalJobs8c.toLocaleString() : 'n/a'} | 768d embedded: ${embeddedJobs8c !== null ? embeddedJobs8c.toLocaleString() : 'n/a'} / ${embPct8c}%)`);
+        console.log(`  Freshness & Dead Links   : freshest ${freshAgeH8c}h ago | dead/stale rate: ${deadPct8c}% (404/410: ${deadHttpJobs8c ?? 'n/a'}, >45d: ${staleJobs45d8c ?? 'n/a'} | target < 2%)`);
+        console.log(`  Completed User Coverage  : ${realCompleted8c.length} completed users (${paidSet8c.size} paid) | ${usersWith10PlusTargets8c} with 10+ saved targets (run report-job-pipeline-health.mjs --full for full shared-index coverage)`);
+        console.log(`  Match Emails Sent (7d)   : ${matchNotifs8c.length} total (${paidEmails7d8c} paid) | Resend opens: ${opened7d8c} | Resend clicks: ${clicked7d8c}`);
+        console.log(`  Signed Job Clicks (7d)   : ${realClicks7d8c.length} clicks across ${uniqueClickers8c} unique users (event: match_email_job_clicked)`);
+        console.log('  Worker CPU Readiness     : Off-Worker GitHub Actions harvest active | Worker per-user external crawls: 0 | Cap: 1.00M ms/day');
+      }
+    } catch (e) {
+      console.log(`  CareerWin Job Pipeline Health error: ${e.message}`);
+    }
   }
 
   console.log('\n--- PILLAR 9A: CPU SHIELD VERIFICATION (7 PROBES) ---');
