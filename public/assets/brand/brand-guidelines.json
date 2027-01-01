@@ -40,11 +40,11 @@
     "mono": "JetBrains Mono, SFMono-Regular, Menlo, monospace"
   },
   "assets": {
-    "logoDark": "https://www.richardewing.io/brand/richard-ewing-logo-dark.svg",
-    "logoLight": "https://www.richardewing.io/brand/richard-ewing-logo-light.svg",
-    "mark": "https://www.richardewing.io/brand/richard-ewing-mark.svg",
+    "logoDark": "https://www.richardewing.io/assets/brand/richard-ewing-logo-dark.svg",
+    "logoLight": "https://www.richardewing.io/assets/brand/richard-ewing-logo-light.svg",
+    "mark": "https://www.richardewing.io/assets/brand/richard-ewing-mark.svg",
     "headshot": "https://www.richardewing.io/assets/images/headshot.jpg",
-    "brandKitZip": "https://www.richardewing.io/brand/richard-ewing-brand-kit.zip"
+    "brandKitZip": "https://www.richardewing.io/assets/brand/richard-ewing-brand-kit.zip"
   },
   "bios": {
     "short": "Richard Ewing is an AI Economist and Founder helping technology executives audit R&D capital efficiency and govern enterprise AI systems.",

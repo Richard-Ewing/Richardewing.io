@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         type: 'website',
         url: 'https://www.richardewing.io/ai-integration/advisor',
         siteName: 'Richard Ewing - AI Economist',
-        images: [{ url: 'https://www.richardewing.io/og-image-home.png', width: 1200, height: 630 }],
+        images: [{ url: 'https://www.richardewing.io/og-default.png', width: 1200, height: 630 }],
     },
     twitter: {
         card: 'summary_large_image',

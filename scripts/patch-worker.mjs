@@ -890,9 +890,9 @@ if (content.includes('__RW_ADR_0019_EDGE_SHIELD__')) {
                 __rwLowerPath.endsWith(".bak") ||
                 __rwLowerPath.endsWith(".config") ||
                 __rwLowerPath.endsWith(".yml") ||
-                __rwLowerPath.endsWith(".yaml") ||
+                (__rwLowerPath.endsWith(".yaml") && __rwLowerPath !== "/openapi.yaml") ||
                 __rwLowerPath.endsWith(".sql") ||
-                (__rwLowerPath.endsWith(".zip") && !__rwLowerPath.startsWith("/downloads/")) ||
+                (__rwLowerPath.endsWith(".zip") && !__rwLowerPath.startsWith("/downloads/") && __rwLowerPath !== "/brand/richard-ewing-brand-kit.zip" && __rwLowerPath !== "/assets/brand/richard-ewing-brand-kit.zip") ||
                 __rwLowerPath.endsWith(".key") ||
                 __rwLowerPath.endsWith(".sqlite") ||
                 __rwLowerPath.endsWith(".sqlite3") ||

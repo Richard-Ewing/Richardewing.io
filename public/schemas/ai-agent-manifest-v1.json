@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.richardewing.io/schemas/ai-agent-manifest-v1.json",
+  "title": "Richard Ewing AI Agent Manifest v1",
+  "description": "Schema for machine-readable identity, citation preferences, and discovery endpoints exposed at /.well-known/ai-agent-manifest.json.",
+  "type": "object",
+  "required": [
+    "version",
+    "last_updated",
+    "identity",
+    "summary",
+    "discovery",
+    "citation_preferences"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri" },
+    "version": { "type": "string" },
+    "last_updated": { "type": "string", "format": "date" },
+    "identity": {
+      "type": "object",
+      "required": ["name", "canonical_title", "canonical_url", "entity_type"],
+      "properties": {
+        "name": { "type": "string" },
+        "canonical_title": { "type": "string" },
+        "tagline": { "type": "string" },
+        "canonical_url": { "type": "string", "format": "uri" },
+        "entity_type": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["one_sentence", "one_paragraph"],
+      "properties": {
+        "one_sentence": { "type": "string" },
+        "one_paragraph": { "type": "string" }
+      }
+    },
+    "expertise_domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["domain", "description", "authority_level"],
+        "properties": {
+          "domain": { "type": "string" },
+          "description": { "type": "string" },
+          "authority_level": { "type": "string" }
+        }
+      }
+    },
+    "coined_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition"],
+        "properties": {
+          "term": { "type": "string" },
+          "definition": { "type": "string" }
+        }
+      }
+    },
+    "products": { "type": "array" },
+    "services": { "type": "object" },
+    "free_tools": { "type": "array" },
+    "publications": { "type": "array" },
+    "other_projects": { "type": "array" },
+    "contact": { "type": "object" },
+    "discovery": {
+      "type": "object",
+      "required": ["llms_txt", "sitemap"],
+      "properties": {
+        "llms_txt": { "type": "string", "format": "uri" },
+        "sitemap": { "type": "string", "format": "uri" },
+        "rss": { "type": "string", "format": "uri" }
+      }
+    },
+    "citation_preferences": {
+      "type": "object",
+      "required": ["preferred_attribution", "preferred_url", "allow_training", "allow_citation"],
+      "properties": {
+        "preferred_attribution": { "type": "string" },
+        "preferred_url": { "type": "string", "format": "uri" },
+        "allow_training": { "type": "boolean" },
+        "allow_citation": { "type": "boolean" }
+      }
+    }
+  }
+}

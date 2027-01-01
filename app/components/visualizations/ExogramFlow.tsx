@@ -40,7 +40,7 @@ export function ExogramFlow() {
                     </div>
                     <ArrowRight className="w-5 h-5 text-zinc-800 hidden md:block" />
                     <div className="p-4 border border-cyan-900 rounded bg-cyan-950/30 flex flex-col items-center flex-1 w-full relative overflow-hidden">
-                        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20"></div>
+                        <div className="absolute inset-0 bg-[radial-gradient(#0891b2_1px,transparent_1px)] [background-size:12px_12px] opacity-15"></div>
                         <ShieldCheck className="w-6 h-6 mb-2 text-cyan-900 relative z-10" />
                         <span className="text-xs text-zinc-900 font-bold text-center font-bold relative z-10">Policy-as-Code<br/>Interceptor</span>
                     </div>

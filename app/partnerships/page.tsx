@@ -25,13 +25,13 @@ export const metadata: Metadata = {
         description: 'Collaborate on enterprise AI governance research, joint diagnostic frameworks, and developer tool integrations with Richard Ewing.',
         url: 'https://www.richardewing.io/partnerships',
         type: 'website',
-        images: [{ url: 'https://www.richardewing.io/brand/richard-ewing-logo-dark.svg' }],
+        images: [{ url: 'https://www.richardewing.io/api/og?title=Advisory+%26+Technology+Partnerships&category=Partnerships', width: 1200, height: 630 }],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Partnerships & Technology Integrations | Richard Ewing',
         description: 'Collaborate on enterprise AI governance research, joint diagnostic frameworks, and developer tool integrations with Richard Ewing.',
-        images: ['https://www.richardewing.io/brand/richard-ewing-logo-dark.svg'],
+        images: ['https://www.richardewing.io/api/og?title=Advisory+%26+Technology+Partnerships&category=Partnerships'],
     }
 };
 

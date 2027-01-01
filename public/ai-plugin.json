@@ -9,9 +9,9 @@
     },
     "api": {
         "type": "openapi",
-        "url": "https://richardewing.io/openapi.yaml"
+        "url": "https://www.richardewing.io/openapi.yaml"
     },
-    "logo_url": "https://richardewing.io/images/logo.png",
-    "contact_email": "richardewing@exogram.ai",
-    "legal_info_url": "https://richardewing.io/legal"
+    "logo_url": "https://www.richardewing.io/assets/brand/logo.png",
+    "contact_email": "richard@exogram.ai",
+    "legal_info_url": "https://www.richardewing.io/legal"
 }

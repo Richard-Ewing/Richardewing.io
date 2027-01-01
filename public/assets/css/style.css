@@ -33,7 +33,6 @@
 
 body {
   background: var(--bg);
-  background-image: url('/assets/images/noise.png');
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--sans);

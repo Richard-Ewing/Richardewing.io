@@ -121,7 +121,7 @@ const TIER_A_COMPARE_SLUGS = new Set([
 
 function isValid200Route(routeWithOptionalHash: string): boolean {
   const clean = routeWithOptionalHash.split('#')[0];
-  if (clean.startsWith('/assets/')) {
+  if (clean.startsWith('/assets/') || clean === '/og-default.png') {
     const pubPath = path.join(rootDir, 'public', clean.slice(1));
     return fs.existsSync(pubPath) && fs.statSync(pubPath).isFile();
   }
@@ -268,6 +268,18 @@ const exactRedirects: Record<string, string> = {
 
   // Concept Aliases
   '/images/richard-ewing-headshot.jpg': '/assets/images/richard-ewing-headshot.jpg',
+  '/images/logo.png': '/assets/brand/logo.png',
+  '/og-image-home.png': '/og-default.png',
+  '/brand/richard-ewing-logo-dark.svg': '/assets/brand/richard-ewing-logo-dark.svg',
+  '/brand/richard-ewing-logo-light.svg': '/assets/brand/richard-ewing-logo-light.svg',
+  '/brand/richard-ewing-mark.svg': '/assets/brand/richard-ewing-mark.svg',
+  '/brand/richard-ewing-brand-kit.zip': '/assets/brand/richard-ewing-brand-kit.zip',
+  '/rss.xml': '/feed.xml',
+  '/atom.xml': '/feed.xml',
+  '/contactus': '/contact',
+  '/contact-us': '/contact',
+  '/contact.html': '/contact',
+  '/mailing-list': '/newsletter',
   '/research/concepts': '/concepts',
   '/research/pdi': '/glossary/product-debt-index',
   '/research/ev-se': '/tools/ev-se',
