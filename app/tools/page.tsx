@@ -277,6 +277,113 @@ export default function ToolsPage() {
       {/* Full 25-Tool Forensic Diagnostic Suite & Role Routing */}
       <ToolsContent />
 
+      {/* Open-Source CLI Guardrails for AI Coding Teams */}
+      <section id="open-source-guardrails" className="section border-t border-[var(--line)]">
+        <div className="section-heading mb-10">
+          <p className="eyebrow">
+            <i /> Free Open-Source CLI Guardrails · npm &amp; GitHub
+          </p>
+          <h2>Local Guardrails For AI Coding Agents</h2>
+          <p>
+            Two zero-dependency, MIT-licensed Node.js tools you can run locally in 10 seconds with zero API keys or cloud accounts.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-8 bg-[#faf8f2] border border-[var(--line)] rounded-xl flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <span className="text-[10px] font-mono text-[var(--gold)] uppercase font-bold tracking-wider">
+                  01 / PLAN &amp; TEST GUARDRAILS
+                </span>
+                <span className="text-[10px] font-mono text-[var(--forest)] font-bold">
+                  MIT · 0 Dependencies
+                </span>
+              </div>
+              <h3 className="font-serif text-2xl font-medium text-[var(--ink)] mb-3">
+                Planlock
+              </h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
+                Locks your approved product plan in Git, blocks unattended edits to protected files, catches skipped or weakened JS/TS and Python tests, flags plan drift, and writes a verifiable SHA-256 launch receipt before merge.
+              </p>
+              <pre className="p-3 bg-[var(--forest2)] text-zinc-100 rounded-lg text-xs font-mono overflow-x-auto">
+                <code>npx planlock demo</code>
+              </pre>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[var(--line)] text-xs font-mono font-bold text-[var(--forest)]">
+              <a
+                href="https://github.com/Richard-Ewing/planlock"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                View on GitHub ↗
+              </a>
+              <a
+                href="https://www.npmjs.com/package/planlock"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                npm package ↗
+              </a>
+              <Link
+                href="/schedule?source=tools-open-source-guardrails"
+                className="hover:underline text-[var(--ink)]"
+              >
+                Roll out to your team ↗
+              </Link>
+            </div>
+          </div>
+
+          <div className="p-8 bg-[#faf8f2] border border-[var(--line)] rounded-xl flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <span className="text-[10px] font-mono text-[var(--gold)] uppercase font-bold tracking-wider">
+                  02 / PRE-COMMIT &amp; STOP HOOK
+                </span>
+                <span className="text-[10px] font-mono text-[var(--forest)] font-bold">
+                  MIT · 0 Dependencies
+                </span>
+              </div>
+              <h3 className="font-serif text-2xl font-medium text-[var(--ink)] mb-3">
+                Agent Ship Guard
+              </h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
+                Runs before commit or as a Claude Code, Cursor, or Antigravity Stop Hook to catch hardcoded API keys, silent fake fallbacks inside catch blocks, and AI-slop copy with JSON and SARIF 2.1.0 output.
+              </p>
+              <pre className="p-3 bg-[var(--forest2)] text-zinc-100 rounded-lg text-xs font-mono overflow-x-auto">
+                <code>npx agent-ship-guard --demo</code>
+              </pre>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[var(--line)] text-xs font-mono font-bold text-[var(--forest)]">
+              <a
+                href="https://github.com/Richard-Ewing/agent-ship-guard"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                View on GitHub ↗
+              </a>
+              <a
+                href="https://www.npmjs.com/package/agent-ship-guard"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                npm package ↗
+              </a>
+              <Link
+                href="/schedule?source=tools-open-source-guardrails"
+                className="hover:underline text-[var(--ink)]"
+              >
+                Audit your AI pipeline ↗
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Direct Tool vs. Enterprise Platform Comparisons Directory (Zero-Orphan Internal Mesh) */}
       <section className="section border-t border-[var(--line)]">
         <div className="section-heading mb-10">

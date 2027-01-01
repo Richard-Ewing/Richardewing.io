@@ -11,6 +11,11 @@ interface DiagnosticSourceConfig {
 }
 
 const SOURCE_CONFIGS: Record<string, DiagnosticSourceConfig> = {
+  'tools-open-source-guardrails': {
+    title: 'AI Coding Agent Guardrails & Delivery Pipeline Rollout',
+    badgeLabel: 'Open-Source Guardrails Session',
+    description: 'Select a working session below. Bring your current repositories, CI workflows, and AI coding agent setup so we wire deterministic plan locks, test-integrity gates, and pre-commit checks across your engineering team.',
+  },
   'articles-hub': {
     title: 'Canonical Frameworks & Executive Research Working Session',
     badgeLabel: 'Research Reader Session',
